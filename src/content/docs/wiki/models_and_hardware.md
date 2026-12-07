@@ -105,6 +105,7 @@ On first setup, `ModelSelector` picks the recommended model:
 2. **Tool calling required:** only models with native tool calling are eligible, because the agent relies on tool execution.
 3. **Architecture preference:** **Qwen3.5 family** (priority 3) > **Llama 3.x** (2) > **Gemma 3/4** (1) > others (0); within the same family, the largest model that fits wins.
 4. **Fallback:** if nothing eligible fits, the smallest local model is chosen.
+5. **First-run download cap (v1.1.1):** setup installs at most a 20 GB download on its own (Qwen3.6 35B-A3B on Macs with 48 GB or more). The large MoE models are installed only when you pick one in the Model Hub.
 
 On a 16 GB Mac this selects **Qwen3.5 9B**, which handles both text and images.
 
