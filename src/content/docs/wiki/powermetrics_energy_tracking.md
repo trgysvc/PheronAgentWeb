@@ -27,14 +27,14 @@ Energy (Joule) is the integral of power (Watt) over time (Seconds).
 `Energy (Joules) = Power (Watts) × Time (Seconds)`
 
 **How the Daemon Calculates It:**
-1. **Sampling:** `powermetrics` is run with a 100ms interval (`-i 100`).
-2. **Parsing:** The daemon uses Regex to capture the `Combined Power (CPU + GPU + ANE): [XXXX] mW` line from the output every 100ms.
+1. **Sampling:** `powermetrics` is run with a 500 ms interval (`-i 500`).
+2. **Parsing:** The daemon uses Regex to capture the `Combined Power (CPU + GPU + ANE): [XXXX] mW` line from each 500 ms sample.
 3. **Averaging:** These milliwatt values are converted to Watts (divided by 1000) and stored in an array.
 4. **Integration:** When the LLM finishes generation, the daemon calculates the total `Duration` (in seconds) from start to finish. It averages the collected Watt samples.
 5. **Final Result:** `Total Joules = Average Watts × Duration`.
 
 **Example:**
-If a local LLM generation takes 12.5 seconds and the average of all 100ms samples is `15W` (15000mW):
+If a local LLM generation takes 12.5 seconds and the average of all 500 ms samples is `15W` (15000mW):
 `15W × 12.5s = 187.5 Joules`.
 This means the processor exerted 187.5 Joules of physical energy to process and generate those tokens.
 

@@ -1,6 +1,6 @@
 # SkillVault — Self-Improving Procedural Memory
 
-**Added:** 2026-05-10 | **Version:** v1.0.5
+**Added:** 2026-05-10 | **Last updated:** 2026-12-08 (v1.1.0)
 
 ---
 
@@ -33,6 +33,8 @@ The central actor managing all file operations and the lifecycle of skills.
   debug_swift_actor_isolation.skill.plist  ← metadata (binary plist)
   .archive/
     old_skill.skill.md                     ← archived, never deleted
+    history/
+      my_skill.v3.skill.md                 ← the version a patch replaced (every patch is reversible)
 ```
 
 **`SkillMetadata` fields (binary plist):**
@@ -57,13 +59,24 @@ struct SkillMetadata: Codable, Sendable {
 
 **Lifecycle:**
 ```
-active ──(14 days inactive or 70%+ failures)──► stale
+active ──(14 days inactive, or ≥3 failures at a 50%+ failure rate)──► stale
                                                  │
                                      (Curator decision or manual)
                                                  │
                                                  ▼
                                              archived  (moved to the .archive/ folder)
 ```
+
+---
+
+### Safeguards (v1.1.0)
+
+- **No placeholder overwrites**: a save or patch whose content is placeholder text (for example "...updated content...") is refused, and the existing skill stays unchanged.
+- **Syntax validation**: skill content is checked before it is saved or patched — a Swift-style dictionary literal inside a JSON block or an unbalanced code fence is rejected (simple bracket mistakes are repaired automatically), and already-saved malformed skills are repaired.
+- **Version history**: every patch keeps the version it replaces under `.archive/history/`, and a patch no longer drops the skill's "when to use" line.
+- **Stricter retrieval**: a skill is injected only when it matches the request with a score of at least 2 and at least two matching terms (or the tool it is about), so loosely related skills stay out of the prompt.
+- **Automatic repair and retirement**: skills that keep failing (≥3 failures at a 50%+ failure rate) are marked stale; the contrastive pass tries a grounded fix for a failing skill, and stale skills are retired once a day. Skills set aside as unverified are listed in **Settings → Advanced**, where you can release them.
+- **Idle-only learning**: skill extraction and curation run in the background only after 45 seconds of idle time and step aside when you start a task.
 
 ---
 

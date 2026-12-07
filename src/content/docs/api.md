@@ -104,9 +104,9 @@ Accepts the same request shape OpenAI's SDKs send (`messages`, `max_tokens`), so
 ---
 
 ### POST `/api/agent` — Full Autonomous Agent
-This is the "real" Pheron Agent: it reads your prompt, decides which tools it needs (files, web, apps, etc.), runs them, and gives you back a finished answer — the same pipeline that runs inside the app itself.
+This is the "real" Pheron Agent: it reads your prompt, decides which tools it needs (files, web, apps, etc.), runs them, and gives you back a finished answer. Since v1.1.0 a request runs exactly like a message typed into the chat window: the same queue, your settings, the conversation's earlier turns, the same clarification rules and end-of-task memory, and a saved chat you can open in the app afterwards. The app must be running.
 
-**One request at a time.** Because the agent can write files and run shell commands on your Mac, the server only processes one `/api/agent` request at a time. If you send a second request while one is still running, you get an immediate response instead of a queued one:
+**One request at a time.** Because the agent can write files and run shell commands on your Mac, the server only processes one `/api/agent` request at a time, and not while the chat window is already running a task. If you send a request while one is still running, you get an immediate response instead of a queued one:
 
 ```json
 { "response": "Sunucu şu an başka bir isteği işliyor. Lütfen birkaç saniye bekleyin.", "toolsUsed": [], "category": "", "done": false, "error": "BUSY" }
@@ -117,16 +117,17 @@ That message is in Turkish ("The server is busy with another request — please 
 * **Parameters**:
   - `prompt` (string, required): what you want the agent to do.
   - `workspace` (string, optional): absolute path to the folder the agent should work in. Defaults to the app's own workspace folder if omitted.
-  - `complexity` (number, optional): `1` limits the agent to 7 turns (quick lookups). `2` or higher allows up to 30 turns (multi-step tasks). Defaults to `2`.
-  - `history` (array, optional): previous turns of the conversation, so the agent remembers earlier messages when you call the API multiple times in a row. Each entry looks like `{"role": "user", "content": "..."}` or `{"role": "assistant", "content": "..."}`.
+  - `conversationID` (string, optional): the `conversationID` returned by an earlier response, to continue that conversation. The conversation keeps its own earlier turns, so you do not send them yourself. Omit it to start a new conversation. A value that is not a UUID returns `400 Bad Request`; an unknown ID returns the error `unknown conversationID`.
+  - `resumeFromSnapshot` (boolean, optional, default `false`): continue from the last stored runtime snapshot instead of starting empty. A `conversationID` takes precedence.
+
+  The `complexity` and `history` fields of earlier versions were removed in v1.1.0.
 
 * **Request**:
   ```bash
   curl -X POST http://localhost:11500/api/agent \
     -H "Content-Type: application/json" \
     -d '{
-      "prompt": "Inspect the files under ~/Desktop/Project and summarize them",
-      "complexity": 2
+      "prompt": "Inspect the files under ~/Desktop/Project and summarize them"
     }'
   ```
 * **Response (200 OK)**:
@@ -136,12 +137,15 @@ That message is in Turkish ("The server is busy with another request — please 
     "toolsUsed": ["File Manager", "Read File"],
     "category": "",
     "done": true,
-    "error": null
+    "error": null,
+    "conversationID": "3F2504E0-4F89-11D3-9A0C-0305E82C3301"
   }
   ```
-  Note: `category` is currently always an empty string — it's reserved for future use, not something you can rely on today.
+  Send `conversationID` back with your next request to continue the same conversation. `category` is currently always an empty string — it's reserved for future use. When `resumeFromSnapshot` was requested, `resumed` and `resumeNote` say whether the stored state was applied.
 
-  Long-running tasks (large renders, big builds) can legitimately take several minutes; the server allows up to about 18 minutes before giving up and returning a timeout error.
+  Long-running tasks (reports, large renders, big builds) can legitimately take a long time. The time limit adapts to your Mac's measured speed: between 30 and 60 minutes per request.
+
+  From the command line, `pheron ask "..."` sends the same request, and `pheron ask --conversation ID "..."` continues a conversation.
 
 ---
 

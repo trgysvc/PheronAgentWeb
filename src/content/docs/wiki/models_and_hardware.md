@@ -1,163 +1,144 @@
 # Local Models & Hardware Scaling
 
-Pheron Agent is designed exclusively for on-device inference using Apple Silicon. It dynamically adapts its LLM execution parameters, KV cache sizes, and speculative decoding settings to fit the specific hardware capabilities of your Mac.
+Pheron Agent is designed exclusively for on-device inference using Apple Silicon. It sizes the model memory budget, the KV cache and speculative decoding to the specific hardware of your Mac.
 
 ---
 
-## 1. Supported Local Models (mlx-community Catalog)
+## 1. Supported Local Models (v1.1.0 catalog)
 
-Pheron Agent relies on a local model catalog registered in `ModelRegistry` (specifically under the `mlx-community` Hugging Face organization). Below are the verified models categorized by family:
+The Model Hub offers 40 models from the `mlx-community` Hugging Face organization, all 4-bit MLX. "Context" is the model's default context length; the real window is sized to your Mac's memory (section 3). "Images" marks models whose files include a vision tower: they answer image questions themselves, with no second model in memory.
 
-### Qwen3.5 Series
-| Model | HF Repo | Disk Size | Min. RAM | Tool Calling | Thinking Mode |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Qwen3.5-4B-4bit** | `mlx-community/Qwen3.5-4B-MLX-4bit` | 2.28 GB | 6 GB | ✓ | ✓ |
-| **Qwen3.5-9B-4bit** | `mlx-community/Qwen3.5-9B-MLX-4bit` | 5.10 GB | 10 GB | ✓ | ✓ |
-| **Qwen3.5-9B-OptiQ** | `mlx-community/Qwen3.5-9B-OptiQ-4bit` | 5.10 GB | 10 GB | ✓ | ✓ |
-| **Qwen3.5-27B-4bit** | `mlx-community/Qwen3.5-27B-4bit` | 15.2 GB | 18 GB | ✓ | ✓ |
-| **Qwen3.5-4B-3D-Coder-OptiQ** | `mlx-community/Qwen3.5-4B-3D-Coder-OptiQ-4bit` | 3.27 GB | 6 GB | ✓ | ✓ |
+### Qwen
+| Model | Download | Min. RAM | Context | Tool Calling | Thinking | Images |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Qwen3.5 4B** | 2.85 GB | 6 GB | 8K | ✓ | ✓ | ✓ |
+| **Qwen3.5 9B** | 5.57 GB | 10 GB | 32K | ✓ | ✓ | ✓ |
+| **Qwen3.5 9B OptiQ** | 7.65 GB | 14 GB | 32K | ✓ | ✓ | ✓ |
+| **Qwen3.5 27B** | 14.98 GB | 18 GB | 32K | ✓ | ✓ | ✓ |
+| **Qwen3.6 27B** | 14.98 GB | 20 GB | 32K | ✓ | ✓ | ✓ |
+| **Qwen3.6 35B-A3B (MoE)** | 19.03 GB | 24 GB | 32K | ✓ | ✓ | ✓ |
+| **Qwen3.8 27B** | 14.97 GB | 20 GB | 32K | ✓ | ✓ | ✓ |
+| **Qwen3 8B** | 4.30 GB | 8 GB | 32K | ✓ | ✓ | — |
+| **Qwen3.5 4B 3D-Coder** | 3.69 GB | 7 GB | 8K | ✓ | ✓ | ✓ |
 
 ### Llama
-| Model | HF Repo | Disk Size | Min. RAM | Tool Calling | Thinking Mode |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Llama-3.2-1B-4bit** | `mlx-community/Llama-3.2-1B-Instruct-4bit` | 0.71 GB | 1 GB | ✓ | — |
-| **Llama-3.2-3B-4bit** | `mlx-community/Llama-3.2-3B-Instruct-4bit` | 1.82 GB | 3 GB | ✓ | — |
-| **Llama-3.1-8B-4bit** | `mlx-community/Meta-Llama-3.1-8B-Instruct-4bit` | 4.53 GB | 6 GB | ✓ | — |
-| **Llama-3.3-70B-4bit** | `mlx-community/Llama-3.3-70B-Instruct-4bit` | 39.7 GB | 48 GB | ✓ | — |
-| **Llama-4-Scout-4bit** | `mlx-community/Llama-4-Scout-17B-16E-Instruct-4bit` | 61.1 GB | 73 GB | ✓ | — |
-| **Llama-4-Maverick-4bit** | `mlx-community/Llama-4-Maverick-17B-128E-Instruct-4bit` | 226 GB | 271 GB | ✓ | — |
+| Model | Download | Min. RAM | Context | Tool Calling | Thinking | Images |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Llama 3.2 1B** | 0.66 GB | 2 GB | 8K | ✓ | — | — |
+| **Llama 3.2 3B** | 1.70 GB | 4 GB | 8K | ✓ | — | — |
+| **Llama 3.1 8B** | 4.22 GB | 8 GB | 16K | ✓ | — | — |
+| **Llama 3.3 70B** | 36.98 GB | 48 GB | 32K | ✓ | — | — |
 
 ### Gemma
-| Model | HF Repo | Disk Size | Min. RAM | Tool Calling | Thinking Mode |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Gemma-3-1B-4bit** | `mlx-community/gemma-3-1b-it-4bit` | 0.77 GB | 1 GB | Partial | — |
-| **Gemma-3-4B-4bit** | `mlx-community/gemma-3-4b-it-4bit` | 3.44 GB | 5 GB | Partial | — |
-| **Gemma-3-12B-4bit** | `mlx-community/gemma-3-12b-it-4bit` | 8.07 GB | 10 GB | Partial | — |
-| **Gemma-3-27B-4bit** | `mlx-community/gemma-3-27b-it-4bit` | 16.9 GB | 20 GB | Partial | — |
-| **Gemma-4-E4B-4bit** | `mlx-community/gemma-4-e4b-it-4bit` | 5.25 GB | 7 GB | ✓ | ✓ |
-| **Gemma-4-26B-MoE-4bit** | `mlx-community/gemma-4-26b-a4b-it-4bit` | 15.6 GB | 19 GB | ✓ | ✓ |
+| Model | Download | Min. RAM | Context | Tool Calling | Thinking | Images |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Gemma 3 1B** | 0.71 GB | 2 GB | 32K | — | — | — |
+| **Gemma 3 4B** | 3.20 GB | 6 GB | 32K | — | — | ✓ |
+| **Gemma 3 12B** | 7.51 GB | 12 GB | 32K | — | — | ✓ |
+| **Gemma 3 27B** | 15.71 GB | 24 GB | 32K | — | — | ✓ |
+| **Gemma 4 E4B** | 4.82 GB | 8 GB | 64K | ✓ | ✓ | ✓ |
+| **Gemma 4 26B** | 14.32 GB | 20 GB | 64K | ✓ | ✓ | ✓ |
 
-### Mistral
-| Model | HF Repo | Disk Size | Min. RAM | Tool Calling | Thinking Mode |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Mistral-7B-v0.3-4bit** | `mlx-community/Mistral-7B-Instruct-v0.3-4bit` | 4.08 GB | 5 GB | ✓ | — |
-| **Mistral-Nemo-12B-4bit** | `mlx-community/Mistral-Nemo-Instruct-2407-4bit` | 6.91 GB | 9 GB | Partial | — |
-| **Mistral-Small-24B-4bit** | `mlx-community/Mistral-Small-24B-Instruct-2501-4bit` | 13.3 GB | 16 GB | ✓ | — |
-| **Mistral-Small-3.2-24B-4bit** | `mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit` | 13.3 GB | 16 GB | ✓ | — |
-| **Mistral-Large-123B-4bit** | `mlx-community/Mistral-Large-Instruct-2407-4bit` | 69 GB | 83 GB | ✓ | — |
+### Mistral, Ministral & Devstral
+| Model | Download | Min. RAM | Context | Tool Calling | Thinking | Images |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Ministral 3 3B** | 2.59 GB | 5 GB | 32K | ✓ | — | ✓ |
+| **Ministral 3 8B** | 5.24 GB | 10 GB | 32K | ✓ | — | ✓ |
+| **Ministral 3 14B** | 7.88 GB | 16 GB | 32K | ✓ | — | ✓ |
+| **Mistral 7B v0.3** | 3.80 GB | 8 GB | 32K | ✓ | — | — |
+| **Mistral Nemo 12B** | 6.43 GB | 12 GB | 128K | ✓ | — | — |
+| **Mistral Small 24B** | 12.37 GB | 16 GB | 32K | ✓ | — | — |
+| **Mistral Small 3.2 24B** | 12.37 GB | 16 GB | 32K | ✓ | — | — |
+| **Devstral Small 24B** | 14.10 GB | 24 GB | 32K | ✓ | — | ✓ |
 
-### Phi & DeepSeek
-| Model | HF Repo | Disk Size | Min. RAM | Tool Calling | Thinking Mode |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Phi-4-mini-4bit** | `mlx-community/Phi-4-mini-instruct-4bit` | 2.18 GB | 3 GB | ✓ | — |
-| **Phi-4-14B-4bit** | `mlx-community/phi-4-4bit` | 8.25 GB | 10 GB | Partial | — |
-| **DeepSeek-Coder-V2-Lite-4bit** | `mlx-community/DeepSeek-Coder-V2-Lite-Instruct-4bit-mlx` | 8.84 GB | 11 GB | Partial | — |
+### Phi, DeepSeek, GLM, LFM, MiniCPM & Nemotron
+| Model | Download | Min. RAM | Context | Tool Calling | Thinking | Images |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Phi-4 Mini** | 2.03 GB | 4 GB | 128K | ✓ | — | — |
+| **Phi-4 14B** | 7.69 GB | 12 GB | 16K | — | — | — |
+| **DeepSeek Coder V2 Lite** | 8.24 GB | 12 GB | 128K | — | — | — |
+| **GLM-4.7 Flash** | 15.71 GB | 24 GB | 128K | ✓ | ✓ | — |
+| **LFM2.5 24B-A2B** | 15.54 GB | 24 GB | 32K | ✓ | ✓ | — |
+| **MiniCPM5 2B** | 1.33 GB | 3 GB | 8K | ✓ | ✓ | — |
+| **Nemotron 3.5 Lightning 30B-A3B** | 16.57 GB | 24 GB | 32K | ✓ | ✓ | — |
 
-### LFM2.5 (Liquid AI)
-| Model | HF Repo | Disk Size | Min. RAM | Tool Calling | Thinking Mode |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **LFM2.5-24B-A2B-OptiQ-4bit** | `mlx-community/LFM2.5-24B-A2B-OptiQ-4bit` | 16.7 GB | 24 GB | ✓ | ✓ |
+### Vision-only models
+| Model | Download | Min. RAM | Context | Tool Calling | Thinking | Images |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Qwen2.5-VL 3B** | 2.88 GB | 8 GB | 32K | — | — | only |
+| **Qwen3-VL 4B** | 2.89 GB | 8 GB | 32K | — | — | only |
+| **Qwen2.5-VL 7B** | 5.26 GB | 13 GB | 32K | — | — | only |
 
-MoE model (about 2B of 24B parameters active). Released under the LFM Open License v1.0, not Apache/MIT: https://www.liquid.ai/lfm-license
+### Uncensored variants
+| Model | Download | Min. RAM | Context | Tool Calling | Thinking | Images |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Gemma 3 4B (Uncensored)** | 2.42 GB | 6 GB | 32K | — | — | — |
+| **Gemma 4 E4B (Uncensored)** | 3.97 GB | 8 GB | 64K | ✓ | ✓ | — |
+| **Llama 3.1 8B (Uncensored)** | 3.98 GB | 8 GB | 16K | — | — | — |
 
-### MiniCPM
-| Model | HF Repo | Disk Size | Min. RAM | Tool Calling | Thinking Mode |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **MiniCPM5-2B-4bit** | `mlx-community/MiniCPM5-2B-chat-mlx-4bit` | 1.42 GB | 3 GB | ✓ | ✓ |
+Notes:
+- **MoE models** (Qwen3.6 35B-A3B, LFM2.5 24B-A2B, Nemotron 3.5 Lightning 30B-A3B) activate only a few billion parameters per token, but all experts stay in memory, so their RAM requirement follows their full size.
+- **LFM2.5** is released under the LFM Open License v1.0, not Apache/MIT: https://www.liquid.ai/lfm-license
+- **Vision-only models** describe images only (no tool calling); they are used when the loaded main model has no vision tower.
 
 ### Model Selection & Recommendation Logic
 
-Pheron Agent evaluates and auto-selects the best model using the `ModelSelector` helper when first setting up:
-1. **Memory Budget constraint:** The model's minimum RAM requirement must fit within the model memory budget (`modelBudgetGB`), which is set to **65% of physical UMA RAM** (leaving 35% headroom for the OS, apps, and the KV cache).
-2. **Feature requirements:** The model must support native tool calling (since the agent relies heavily on tool executions).
-3. **Reasoning priority:** Thinking mode support is highly preferred for better planning and system orchestration.
-4. **Architecture Preference:** Priority is ranked as **Qwen 3.5 / Qwen 3** (Priority 3) > **Llama 3.x** (Priority 2) > **Gemma 3/4** (Priority 1) > others (0).
-5. **Fallback:** If no eligible model fits the 65% memory budget, the system falls back to the lightest local model (e.g. `Llama-3.2-3B-Instruct-4bit` or `Qwen3-0.6B-4bit`).
+On first setup, `ModelSelector` picks the recommended model:
+1. **Fits this Mac:** the download must fit the model memory budget (section 2) and the model's minimum RAM must not exceed your Mac's physical RAM.
+2. **Tool calling required:** only models with native tool calling are eligible, because the agent relies on tool execution.
+3. **Architecture preference:** **Qwen3.5 family** (priority 3) > **Llama 3.x** (2) > **Gemma 3/4** (1) > others (0); within the same family, the largest model that fits wins.
+4. **Fallback:** if nothing eligible fits, the smallest local model is chosen.
+
+On a 16 GB Mac this selects **Qwen3.5 9B**, which handles both text and images.
 
 ---
 
-## 2. macOS Hardware Tiers
+## 2. macOS Hardware Tiers & Memory Budget
 
-Pheron Agent classifies Apple Silicon M-series hardware profiles into four tiers based on memory bandwidth:
+Pheron Agent classifies Apple Silicon into four tiers by memory bandwidth:
 
-| Hardware Tier | Memory Bandwidth | Estimated Chips | Performance Capability |
-|---|---|---|---|
-| **Starter (Base)** | 68 – 120 GB/s | M1, M2, M3, M4 base (16 GB) | Suitable for Qwen3-4B, Llama-3.2-3B. Specs limit visual model context. |
-| **Mid (Pro)** | 150 – 273 GB/s | M1 Pro, M2 Pro, M3 Pro, M4 Pro | Standard tier. Supports Qwen3-8B / 14B and Speculative Decoding. |
-| **High (Max)** | 300 – 546 GB/s | M1 Max, M2 Max, M3 Max, M4 Max | Premium tier. Supports large KV cache and high speculative acceptance rates. |
-| **Ultra (Ultra)** | 800 – 819 GB/s | M1 Ultra, M2 Ultra, M3 Ultra | Ultimate tier. Zero-quantization FP16 KV cache and large context capacities. |
+| Hardware Tier | Memory Bandwidth | Typical Chips |
+|---|---|---|
+| **Starter** | under 125 GB/s | base M1, M2, M3, M4 |
+| **Mid** | 125 – 260 GB/s | Pro chips |
+| **High** | 260 – 600 GB/s | Max chips |
+| **Ultra** | 600 GB/s and above | Ultra chips |
 
----
+The **model memory budget** (weights + KV cache) follows a measured curve by installed RAM, capped by the GPU working-set limit macOS reports:
 
-## 3. Dynamic KV Cache Scaling
+| RAM | 16 GB | 24 GB | 32 GB | 48 GB | 64 GB | 96 GB | 128 GB | 192 GB | 256 GB | 512 GB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Model budget** | 6.8 GB | 11.5 GB | 18 GB | 28 GB | 40 GB | 62 GB | 84 GB | 128 GB | 172 GB | 350 GB |
 
-To prevent out-of-memory (OOM) crashes under heavy orchestration loops, Pheron Agent scales the context limits and quantization level of the Key-Value (KV) cache dynamically based on **RAM headroom** (available memory after model weight loading):
-
-| Free RAM Headroom | Max KV Cache Size | KV Quantization | FP16 Start Guard | Context Limit |
-|---|---|---|---|---|
-| **< 2 GB** | 4,096 tokens | 4-bit | 0 tokens (No FP16 start) | 4,096 |
-| **2 – 4 GB** | 8,192 tokens | 4-bit | First 256 tokens in FP16 | 8,192 |
-| **4 – 8 GB** | 16,384 tokens | 4-bit | First 256 tokens in FP16 | 16,384 |
-| **8 – 16 GB** | 32,768 tokens | 4-bit | First 256 tokens in FP16 | 32,768 |
-| **16 – 32 GB** | 65,536 tokens | 8-bit (if BW ≥ 200 GB/s) / 4-bit | First 256 tokens in FP16 | 65,536 |
-| **≥ 32 GB** | 131,072 tokens | None (FP16 KV) | FP16 throughout | 131,072 |
-
-> [NOTE]
-> **FP16 Start Guard:** To prevent quality degradation on critical prefix tokens (like system instructions and tool definitions), the first 256 tokens are generated in full FP16 precision. Subsequent tokens are quantized on-the-fly.
+Values between rows are interpolated; an 8 GB Mac gets half of the 16 GB budget.
 
 ---
 
-## 4. Speculative Decoding Optimization
+## 3. KV Cache Sizing
 
-Speculative Decoding speeds up local text generation by utilizing a smaller, fast **draft model** alongside the heavy **main model**. The draft model predicts a sequence of tokens, which are verified in parallel by the main model in a single GPU pass.
+The KV cache always runs in **full FP16 precision** — no KV quantization, so long tasks keep their accuracy. Its size is computed from the loaded model's real attention layout (full-attention layers × KV heads × head size) and whatever remains of the model memory budget after the weights:
 
-### Requirements & Trigger Conditions
-1. **Compatible tokenizer family:** The draft and main model must share the exact same vocabulary/tokenizer (e.g. Qwen3-0.6B draft paired with Qwen3-8B main).
-2. **Headroom requirement:** Requires at least **4 GB of RAM headroom** free.
-3. **Memory bandwidth:** Requires a chip with at least **130 GB/s bandwidth** (Mid Pro tier or higher).
-4. **Draft Token Sizing:**
-   - **BW ≥ 260 GB/s** (High Max tier): Speculates **6 tokens** ahead per step.
-   - **BW 130 – 260 GB/s** (Mid Pro tier): Speculates **4 tokens** ahead per step.
+`max context = (model budget − weights) ÷ bytes per token`, clamped to **2,048 – 131,072 tokens**.
 
-> [WARNING]
-> **KV Cache Compatibility:** Speculative decoding requires a trimmable KV Cache (`KVCacheSimple`) to backtrack rejected tokens. Since Quantized KV Cache in MLX does not support token trimming, **KV Cache Quantization is automatically disabled (`kvBits = nil`)** whenever speculative decoding is active.
+Hybrid models such as Qwen3.5 have only a few full-attention layers, so they reach long contexts even on 16 GB Macs. Tool outputs sent to the model are trimmed to fit this live window; the full output stays in the session.
 
 ---
 
-## 5. Apple Silicon RAM Profile Matrix & VLM Support
+## 4. Speculative Decoding
 
-Below is the verified profile matrix mapping Apple Silicon RAM capacities to local runnable models and VLM capabilities:
+Speculative decoding speeds up generation with a small, fast **draft model** whose guesses the main model verifies in a single GPU pass.
 
-| UMA RAM Tier | Compatible local models |
-| :---: | :--- |
-| **8 GB** | Qwen3-0.6B, Qwen3-1.7B, Qwen3-4B, Qwen3-8B · Llama-3.2-1B, Llama-3.2-3B, Llama-3.1-8B · Gemma-3-1B, Gemma-3-4B, Gemma-4-E4B · Mistral-7B · Phi-4-mini |
-| **16 GB** | *All 8 GB models plus:*<br>Qwen3-14B · Gemma-3-12B · Mistral-Nemo-12B, Mistral-Small-24B · Phi-4-14B · DeepSeek-Coder-V2-Lite |
-| **24 GB** | *All 16 GB models plus:*<br>Qwen3-32B, Qwen3-30B-A3B · Gemma-3-27B, Gemma-4-26B · Mistral-Small-3.2-24B |
-| **32 GB** | *All 24 GB models plus:*<br>Qwen3-Coder-30B |
-| **48 GB** | *All 32 GB models plus:*<br>Llama-3.3-70B |
-| **64 GB** | *All 48 GB models* (Note: Qwen3-72B was not released as a dense model, hence not present in this catalog). |
-| **128 GB** | *All 64 GB models plus:*<br>Mistral-Large-123B · Llama-4-Scout |
-| **192 GB** | *All 128 GB models plus:*<br>Qwen3-235B-A22B |
-| **512 GB** | *All 192 GB models plus:*<br>Qwen3-Coder-480B · Llama-4-Maverick |
+- **Llama 3.x models only:** they share a tokenizer with the bundled `Llama 3.2 1B` draft model. Qwen3.5 uses a hybrid attention/state-space design whose cache cannot be rolled back, so it runs without a draft model.
+- **Draft length** adapts to bandwidth: **6 tokens** per step at 260 GB/s or more, otherwise **4 tokens**.
+- Rolling back rejected tokens requires a trimmable FP16 cache, which is what Pheron Agent uses anyway.
 
-### 👁️ VLM (Vision Language Model) Support & Implementation Status
+---
 
-Pheron Agent features a fully implemented `VLMInferenceActor.swift` running natively on top of the Apple `MLXVLM` framework. Visual model integration handles screen reading and semantic understanding (specifically mapped to the `semantic_vision` tool / UBID 84):
+## 5. Vision Support
 
-* **RAM < 24 GB:** VLM is disabled. The `semantic_vision` tool yields a fallback mechanism that switches to local Optical Character Recognition (OCR), producing clear system degradation warnings without crashing.
-* **RAM 24–31 GB:** Auto-activates **`mlx-community/Qwen2.5-VL-3B-Instruct-4bit`** (~2.0 GB disk space, ~2.0 GB VRAM allocation).
-* **RAM 32 GB+:** Auto-activates **`mlx-community/Qwen3-VL-4B-Instruct-MLX-4bit`** (~2.5 GB disk space, ~2.5 GB VRAM allocation).
-
-> [!NOTE]
-> **User Override Option:** Users can bypass the automatic memory gating by setting the `vlmEnabled` override in `UserDefaults` (`UserDefaults.standard.set(true, forKey: "vlmEnabled")`). However, manual activation on low-RAM profiles may degrade KV Cache sizes and compromise overall stability.
-
-#### ⚠️ Catalog & Recommendation Gaps
-While the architecture scales dynamically with memory, the current codebase's `recommendedModelID()` function is hardcoded to only recommend the two models above. Higher-end visual tiers are currently not natively selected:
-* **Qwen2.5-VL-7B-Instruct-4bit** (Disk: ~4.5 GB, Min RAM: 48 GB) - *Unsupported by default selection logic.*
-* **Qwen2.5-VL-72B-Instruct-4bit** (Disk: ~41 GB, Min RAM: 64 GB) - *Unsupported by default selection logic.*
-* **Llama-4-Scout (multimodal)** (Disk: 61 GB, Min RAM: 128 GB) - *Unsupported by default selection logic.*
-
-To enable these, a future update to the `recommendedModelID()` catalog selection helper is required.
+- **In the main model (v1.1.0):** Qwen3.5/3.6/3.8, Gemma 3/4, Ministral 3 and Devstral Small load with their vision tower and are marked "Text + images" in the Model Hub. Image questions (`describe_image`, screen understanding) are answered by the loaded model itself.
+- **Vision-only fallback:** when the main model has no vision tower, the largest vision-only model that fits the budget (Qwen2.5-VL 7B, Qwen3-VL 4B or Qwen2.5-VL 3B; about 1.5 GB extra for the vision encoder) is used. If none fits, the agent falls back to on-device OCR and says so.
+- **Manual override:** `vlmEnabled` in `UserDefaults` forces vision-only models on or off; forcing them on a low-RAM Mac shrinks the KV cache.
 
 ---
 
@@ -188,12 +169,11 @@ Each folder must contain the following verified files resolved from Hugging Face
 6. **`special_tokens_map.json` (Recommended)**
    * Configures map indexes for special tags like `<|im_start|>`, `<|im_end|>`, `<|endoftext|>`.
 7. **`preprocessor_config.json` (Vision Models Only)**
-   * Configures the visual preprocessor grid parameters, normalisation, and patching size. **Absolutely required** for VLM execution (`Qwen2.5-VL-3B` and `Qwen3-VL-4B`).
+   * Configures the visual preprocessor grid parameters, normalisation, and patching size. **Absolutely required** for vision (both vision-only models and main models with a vision tower).
 8. **Weights Files (`.safetensors`) (Required)**
    * **Single-file models:** Smaller models (<4B parameters) load a single `model.safetensors` weight file.
    * **Sharded models:** Large parameters are split into shards. They must be named precisely `model-00001-of-XXXXX.safetensors` up to `model-XXXXX-of-XXXXX.safetensors` (where `XXXXX` is the total shard count).
-   * *Example (Qwen3-14B):* Must have `model-00001-of-00002.safetensors` and `model-00002-of-00002.safetensors`.
-   * *Example (Llama-3.3-70B):* Must have shards `model-00001-of-00008.safetensors` through `model-00008-of-00008.safetensors`.
+   * *Example:* a model split in two must have `model-00001-of-00002.safetensors` and `model-00002-of-00002.safetensors`, plus `model.safetensors.index.json`.
    * **Important:** If even one shard is missing or partially downloaded, the model load sequence will abort and roll back.
 
 

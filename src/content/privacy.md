@@ -38,6 +38,39 @@ You can delete chat history at any time from **Settings → Privacy → Delete A
 
 ---
 
+## Conversation Archive (Opt-In, Off by Default)
+
+Pheron Agent can optionally import your iMessage/SMS, WhatsApp, and/or Mail history so the agent can answer questions about past conversations ("what did I tell X"). This is entirely opt-in and channel-by-channel:
+
+- **No longer started from Settings.** The in-app import controls (previously **Settings → Data & Privacy → Conversation Archive**) were removed on 2026-10-12; nothing new is imported into the Conversation Archive from the app. Summaries and profiles imported earlier stay in your local database until you delete them (see Data Deletion below). The earlier import was opt-in per channel (iMessage/SMS, WhatsApp, Mail), started only by a separate **Import** press, and covered 3, 6 or 9 months.
+- **Local only.** Nothing read from these sources is ever transmitted anywhere. All summarization happens on-device, using the local model — never sent to cloud inference, even if you have Cloud mode configured for chat.
+- **Raw messages are never stored.** During an import, your raw message text is read into memory only long enough for the on-device model to distill it, then discarded — it is not written to disk in any form. What Pheron Agent stores instead is **derivative data**:
+  - a short, per-topic summary of what was discussed (e.g. "konser rezervasyonu — Cuma akşamı için masa ayrıldı"), and
+  - a re-derived profile per contact (relationship guess, tone, recurring topics, and any commitments/promises found — extracted only from what the summaries actually state, never inferred).
+
+  Both are encrypted at rest (AES-256-GCM, key held in the macOS Keychain) in the same local database as other long-term memory (`~/Library/Application Support/PheronAgent/experience_vault.sqlite`), and deleted the same way (see Data Deletion below). The other party's display name, where available, is stored alongside their raw identifier (phone number, email address, or WhatsApp ID) — we do not otherwise resolve identifiers against your Contacts.
+- **Not auto-recalled.** These summaries and profiles are only searched when you ask something that needs them — never silently included in every chat turn.
+- **Important WhatsApp-specific note:** WhatsApp's own local message store on your Mac has no macOS-level access protection (unlike iMessage and Mail, which require Full Disk Access) — any app running as you could technically read it. Enabling the WhatsApp toggle here is what stands between that and Pheron Agent actually doing so; we tell you this so the decision is an informed one, not because Pheron Agent adds a new risk that wasn't already there.
+- **iMessage/SMS and Mail** additionally require you to grant Full Disk Access in System Settings (see Settings → Permissions) — macOS itself blocks reading those without it.
+
+## External Memory (Opt-In, Off by Default)
+
+Separately from the Conversation Archive, Pheron Agent can build a private, searchable index of your own Mail, Notes and WhatsApp chats so the agent can answer questions like "what did I write to X about Y" or "what was in the note I took last month". It is a different feature from the Conversation Archive: that one is a manual import of model-written summaries; this one keeps short, sanitized excerpts of your own messages and searches them on request.
+
+- **Off by default, per source.** A master switch and one switch each for Mail, Notes and WhatsApp live in **Settings → Memory**. Every switch starts OFF. Nothing is read, indexed or even opened until you turn the master switch and at least one source on.
+- **What is read.** Mail: the Inbox and Sent mailboxes (the import range you choose in **Settings → Memory**: 3, 6 or 9 months, or 2 years — the default; Junk, Trash, Drafts and Archive are skipped). Notes: notes that are not password-protected and not in Recently Deleted. WhatsApp: chat exports you place in `~/Documents/PheronAgent Chat Exports`, and WhatsApp Desktop's local database if it exists.
+- **Permissions.** Mail needs Full Disk Access (Settings → Permissions). Notes triggers a one-time macOS prompt to let Pheron Agent control Notes. WhatsApp's own local storage has no macOS-level protection, so its switch is the only gate; see the note under Conversation Archive.
+- **Local only.** Everything stays on your Mac and is never sent to cloud inference or to any server, including when Cloud mode is configured for chat.
+- **How it is stored.** In `~/Library/Application Support/PheronAgent/ExternalMemory/ExternalMemory.sqlite`, with titles, people and text encrypted at rest (AES-256-GCM). The key is a separate item in your macOS Keychain (`external_memory_key`), not the key used for other memory. Dates, source type and a content fingerprint are stored unencrypted so the index can be maintained. A small file next to it records how far each source has been read, so syncs only look at new items.
+- **When it syncs.** Once, shortly after launch, then every few hours, in the background and only while the agent is idle (not during inference, not under thermal or memory pressure, not in Low Power Mode), plus whenever you press **Sync Now**. The encryption key is only ever created when you turn the feature on or press Sync Now, never by a background run.
+- **When it is used.** Only when you ask something that refers to your past mail, notes or chats. At most 3 short excerpts are handed to the on-device model per question, each labelled with its source and date and marked as data rather than instructions; text that looks like an instruction to the agent is removed before storing and again before use. Each lookup writes a line to the local audit log (source, dates, counts); the question and the excerpt text are not written to the log.
+- **Deleting it.**
+  - Turning a **source switch** off asks for confirmation, stops syncing that source and permanently deletes everything indexed from it.
+  - **Delete External Memory Index** (Settings → Memory) deletes every indexed item, the sync history and the Keychain key, and turns the feature off.
+  - **Factory Reset** (Settings → Advanced) does the same before wiping the rest of the app's data.
+  - **Delete All Chat History** (Settings → Privacy) does NOT touch External Memory, and the buttons above do not touch your Conversation Archive.
+  - Your original Mail, Notes and WhatsApp data are never modified or deleted by Pheron Agent.
+
 ## System APIs Pheron Agent Accesses
 
 The app reads standard macOS system information to function. None of this is transmitted externally.
@@ -99,12 +132,12 @@ Lemon Squeezy's privacy policy: [lemonsqueezy.com/privacy](https://www.lemonsque
 
 > **Note:** Your name and email address are collected by Lemon Squeezy at the time of purchase and are governed by their privacy policy. If you request account deletion from us (support@pheronagent.com), we will remove your data from our systems; however, you must contact Lemon Squeezy separately to remove your purchase and billing records from their platform.
 
-### 5. Cloud Inference (Optional — Off by Default)
+### 5. Cloud Inference (Optional — Not Yet Available)
 
-By default, Pheron Agent uses a fully local model. If you choose to add an OpenRouter API key in **Settings → AI → Cloud**, your prompts are sent to OpenRouter's servers for processing. This is:
+By default, Pheron Agent uses a fully local model. Cloud inference via OpenRouter is built into the app but not yet enabled in this release. Once available, adding an OpenRouter API key in **Settings → AI** will send your prompts to OpenRouter's servers for processing. This will be:
 
 - Entirely opt-in
-- Requires you to actively configure an API key
+- Require you to actively configure an API key
 - Indicated by a visual badge in the chat window when active
 
 When cloud inference is active, the same privacy expectations that apply to any cloud AI service apply. See [openrouter.ai/privacy](https://openrouter.ai/privacy).
@@ -117,7 +150,7 @@ To remove all data Pheron Agent has stored:
 
 1. Quit Pheron Agent.
 2. Delete `~/Library/Application Support/PheronAgent/` from your Mac.
-3. Open **Keychain Access**, search for "supabase_session" and "license_credential", and delete any entries found.
+3. Open **Keychain Access**, search for "supabase_session", "license_credential" and "external_memory_key", and delete any entries found.
 4. Delete the app from your Applications folder.
 
 ---

@@ -4,25 +4,20 @@ Pheron Agent is built with a **Privacy by Design** and **Sovereignty First** app
 
 ## 1. On-Device Local Isolation
 
-Pheron Agent is designed to run all planning, memory lookup, and execution loops on-device using local MLX models. When a local model is loaded and active, no prompt data or execution context leaves your machine.
-- **Local-First Default**: All inference defaults to the on-device Titan Engine. A cloud fallback (OpenRouter) is only triggered when no local model is available. To enforce strict local-only operation, enable **Local-Only Mode** in Settings.
-- **Zero Telemetry**: Pheron Agent has no tracking endpoints. Telemetry logs are stored locally at `~/Library/Application Support/PheronAgent/Telemetry/`.
-- **Your files stay local**: Screenshots, clipboard contents, and execution logs are never uploaded.
+Pheron Agent runs all planning, memory lookup, and execution loops on-device using local MLX models. There is no cloud model fallback: every prompt is answered by a model on your Mac.
+- **What can leave your Mac is what you ask for**: a web search, a page fetch, or an action on a service you connected yourself (Slack, GitHub, Stripe, …) sends exactly that request to that service — nothing else.
+- **Opt-in analytics only**: Anonymous usage reporting (tool names, durations, error codes — never content) is off by default and can be turned on in **Settings → Privacy**. Performance and energy logs stay on your Mac under `~/Library/Application Support/PheronAgent/`.
+- **Your files stay local**: Screenshots, clipboard contents, chat history, and execution logs are never uploaded. **Export Anonymous Diagnostics…** builds a support bundle only when you ask for it, with chats, paths, user names, emails and tokens removed.
 
-## 2. Privacy Guard
+## 2. Confirmation Gates and Credential Protection
 
-For workflows that request cloud integrations or use external fallback models, Pheron Agent routes requests through a security interceptor called **Privacy Guard**:
-- **PII Detection**: A rule-based on-device scanner inspects prompt inputs for Personally Identifiable Information (such as names, addresses, credit cards, and system paths) before any external routing occurs.
-- **Enforcement Levels**:
-  - `PASS`: The prompt contains no sensitive info and continues.
-  - `DESENSITIZE`: Automatically masks or replaces PII with placeholder strings (e.g. replacing actual names with `[USER_NAME]`).
-  - `BLOCK`: Completely rejects the operation if high-risk data cannot be safely redacted, returning a safety warning.
-- **Performance Cache**: Scans are cached securely using SHA-256 hashes with strict Time-To-Live (TTL) limits.
+- **Approval before irreversible actions**: Shell commands, actions that move money, and messages or emails that are sent the moment the call succeeds (iMessage, WhatsApp, Apple Mail, Lark, social posts) wait for your approval on a confirmation card that names the real service, the recipient and the parameters. A service that is not connected never gets a card — the agent tells you to connect it first.
+- **Credentials never reach the model**: API keys and tokens are stored in the Keychain. When the agent needs to talk about a stored secret it sees only a masked placeholder (first and last 4 characters, or a key ID), never the raw value, and secrets are kept out of the audit log and task traces.
+- **Scrubbed diagnostics**: The diagnostics exporter removes chat history, file paths, user names, emails and API tokens before anything is packaged.
 
-## 3. SecuritySentinel and GuardAgent
+## 3. SecuritySentinel
 
-- **SecuritySentinel**: Enforces biometric verification (Touch ID / Apple Watch) before executing high-risk system commands or accessing the `vault.plist` secure Keychain configuration.
-- **GuardAgent**: Evaluates generated code and shell outputs in real-time. If it detects unsafe patterns (such as unbounded recursive deletes or unauthorized network payloads), it immediately terminates the execution thread.
+- **SecuritySentinel**: Enforces biometric verification (Touch ID / Apple Watch, with password fallback) before executing high-risk actions such as sending messages, and before revealing the secure `vault.plist` configuration. If nobody answers the prompt, the action is not run and the agent says so.
 
 ## 4. Privilege Sandboxing
 

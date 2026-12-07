@@ -1,11 +1,15 @@
 # PheronAgent External Tool Integrations — Complete Capability Reference
-**Last updated:** 2026-06-21  
+**Last updated:** 2026-12-08 (v1.1.0)  
 **Purpose:** Single reference document for ALL external tool integrations in PheronAgent.
 
 ## Architecture Overview
-1. **Model Context Protocol (MCP) Servers** — Official JSON-RPC 2.0 servers (`Git`, `Memory`, `Playwright`, `Perplexity`, `Stripe`, `GitHub`, `Zapier`, `Notion`, `Unreal Engine`, `Lark`).
-2. **Direct REST API** — Authentication via Keychain HTTP headers (`Higgsfield`).
-3. **Custom Process Bridge** — Headless Python script execution (`Blender 3D`).
+1. **Model Context Protocol (MCP) Servers** — Official JSON-RPC 2.0 servers (`Git`, `Memory`, `Playwright`, `Perplexity`, `Stripe`, `GitHub`, `Zapier`, `Notion`, `Unreal Engine`, `Lark`, `Chrome DevTools`, `Xcode`, `Adobe`, `Autodesk APS`, and more in **Settings → Connections**).
+2. **Direct REST API** — Authentication via Keychain HTTP headers (`Higgsfield`, `LemonSqueezy`, `Kit`, and the LinkedIn/X/Instagram/TikTok/Facebook social-media set).
+3. **Custom Process Bridges** — Headless process execution (`Blender 3D`, `AutoCAD DXF`).
+
+**Protocol negotiation (v1.1.0):** the client first speaks MCP **2026-07-28** (`server/discover`); servers that do not support it yet automatically fall back to **2025-06-18** (`initialize` + `Mcp-Session-Id`), so no server is left inactive. A request timer only fails a request that is still unanswered, so a long tool call no longer kills a healthy server mid-task.
+
+**Connections hub:** every service in **Settings → Connections** has a direct link to its developer portal, a one-click **Copy Redirect URI** for OAuth apps, and a **Test Connection** button.
 
 ---
 
@@ -32,11 +36,13 @@
 - **Actions:** `perplexity_search`, `perplexity_ask`, `perplexity_research`, `perplexity_reason`.
 
 ## A.5 — `stripe_tool` (UBID 100) — Official Stripe MCP Server
-- **Command:** `npx -y @stripe/mcp@latest`
+- **Transport:** Streamable HTTP, Stripe's hosted server at `https://mcp.stripe.com` (the deprecated `@stripe/mcp` npm proxy is no longer used).
+- **Key:** an agent API key (or OAuth). From 2027-01-11 Stripe no longer accepts full-access secret keys or non-agent restricted keys for MCP.
 - **Status:** ✅ Live-Verified
-- **Actions:** `get_stripe_account_info`, `stripe_api_search`, `stripe_api_details`, `stripe_api_read`, `stripe_api_write`, `create_refund`, `search_stripe_resources`, `fetch_stripe_resources`.
+- **Actions:** read tools (`get_stripe_account_info`, `stripe_api_search`, `stripe_api_details`, `stripe_api_read`, `search_stripe_documentation`, `stripe_analytics`, `get_balance_summary`, …) run without a prompt; everything that writes or moves money (`stripe_api_write`, `create_refund`, `send_money`, `transfer_money`, …) waits for your approval on a confirmation card.
 
 ## A.6 — `github_tool` (UBID 101) — Official GitHub MCP Server
+- **Execution:** the official `github-mcp-server` binary (v2.3.0, checksum-verified), speaking MCP 2026-07-28.
 - **Status:** ✅ Live-Verified
 - **Actions:** ~70 tools across Repositories, Issues, Pull Requests, Actions, Discussions, Gists, Projects, Security Advisories, and Notifications.
 
@@ -59,6 +65,17 @@
 - **Actions:** `im_v1_message_create/list`, `im_v1_chat_create/list`, `im_v1_chatMembers_get`, `calendar_v4_calendarEvent_create/get/patch`, `calendar_v4_calendar_primary`, `calendar_v4_freebusy_list`, `contact_v3_user_batchGetId`, `bitable_v1_app_create`, `bitable_v1_appTable_create/list`, `bitable_v1_appTableField_list`, `bitable_v1_appTableRecord_create/search/update`, `docx_v1_document_rawContent`, `docx_builtin_search/import`, `task_v2_task_create/patch/addMembers/addReminders`, `wiki_v1_node_search`, `wiki_v2_space_getNode`, `drive_v1_permissionMember_create`.
 
 ---
+
+## A.11 — `adobe_creativity_tool` (UBID 174) — Adobe Creativity Cloud MCP Server
+- **Transport:** Streamable HTTP, Adobe's hosted server; sign in with your Adobe account (OAuth).
+- **Capabilities:** Firefly image generation and cloud tasks for Photoshop, Lightroom, Illustrator, Express, Premiere, InDesign and Adobe Stock.
+
+## A.12 — `adobe_desktop_tool` (UBID 175) — Adobe Desktop Apps MCP Suite
+- **Transport:** stdio (`adobe-mcp-suite`, requires Node.js).
+- **Capabilities:** controls the Adobe apps installed on your Mac — Photoshop, Illustrator, InDesign, Premiere Pro and After Effects.
+
+## A.13 — `autodesk_aps_tool` (UBID 177) — Autodesk Platform Services MCP Server
+- **Capabilities:** Autodesk Construction Cloud / BIM 360 hubs, projects, folders and cloud CAD metadata via your own APS app credentials.
 
 # SECTION B — Direct REST API Integrations
 
@@ -85,3 +102,7 @@
 ## C.1 — `blender_3d` (UBID 60) — Blender 3D Python Process Bridge
 - **Execution:** Headless `blender --background --python script.py` in sandbox.
 - **Capabilities:** 29+ actions covering mesh creation, materials, keyframe animations, camera rigs, modifiers, GLTF export, and custom Python `bpy` script execution.
+
+## C.2 — `autocad_dxf_tool` (UBID 176) — Local AutoCAD / DXF Engine
+- **Execution:** headless Python process (`ezdxf`), launched on demand — AutoCAD itself is not required.
+- **Capabilities:** create, read, edit and inspect 2D/3D DXF drawings (lines, polylines, circles, text, layers, blocks) and export an SVG preview.

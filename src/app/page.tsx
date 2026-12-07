@@ -136,12 +136,12 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className={styles.hero}>
-        <div className={styles.heroTagline}>{t("hero.badge", "v1.0.7 NOW AVAILABLE · SWIFT 6 & MLX ENGINE")}</div>
+        <div className={styles.heroTagline}>{t("hero.badge", "v1.1.0 NOW AVAILABLE · SWIFT 6 & MLX ENGINE")}</div>
         <h1 className={styles.heroTitle}>
           <span>{t("hero.title", "Native Autonomous AI Agent for macOS")}</span>
         </h1>
         <p className={styles.heroSubtitle}>
-          {t("hero.subtitle", "A fully autonomous, hardware-native AI agent running entirely on your Apple Silicon. Local MLX inference, ANE acceleration, and 96 integrated native tools. Privacy by design, autonomy by nature.")}
+          {t("hero.subtitle", "A fully autonomous, hardware-native AI agent running entirely on your Apple Silicon. Local MLX inference, on-device intent routing, and 104 integrated native tools. Privacy by design, autonomy by nature.")}
         </p>
 
         {/* Hero Screenshot */}
@@ -173,7 +173,7 @@ export default function Home() {
             <div className={styles.featureIcon}>🚀</div>
             <h3 className={styles.featureTitle}>{t("features.titan_title", "Titan Engine")}</h3>
             <p className={styles.featureDesc}>
-              {t("features.titan_desc", "On-device MLX inference featuring wired memory pinning, 4-bit KV quantization, rotating cache (up to 131K context), and speculative decoding via custom draft models.")}
+              {t("features.titan_desc", "On-device MLX inference with an FP16 KV cache sized to your Mac's memory (up to 131K context), prompt caching across tasks, and speculative decoding with a small draft model for Llama models.")}
             </p>
             <div className={styles.featureMeta}>
               <span className={styles.featureMetaDot} /> {t("features.titan_meta", "Local Inference")}
@@ -182,20 +182,20 @@ export default function Home() {
 
           <div className={`${styles.featureCard} glass-card`}>
             <div className={styles.featureIcon}>🧠</div>
-            <h3 className={styles.featureTitle}>{t("features.ane_title", "ANE Intent Classifier")}</h3>
+            <h3 className={styles.featureTitle}>{t("features.ane_title", "On-Device Intent Router")}</h3>
             <p className={styles.featureDesc}>
-              {t("features.ane_desc", "Hardware-accelerated task routing executed directly on the Apple Neural Engine. Routes prompts to tools, weather, chat, or LLM fallback in milliseconds.")}
+              {t("features.ane_desc", "Every request is classified on your Mac before planning: deterministic rules plus Apple's NaturalLanguage framework route it to the right tool category, a direct answer, or the full agent loop — without an extra LLM call.")}
             </p>
             <div className={styles.featureMeta}>
-              <span className={styles.featureMetaDot} /> {t("features.ane_meta", "Neural Engine")}
+              <span className={styles.featureMetaDot} /> {t("features.ane_meta", "Zero-LLM Routing")}
             </div>
           </div>
 
           <div className={`${styles.featureCard} glass-card`}>
             <div className={styles.featureIcon}>💾</div>
-            <h3 className={styles.featureTitle}>{t("features.memory_title", "Three-Layer Memory")}</h3>
+            <h3 className={styles.featureTitle}>{t("features.memory_title", "Layered Memory")}</h3>
             <p className={styles.featureDesc}>
-              {t("features.memory_desc", "Structured memory layers: L1 Hot Cache (12 messages), L2 Daily Notes, and L3 DreamBank long-term summaries coupled with Metal-accelerated RAG via custom Metal kernels.")}
+              {t("features.memory_desc", "Each task starts with a compact memory context — your profile, today's and yesterday's notes, knowledge-base snippets, a cross-session summary buffer, relevant habits and consolidated long-term memory — backed by Metal-accelerated vector search over past experience.")}
             </p>
             <div className={styles.featureMeta}>
               <span className={styles.featureMetaDot} /> {t("features.memory_meta", "Metal RAG")}
@@ -206,7 +206,7 @@ export default function Home() {
             <div className={styles.featureIcon}>⚡</div>
             <h3 className={styles.featureTitle}>{t("features.energy_title", "Energy Profiling")}</h3>
             <p className={styles.featureDesc}>
-              {t("features.energy_desc", "Monitored via `PheronEnergyDaemon` XPC helper utilizing `powermetrics` at 100ms intervals for exact, hardware-level Joule accounting per task execution.")}
+              {t("features.energy_desc", "Measured by the PheronEnergyDaemon helper, which samples CPU, GPU and ANE power with powermetrics every 500 ms for hardware-level Joule accounting per task.")}
             </p>
             <div className={styles.featureMeta}>
               <span className={styles.featureMetaDot} /> {t("features.energy_meta", "true joule accounting")}
@@ -215,9 +215,9 @@ export default function Home() {
 
           <div className={`${styles.featureCard} glass-card`}>
             <div className={styles.featureIcon}>🔒</div>
-            <h3 className={styles.featureTitle}>{t("features.privacy_title", "Privacy Guard")}</h3>
+            <h3 className={styles.featureTitle}>{t("features.privacy_title", "Safety Gates")}</h3>
             <p className={styles.featureDesc}>
-              {t("features.privacy_desc", "Rule-based + local LLM PII (Personally Identifiable Information) detection before any external routing, executing PASS, DESENSITIZE, or BLOCK decisions.")}
+              {t("features.privacy_desc", "Everything runs on-device. Irreversible actions — shell commands, payments, messages and emails — wait for your approval on a confirmation card, stored credentials are never shown to the model, and diagnostics are scrubbed before export.")}
             </p>
             <div className={styles.featureMeta}>
               <span className={styles.featureMetaDot} /> {t("features.privacy_meta", "Privacy Centric")}
@@ -509,26 +509,26 @@ export default function Home() {
 
             <div className={styles.changelogCard}>
               <div className={styles.changelogMeta}>
+                <span className={styles.changelogBadge}>1.1.0</span>
+                <span>Dec 8, 2026</span>
+              </div>
+              <span className={styles.changelogTitle}>Report Agent, Monthly Cost Analytics, Vision in the Main Model & Adobe/CAD Integrations</span>
+            </div>
+
+            <div className={styles.changelogCard}>
+              <div className={styles.changelogMeta}>
+                <span className={styles.changelogBadge}>1.0.7</span>
+                <span>Sep 19, 2026</span>
+              </div>
+              <span className={styles.changelogTitle}>Xcode/Simulator, TikTok, Expanded X/LinkedIn/Facebook & Conversation Archive</span>
+            </div>
+
+            <div className={styles.changelogCard}>
+              <div className={styles.changelogMeta}>
                 <span className={styles.changelogBadge}>1.0.6</span>
                 <span>Aug 1, 2026</span>
               </div>
               <span className={styles.changelogTitle}>Lark, LemonSqueezy & Kit Integrations, Audacity, Notes, Reminders & 22 Fixes</span>
-            </div>
-
-            <div className={styles.changelogCard}>
-              <div className={styles.changelogMeta}>
-                <span className={styles.changelogBadge}>1.0.5</span>
-                <span>Jul 24, 2026</span>
-              </div>
-              <span className={styles.changelogTitle}>Citation Safety & Expanded MCP Tools</span>
-            </div>
-
-            <div className={styles.changelogCard}>
-              <div className={styles.changelogMeta}>
-                <span className={styles.changelogBadge}>1.0.4</span>
-                <span>Jul 6, 2026</span>
-              </div>
-              <span className={styles.changelogTitle}>Multi-Turn Continuity & MCP Hub</span>
             </div>
 
           </div>

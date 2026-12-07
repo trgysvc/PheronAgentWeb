@@ -4,6 +4,32 @@ Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert
 
 Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), und dieses Projekt hält sich an [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-08
+
+### Hinzugefügt
+- **Report-Agent** — Berichte folgen jetzt einem festen Rechercheprozess: mehrere Suchmaschinen, tatsächlich gelesene Seiten, ein Belegregister, und jeder Satz wird aus einer zitierten Quelle geschrieben und vor der Auslieferung daran geprüft. Offizielle Quellen werden über Wikidata verifiziert, Sie bestätigen zuerst den Rechercheplan, und ein gestoppter Bericht liefert die bis dahin geschriebenen Abschnitte trotzdem aus.
+- **Monatliche Aufgaben- & Kostenanalyse** — Einstellungen > Kosten zeigt eine Monatsübersicht und einen Bericht mit drei Tabs (Aufgaben nach Kategorie, Effizienz & Messung, Kanäle, Modelle & Tage) mit gemessenem Energieverbrauch zu Ihrem eigenen Tarif sowie Markdown-Export. Der Agent beantwortet „Was hat dieser Monat gekostet?“ mit dem neuen Tool `monthly_cost_report`.
+- **Bildverständnis im Hauptmodell** — Modelle mit Vision-Tower (Qwen3.5/3.6/3.8, Gemma 3/4, Ministral 3, Devstral Small) laden mit Bildunterstützung und beantworten Bildfragen selbst, ohne zweites Modell im Speicher — auch Qwen3.5 9B auf Macs mit 16 GB.
+- **LLM-Infrastruktur & Katalog** — MLX auf mlx-swift 0.33.0 / mlx-swift-lm 3.33.0 aktualisiert; Modelle werden genau so geladen, wie sie veröffentlicht wurden, mit den Sampling-Einstellungen ihres Herausgebers, und die Engine entscheidet vor jedem Download, ob ein Modell lauffähig ist. Neu: Qwen3.8 27B, NVIDIA Nemotron 3.5 Lightning 30B-A3B, LFM2.5 24B-A2B, Qwen3.5 4B 3D-Coder und MiniCPM5 2B.
+- **Selbstlernendes Gedächtnis** — Hintergrundlernen wartet 45 Sekunden Leerlauf ab, gelernte Skills werden vor dem Speichern validiert, jede Skill-Änderung behält die vorherige Version, und fehlschlagende Skills werden automatisch repariert oder ausgemustert.
+- **Audiobearbeitung ohne Oberfläche (`audio_processor`)** — FFmpeg-basierte Rauschunterdrückung, Normalisierung, Zuschnitt, Fade, EQ, Kompressor, Tempo, Tonhöhe und Stille-Entfernung ohne geöffneten Audio-Editor, dazu eine vollständige, verlustfreie ID3v2.3/2.4-Tag-Engine.
+- **Adobe- & CAD-Integrationen** — Adobe Creativity (Cloud OAuth), Adobe Desktop Suite, Autodesk APS und eine lokale AutoCAD-/DXF-Engine mit SVG-Export.
+- **Connections Hub & Dual-Era MCP** — Entwicklerportal-Buttons, Redirect-URI-Kopieren mit einem Klick und Verbindungstest für alle 29 Dienste; MCP-Verbindungen verhandeln zuerst das Protokoll 2026-07-28 und fallen automatisch zurück. Insgesamt 104 Tools.
+- **Anonyme Diagnose exportieren** (Einstellungen > Datenschutz) — Ein datenschutzbereinigtes Support-Paket ohne Chatverlauf, Pfade, E-Mails oder Tokens.
+- **Live-Aktivitätsansicht & Fenster-Menü** — Eine laufende Aufgabe zeigt eine einklappbare Karte mit jedem Schritt, einer Live-Vorschau des Denkens und echten Cache-/Geschwindigkeitswerten; die App erhält ein Standard-Fenster-Menü (Minimieren, Zoomen, Chat ⌘0, Alle nach vorne bringen) und Schließen ⌘W.
+
+### Behoben
+- **Stabilität des Chatfensters** — Unterhaltungen bleiben getrennt (eine laufende Aufgabe erscheint nicht mehr in einem anderen Chat), Antworten erscheinen einmal und in der richtigen Reihenfolge, und eine abgeschlossene Aufgabe endet nicht mehr mit dem „planning loop“-Fehler.
+- **Kopieren & Einfügen** — ⌘C, ⌘V, ⌘X, ⌘A und ⌘Z funktionieren wieder in jedem Fenster; das Bearbeiten-Menü ist zurück.
+- **Audacity** — Audacity 4 (ohne Scripting-Unterstützung) wird nicht mehr gestartet; Sie werden zu Audacity 3.7.x oder `audio_processor` geleitet, und ein nicht ausgeführter Befehl wird nicht mehr als erledigt gemeldet.
+- **Sendebestätigung** — Apple Mail- und Lark-Nachrichten fragen jetzt vor dem Senden nach einer Bestätigung, wie alle anderen Nachrichten-Tools.
+- **Bestätigungskarten** — Lesbare Details, nur einmal angezeigt, mit dem tatsächlichen Dienst (WhatsApp oder iMessage) und Empfänger; keine Karte für einen nicht verbundenen Dienst, und eine bestätigte, aber fehlgeschlagene Aktion wird weder erneut abgefragt noch als „abgeschlossen“ gemeldet.
+- **Speichern im Gedächtnis** — Türkische „…hatırla“-Anfragen werden jetzt wirklich gespeichert, und das eigene Verhalten des Assistenten wird nicht mehr als Ihre Vorliebe erfasst.
+- **Verbindungsdauer** — Instagram läuft nicht mehr nach 60 Tagen ab, Slack-Tokens werden korrekt erneuert, und Stripe verbindet sich mit Stripes gehostetem Server.
+- **MCP-Server während einer Aufgabe** — Browser- und andere MCP-Server werden nicht mehr 15–30 Sekunden nach dem Start mitten in einer Aufgabe beendet.
+- **Engine-Start & Vision** — Die erste Anfrage nach dem Start wartet auf das Modell, statt mit „Engine not primed“ zu scheitern, und Qwen3.5-Vision-Modelle schlagen nach der ersten Antwort nicht mehr fehl.
+- **Geschwindigkeit** — Die festen Anweisungen des Agenten werden zwischen Aufgaben zwischengespeichert: Wiederholte Aufgaben antworten etwa doppelt so schnell, spätere Schritte einer mehrstufigen Aufgabe dauern Sekunden.
+
 ## [1.0.7] - 2026-09-19
 
 ### Hinzugefügt

@@ -110,9 +110,6 @@ For local model (Titan Engine):
 - Tools: `buildToolSpecs(for: session.activeTools)` — all registered tools as ToolSpecs
 - `complexity = 3` → `enableThinking = true` → model reasons before tool calls
 
-For cloud model (OpenRouter):
-- Falls back to legacy `generateAgenticPrompt()` with UBID instructions and `<final>` block format
-
 ---
 
 ## Chat Latency Optimization

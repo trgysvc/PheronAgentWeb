@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-08
+
+### Added
+- **Report Agent** — Reports now follow a fixed research process: several search engines, pages actually read, an evidence ledger, and every sentence written from a cited source and checked against it before delivery. Official sources are verified against Wikidata, you approve the research plan first, and a stopped report still delivers the sections written so far.
+- **Monthly Task & Cost Analytics** — Settings > Cost shows a monthly summary and a three-tab report (Tasks by Category, Efficiency & Measurement, Channels, Models & Days) with measured energy use priced at your own tariff, plus Markdown export. The agent can answer "what did this month cost?" with the new `monthly_cost_report` tool.
+- **Vision in the Main Model** — Models that ship a vision tower (Qwen3.5/3.6/3.8, Gemma 3/4, Ministral 3, Devstral Small) load with image support and answer image questions themselves, with no second model in memory — including Qwen3.5 9B on 16 GB Macs.
+- **LLM Infrastructure & Catalog** — MLX updated to mlx-swift 0.33.0 / mlx-swift-lm 3.33.0; models load exactly as published with their publisher's own sampling settings, and the engine decides whether a model can run before anything is downloaded. New: Qwen3.8 27B, NVIDIA Nemotron 3.5 Lightning 30B-A3B, LFM2.5 24B-A2B, Qwen3.5 4B 3D-Coder and MiniCPM5 2B.
+- **Self-Improving Memory** — Background learning waits for 45 seconds of idle time, learned skills are validated before saving, every skill update keeps its previous version, and failing skills are repaired or retired automatically.
+- **Headless Audio Editing (`audio_processor`)** — FFmpeg-based noise reduction, normalize, trim, fade, EQ, compressor, tempo, pitch and silence trimming with no audio editor open, plus a full non-destructive ID3v2.3/2.4 tag engine.
+- **Adobe & CAD Integrations** — Adobe Creativity (Cloud OAuth), Adobe Desktop Suite, Autodesk APS, and a local AutoCAD / DXF engine with SVG export.
+- **Connections Hub & Dual-Era MCP** — Developer-portal buttons, one-click Copy Redirect URI and Test Connection for all 29 services; MCP connections negotiate protocol 2026-07-28 first with automatic fallback. 104 tools in total.
+- **Export Anonymous Diagnostics** (Settings > Privacy) — A privacy-scrubbed support bundle with no chat history, paths, emails or tokens.
+- **Live Activity View & Window Menu** — A running task shows a collapsible card with every step, a live thinking preview and real cache/speed figures; the app gains a standard Window menu (Minimize, Zoom, Chat ⌘0, Bring All to Front) and Close ⌘W.
+
+### Fixed
+- **Chat Window Stability** — Conversations are kept apart (a running task no longer leaks into another chat), replies appear once and in order, and a finished task no longer ends with the "planning loop" error.
+- **Copy & Paste** — ⌘C, ⌘V, ⌘X, ⌘A and ⌘Z work again in every window; the Edit menu is back.
+- **Audacity** — Audacity 4 (which has no scripting support) is no longer launched; you are pointed to Audacity 3.7.x or `audio_processor`, and a command that did not run is no longer reported as done.
+- **Send Confirmation** — Apple Mail and Lark messages now ask for confirmation before sending, like every other message tool.
+- **Approval Cards** — Readable details, shown once, the real service (WhatsApp or iMessage) and recipient named; no card for a service that is not connected, and a failed approved action is no longer re-asked or reported as "completed".
+- **Memory Saving** — Turkish "…hatırla" requests are really saved, and the assistant's own behaviour is no longer recorded as your preferences.
+- **Connection Lifetimes** — Instagram no longer expires after 60 days, Slack tokens refresh correctly, and Stripe connects to Stripe's hosted server.
+- **MCP Servers Mid-Task** — Browser and other MCP servers are no longer shut down 15–30 seconds after starting, in the middle of a task.
+- **Engine Start-Up & Vision** — The first request after launch waits for the model instead of failing with "Engine not primed", and Qwen3.5 vision models no longer fail after the first answer.
+- **Speed** — The agent's fixed instructions are cached between tasks: repeated tasks answer about twice as fast and later steps of a multi-step task take seconds.
+
 ## [1.0.7] - 2026-09-19
 
 ### Added
