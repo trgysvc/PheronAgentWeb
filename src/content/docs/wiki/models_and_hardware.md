@@ -6,7 +6,7 @@ Pheron Agent is designed exclusively for on-device inference using Apple Silicon
 
 ## 1. Supported Local Models (v1.1.0 catalog)
 
-The Model Hub offers 40 models from the `mlx-community` Hugging Face organization, all 4-bit MLX. "Context" is the model's default context length; the real window is sized to your Mac's memory (section 3). "Images" marks models whose files include a vision tower: they answer image questions themselves, with no second model in memory.
+The Model Hub offers 40 models from the `mlx-community` Hugging Face organization, all 4-bit MLX; v1.1.1 adds 11 large MoE models (see below). "Context" is the model's default context length; the real window is sized to your Mac's memory (section 3). "Images" marks models whose files include a vision tower: they answer image questions themselves, with no second model in memory.
 
 ### Qwen
 | Model | Download | Min. RAM | Context | Tool Calling | Thinking | Images |
@@ -75,6 +75,23 @@ The Model Hub offers 40 models from the `mlx-community` Hugging Face organizatio
 | **Gemma 3 4B (Uncensored)** | 2.42 GB | 6 GB | 32K | — | — | — |
 | **Gemma 4 E4B (Uncensored)** | 3.97 GB | 8 GB | 64K | ✓ | ✓ | — |
 | **Llama 3.1 8B (Uncensored)** | 3.98 GB | 8 GB | 16K | — | — | — |
+
+### Large MoE models (coming in v1.1.1)
+These 11 models join the Model Hub with v1.1.1, for Macs with 96 GB to 512 GB of memory. Only a few billion parameters are active per token, but every expert stays in memory, so the RAM requirement follows the full download. Speeds have not been measured yet.
+
+| Model | Download | Min. RAM | Context | Tool Calling | Thinking | Images |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Qwen3.5 397B-A17B** | 208.51 GB | 512 GB | 256K | ✓ | ✓ | ✓ |
+| **Qwen3.5 122B-A10B** | 64.84 GB | 128 GB | 256K | ✓ | ✓ | ✓ |
+| **Qwen3-Coder 480B-A35B** | 251.55 GB | 512 GB | 256K | ✓ | — | — |
+| **Qwen3 235B-A22B Instruct 2507** | 123.17 GB | 256 GB | 256K | ✓ | — | — |
+| **Qwen3 235B-A22B Thinking 2507** | 123.17 GB | 256 GB | 256K | ✓ | ✓ | — |
+| **Qwen3-Next 80B-A3B Instruct** | 41.78 GB | 96 GB | 256K | ✓ | — | — |
+| **Qwen3-Next 80B-A3B Thinking** | 41.78 GB | 96 GB | 256K | ✓ | ✓ | — |
+| **Qwen3-Coder-Next 80B-A3B** | 41.78 GB | 96 GB | 256K | ✓ | — | — |
+| **GLM-4.7** | 184.94 GB | 512 GB | 200K | ✓ | ✓ | — |
+| **GLM-4.5-Air** | 56.03 GB | 128 GB | 128K | ✓ | ✓ | — |
+| **Nemotron 3 Super 120B-A12B** | 63.35 GB | 128 GB | 256K | ✓ | ✓ | — |
 
 Notes:
 - **MoE models** (Qwen3.6 35B-A3B, LFM2.5 24B-A2B, Nemotron 3.5 Lightning 30B-A3B) activate only a few billion parameters per token, but all experts stay in memory, so their RAM requirement follows their full size.

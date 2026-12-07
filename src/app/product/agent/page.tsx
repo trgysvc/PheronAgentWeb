@@ -50,7 +50,7 @@ export default function AgentPage() {
   ];
 
   const MODELS = [
-    // Generated from the app catalog (Sources/PheronAgentCore/LLM/ModelCatalog.swift, v1.1.0).
+    // Generated from the app catalog (Sources/PheronAgentCore/LLM/ModelCatalog.swift, v1.1.0 + v1.1.1 large MoE models).
     { name: "Qwen3.5 4B", arch: "Qwen 3.5", quant: "4-bit MLX", ram: "6 GB UMA", speed: "~80 tok/s (M4)", toolCall: "✓", thinking: "✓", note: "Text + images. 8K recommended context · 2.85 GB download." },
     { name: "Qwen3.5 9B", arch: "Qwen 3.5", quant: "4-bit MLX", ram: "10 GB UMA", speed: "~50 tok/s (M4)", toolCall: "✓", thinking: "✓", note: "Default model for 16 GB Macs. Text + images. 32K recommended context · 5.57 GB download." },
     { name: "Qwen3.5 9B OptiQ", arch: "Qwen 3.5", quant: "OptiQ 4-bit", ram: "14 GB UMA", speed: "~50 tok/s (M4)", toolCall: "✓", thinking: "✓", note: "Text + images. 32K recommended context · 7.65 GB download." },
@@ -85,6 +85,18 @@ export default function AgentPage() {
     { name: "Qwen3.5 4B 3D-Coder", arch: "Qwen 3.5", quant: "OptiQ 4-bit", ram: "7 GB UMA", speed: "~70 tok/s (M4) est.", toolCall: "✓", thinking: "✓", note: "Text + images. 8K recommended context · 3.69 GB download." },
     { name: "MiniCPM5 2B", arch: "MiniCPM5", quant: "4-bit MLX", ram: "3 GB UMA", speed: "~120 tok/s (M4) est.", toolCall: "✓", thinking: "✓", note: "8K recommended context · 1.33 GB download." },
     { name: "Nemotron 3.5 Lightning 30B-A3B", arch: "Nemotron-H MoE", quant: "4-bit MLX", ram: "24 GB UMA", speed: "~30 tok/s (M4 Pro) est.", toolCall: "✓", thinking: "✓", note: "MoE: all experts stay in memory. 32K recommended context · 16.57 GB download." },
+    // Large MoE models — added to the app catalog for v1.1.1 (96–512 GB Macs).
+    { name: "Qwen3.5 397B-A17B", arch: "Qwen 3.5 MoE", quant: "4-bit MLX", ram: "512 GB UMA", speed: "Not measured yet", toolCall: "✓", thinking: "✓", note: "Coming in v1.1.1. MoE: all experts stay in memory. Text + images. 17B active parameters; 256K context · 208.51 GB download." },
+    { name: "Qwen3.5 122B-A10B", arch: "Qwen 3.5 MoE", quant: "4-bit MLX", ram: "128 GB UMA", speed: "Not measured yet", toolCall: "✓", thinking: "✓", note: "Coming in v1.1.1. MoE: all experts stay in memory. Text + images. 10B active parameters; 256K context · 64.84 GB download." },
+    { name: "Qwen3-Coder 480B-A35B", arch: "Qwen 3 MoE", quant: "4-bit MLX", ram: "512 GB UMA", speed: "Not measured yet", toolCall: "✓", thinking: "—", note: "Coming in v1.1.1. MoE: all experts stay in memory. Coding agent. 35B active parameters; 256K context · 251.55 GB download." },
+    { name: "Qwen3 235B-A22B Instruct 2507", arch: "Qwen 3 MoE", quant: "4-bit MLX", ram: "256 GB UMA", speed: "Not measured yet", toolCall: "✓", thinking: "—", note: "Coming in v1.1.1. MoE: all experts stay in memory. 22B active parameters; 256K context · 123.17 GB download." },
+    { name: "Qwen3 235B-A22B Thinking 2507", arch: "Qwen 3 MoE", quant: "4-bit MLX", ram: "256 GB UMA", speed: "Not measured yet", toolCall: "✓", thinking: "✓", note: "Coming in v1.1.1. MoE: all experts stay in memory. Always reasons before answering. 22B active; 256K context · 123.17 GB download." },
+    { name: "Qwen3-Next 80B-A3B Instruct", arch: "Qwen3-Next MoE", quant: "4-bit MLX", ram: "96 GB UMA", speed: "Not measured yet", toolCall: "✓", thinking: "—", note: "Coming in v1.1.1. MoE: all experts stay in memory. 3B active parameters; 256K context · 41.78 GB download." },
+    { name: "Qwen3-Next 80B-A3B Thinking", arch: "Qwen3-Next MoE", quant: "4-bit MLX", ram: "96 GB UMA", speed: "Not measured yet", toolCall: "✓", thinking: "✓", note: "Coming in v1.1.1. MoE: all experts stay in memory. Always reasons before answering. 3B active; 256K context · 41.78 GB download." },
+    { name: "Qwen3-Coder-Next 80B-A3B", arch: "Qwen3-Next MoE", quant: "4-bit MLX", ram: "96 GB UMA", speed: "Not measured yet", toolCall: "✓", thinking: "—", note: "Coming in v1.1.1. MoE: all experts stay in memory. Coding agent. 3B active parameters; 256K context · 41.78 GB download." },
+    { name: "GLM-4.7", arch: "GLM-4.7 MoE", quant: "4-bit MLX", ram: "512 GB UMA", speed: "Not measured yet", toolCall: "✓", thinking: "✓", note: "Coming in v1.1.1. MoE: all experts stay in memory. ~32B active parameters; 200K context · 184.94 GB download." },
+    { name: "GLM-4.5-Air", arch: "GLM-4.5 MoE", quant: "4-bit MLX", ram: "128 GB UMA", speed: "Not measured yet", toolCall: "✓", thinking: "✓", note: "Coming in v1.1.1. MoE: all experts stay in memory. ~12B active parameters; 128K context · 56.03 GB download." },
+    { name: "Nemotron 3 Super 120B-A12B", arch: "Nemotron-H MoE", quant: "4-bit MLX", ram: "128 GB UMA", speed: "Not measured yet", toolCall: "✓", thinking: "✓", note: "Coming in v1.1.1. MoE: all experts stay in memory. 12B active parameters; 256K context · 63.35 GB download." },
     { name: "Qwen2.5-VL 3B", arch: "Qwen 2.5 VL", quant: "4-bit MLX", ram: "8 GB UMA", speed: "~20 tok/s (M2 Pro)", toolCall: "—", thinking: "—", note: "Vision-only model for image analysis (no tool calling). 32K recommended context · 2.88 GB download." },
     { name: "Qwen3-VL 4B", arch: "Qwen 3 VL", quant: "4-bit MLX", ram: "8 GB UMA", speed: "~18 tok/s (M3 Pro)", toolCall: "—", thinking: "—", note: "Vision-only model for image analysis (no tool calling). 32K recommended context · 2.89 GB download." },
     { name: "Qwen2.5-VL 7B", arch: "Qwen 2.5 VL", quant: "4-bit MLX", ram: "13 GB UMA", speed: "~10 tok/s (M3 Max)", toolCall: "—", thinking: "—", note: "Vision-only model for image analysis (no tool calling). 32K recommended context · 5.26 GB download." },
@@ -96,8 +108,8 @@ export default function AgentPage() {
   const HW_TIERS = [
     { chip: "Starter · base chips (M1–M4)", models: "4B – 9B models", speed: "under 125 GB/s memory bandwidth", features: ["Titan Engine", "Intent Router", "104 Tools", "FP16 KV Cache", "Text + Images (Qwen3.5 9B)"], highlight: false },
     { chip: "Mid · Pro chips", models: "9B – 27B models", speed: "125–260 GB/s memory bandwidth", features: ["Titan Engine", "Intent Router", "104 Tools", "FP16 KV Cache", "Text + Images"], highlight: true },
-    { chip: "High · Max chips", models: "27B – 35B and MoE models", speed: "260–600 GB/s memory bandwidth", features: ["Titan Engine", "Intent Router", "104 Tools", "FP16 KV Cache", "Up to 131K Context"], highlight: false },
-    { chip: "Ultra · Ultra chips", models: "Up to 70B models", speed: "600+ GB/s memory bandwidth", features: ["Titan Engine", "Intent Router", "104 Tools", "FP16 KV Cache", "Up to 131K Context"], highlight: false },
+    { chip: "High · Max chips", models: "27B – 35B models; 80B–122B MoE with 96–128 GB (v1.1.1)", speed: "260–600 GB/s memory bandwidth", features: ["Titan Engine", "Intent Router", "104 Tools", "FP16 KV Cache", "Up to 131K Context"], highlight: false },
+    { chip: "Ultra · Ultra chips", models: "70B dense; 235B–480B MoE with 256–512 GB (v1.1.1)", speed: "600+ GB/s memory bandwidth", features: ["Titan Engine", "Intent Router", "104 Tools", "FP16 KV Cache", "Up to 131K Context"], highlight: false },
   ];
 
   return (
