@@ -1,14 +1,16 @@
 # Privacy Policy
 
-*Effective date: June 1, 2026*
+*Effective date: June 1, 2026 · Last updated: December 9, 2026*
 
-**Your conversations never leave your Mac.** No messages, no files, no task history — nothing you type into Pheron Agent is ever transmitted to our servers or any third party, unless you explicitly choose to use cloud inference (explained below).
+This policy covers **Pheron Agent** for macOS and its iPhone companion app, **Pheron Agent Remote**.
+
+**Your conversations are not sent to us.** No messages, no files, no task history — nothing you type into Pheron Agent is ever transmitted to our servers. Content leaves your Mac only when you use a feature that needs it, and only to where that feature needs it: an iPhone you have paired with your Mac, a web search or web page the agent opens for you, a third-party service you connect, or cloud inference once you enable it. Each is described below.
 
 ---
 
 ## What Pheron Agent Does Not Do
 
-- Does not transmit your prompts, responses, or task history anywhere — ever.
+- Does not transmit your prompts, responses, or task history to us — ever, and to no one else except as described under **What Gets Transmitted** below.
 - Does not collect usage analytics by default. An opt-in anonymous reporting toggle is available in **Settings → Privacy** and is off by default.
 - Does not include advertising SDKs or third-party tracking libraries.
 - Does not sell your data to any third party.
@@ -33,8 +35,34 @@ Everything Pheron Agent saves stays on your Mac:
 | Performance metrics | `~/Library/Application Support/PheronAgent/telemetry/` | On-device Analytics dashboard |
 | Settings | macOS UserDefaults | App configuration |
 | License credential | macOS Keychain | License validation |
+| Paired iPhones (device name, device ID, public key) | macOS Keychain (`remote.pairedDevices.v1`) | Pheron Agent Remote: which iPhones may connect |
+| Remote access certificate and key | macOS Keychain (`remote.serverIdentity.v1`) | Pheron Agent Remote: encrypting the iPhone connection |
+| API keys and tokens for services you connect | macOS Keychain | Using those services on your behalf |
 
 You can delete chat history at any time from **Settings → Privacy → Delete All Chat History**.
+
+---
+
+## Pheron Agent Remote — iPhone Companion (Opt-In, Off by Default)
+
+Pheron Agent Remote lets you use Pheron Agent on your Mac from your iPhone. It works only between your iPhone and your own Mac on your local network. **There is no Pheron server in between, no account, and the iPhone app does not work outside your local network.**
+
+**On your Mac**
+
+- **Off by default.** Remote access starts only when you turn on **Allow iPhone remote access** in **Settings → AI → PheronAgent Remote (iPhone)**, and an iPhone can connect only after you pair it by scanning a code shown on your Mac's screen.
+- **Local network only.** While remote access is on, your Mac announces itself on your local network (Bonjour) under its computer name so your iPhone can find it. Devices on the same network can see that name.
+- **What is sent to a paired iPhone:** what the conversation window shows — conversation titles, messages, task progress and approval requests — and, for notifications, short alerts (whether a task finished or needs your approval, the conversation title and up to 400 characters of the answer).
+- **What a paired iPhone can do:** the same as the conversation window — send messages, answer approval requests, stop a task, start, select, rename or delete a conversation.
+- **Encryption and authentication.** Every connection is encrypted with TLS 1.3 using a certificate created on your Mac; the iPhone checks it against the fingerprint in the pairing code. Each iPhone proves its identity with a private key that never leaves the iPhone (kept in its Secure Enclave where available).
+- **Stored:** the paired iPhones' names, IDs and public keys, and your Mac's remote access certificate, in the macOS Keychain (see the table above). Remove an iPhone at any time in the same section; turning remote access off stops all connections.
+
+**On your iPhone**
+
+- **No data collection.** Pheron Agent Remote has no account, no analytics, no advertising and no tracking, and sends nothing to us or to any third party. It talks only to your paired Mac.
+- **Stored on the iPhone:** the paired Mac's name and certificate fingerprint and the iPhone's own device key (iOS Keychain, this device only, not included in backups), your appearance choice, and — if you set up notifications — the names of your home Wi-Fi networks (iOS network extension settings). Conversations are shown while the app is connected and are not saved on the iPhone.
+- **Notifications (optional).** If you add home Wi-Fi networks and allow notifications, iOS keeps a connection to your Mac while your iPhone is on those networks, even when the app is closed, and shows the Mac's alerts as notifications. Depending on your iOS notification settings, their text can appear on the Lock Screen. You can remove the networks in the app's Settings or turn notifications off in iOS Settings at any time.
+- **Permissions.** Camera: only to scan the pairing code. Local Network: to find and connect to your Mac. Notifications: only if you choose to set them up.
+- **Deleting it.** **Unpair This iPhone** in the app's Settings deletes the pairing and the notification setup; deleting the app removes everything it stored. Also remove the iPhone in your Mac's Settings.
 
 ---
 
@@ -142,6 +170,18 @@ By default, Pheron Agent uses a fully local model. Cloud inference via OpenRoute
 
 When cloud inference is active, the same privacy expectations that apply to any cloud AI service apply. See [openrouter.ai/privacy](https://openrouter.ai/privacy).
 
+### 6. Model Downloads (Hugging Face)
+
+The local AI models Pheron Agent runs are downloaded from Hugging Face (huggingface.co) when you install or switch models. The request contains the model's file names and your IP address (inherent to any network request); no account, prompts or content are sent. Hugging Face's privacy policy: [huggingface.co/privacy](https://huggingface.co/privacy)
+
+### 7. Web Search and Web Pages
+
+When a task needs current information, the agent searches the web and may open web pages. The search query (written by the agent from your request) and the page addresses are sent to the search provider or the website, with your IP address. Search providers, in order: Serper and Brave Search (only if you add their API keys in Settings), then DuckDuckGo and Google; as a last resort Safari. Your conversation itself is not sent. Each provider's own privacy policy applies to what it receives.
+
+### 8. Services You Connect
+
+You can connect third-party services (for example GitHub, Notion, Slack, Figma, Adobe, Autodesk, Stripe or social networks) through **Settings → Connections**. Nothing is sent to a service until you connect it with your own account or key, and then only what a task you ask for needs (for example the text of a post you ask the agent to publish, or a search in your Notion workspace). Your keys and tokens are stored in the macOS Keychain. Each service's own privacy policy applies to the data it receives; you can disconnect a service at any time in Settings.
+
 ---
 
 ## Data Deletion
@@ -150,8 +190,9 @@ To remove all data Pheron Agent has stored:
 
 1. Quit Pheron Agent.
 2. Delete `~/Library/Application Support/PheronAgent/` from your Mac.
-3. Open **Keychain Access**, search for "supabase_session", "license_credential" and "external_memory_key", and delete any entries found.
+3. Open **Keychain Access**, search for "supabase_session", "license_credential", "external_memory_key", "remote.pairedDevices.v1" and "remote.serverIdentity.v1", and delete any entries found.
 4. Delete the app from your Applications folder.
+5. On your iPhone, delete Pheron Agent Remote (this removes everything it stored).
 
 ---
 
@@ -164,6 +205,10 @@ If you are located in the EU or EEA, you have rights under the General Data Prot
 ### California (CCPA / CPRA)
 
 If you are a California resident, you have the right to know what personal information is collected, to delete it, to opt out of sale (we do not sell data), and to non-discrimination for exercising these rights.
+
+### Third Parties
+
+We do not share your data with third parties. The services listed under **What Gets Transmitted** receive data directly from your Mac only when you use the related feature, and handle it under their own privacy policies; we require the providers we choose for our own operations (Supabase, Lemon Squeezy) to protect it at least as this policy does.
 
 ### Other Jurisdictions
 
