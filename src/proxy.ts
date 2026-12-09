@@ -33,6 +33,38 @@ function buildCsp(nonce: string): string {
     .trim();
 }
 
+/** The visitor's language: the saved cookie, else the browser's Accept-Language, else English. */
+function preferredLocale(request: NextRequest): string {
+  let locale: string | undefined = request.cookies.get("pheron_language")?.value;
+  if (!locale || !SUPPORTED_LOCALES.includes(locale)) {
+    const acceptLang = (request.headers.get("accept-language") || "").toLowerCase();
+    if (acceptLang.includes("tr")) locale = "tr";
+    else if (acceptLang.includes("zh-tw") || acceptLang.includes("zh-hant") || acceptLang.includes("zh-hk")) locale = "zh-TW";
+    else if (acceptLang.includes("zh")) locale = "zh-CN";
+    else if (acceptLang.includes("ja")) locale = "ja";
+    else if (acceptLang.includes("es")) locale = "es";
+    else if (acceptLang.includes("fr")) locale = "fr";
+    else if (acceptLang.includes("de")) locale = "de";
+    else if (acceptLang.includes("pt")) locale = "pt";
+    else if (acceptLang.includes("ko")) locale = "ko";
+    else if (acceptLang.includes("hi")) locale = "hi";
+    else locale = DEFAULT_LOCALE;
+  }
+
+  return locale;
+}
+
+const LEGAL_DOCUMENTS = ["privacy", "terms", "refund", "data-use"];
+
+/** /privacy (no language) → /privacy/<visitor's language>; same for terms, refund and data-use. */
+function getLegalLocaleRedirect(request: NextRequest): URL | null {
+  const segments = request.nextUrl.pathname.split("/").filter(Boolean);
+  if (segments.length !== 1 || !LEGAL_DOCUMENTS.includes(segments[0])) return null;
+  const url = new URL(`/${segments[0]}/${preferredLocale(request)}`, request.url);
+  url.search = request.nextUrl.search;
+  return url;
+}
+
 function getDocsLocaleRedirect(request: NextRequest): URL | null {
   const { pathname } = request.nextUrl;
 
@@ -50,22 +82,7 @@ function getDocsLocaleRedirect(request: NextRequest): URL | null {
     return null;
   }
 
-  // Determine preferred locale from cookie or accept-language
-  let locale = request.cookies.get("pheron_language")?.value;
-  if (!locale || !SUPPORTED_LOCALES.includes(locale)) {
-    const acceptLang = (request.headers.get("accept-language") || "").toLowerCase();
-    if (acceptLang.includes("tr")) locale = "tr";
-    else if (acceptLang.includes("zh-tw") || acceptLang.includes("zh-hant") || acceptLang.includes("zh-hk")) locale = "zh-TW";
-    else if (acceptLang.includes("zh")) locale = "zh-CN";
-    else if (acceptLang.includes("ja")) locale = "ja";
-    else if (acceptLang.includes("es")) locale = "es";
-    else if (acceptLang.includes("fr")) locale = "fr";
-    else if (acceptLang.includes("de")) locale = "de";
-    else if (acceptLang.includes("pt")) locale = "pt";
-    else if (acceptLang.includes("ko")) locale = "ko";
-    else if (acceptLang.includes("hi")) locale = "hi";
-    else locale = DEFAULT_LOCALE;
-  }
+  const locale = preferredLocale(request);
 
   const restOfPath = segments.slice(2).join("/");
   return new URL(`/resources/docs/${locale}${restOfPath ? `/${restOfPath}` : ""}`, request.url);
@@ -75,7 +92,7 @@ export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = buildCsp(nonce);
 
-  const redirectUrl = getDocsLocaleRedirect(request);
+  const redirectUrl = getDocsLocaleRedirect(request) ?? getLegalLocaleRedirect(request);
   if (redirectUrl) {
     const redirect = NextResponse.redirect(redirectUrl, 307);
     redirect.headers.set("Content-Security-Policy", csp);

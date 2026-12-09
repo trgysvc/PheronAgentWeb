@@ -263,10 +263,10 @@ export default function ResourcesClientLayout({ children }: { children: React.Re
               <div className={styles.footerColumn}>
                 <span className={styles.columnTitle}>{t("footer.legal", "Legal")}</span>
                 <ul className={styles.columnList}>
-                  <li><Link href="/terms" className={styles.footerLink}>{t("footer.terms", "Terms of Service")}</Link></li>
-                  <li><Link href="/privacy" className={styles.footerLink}>{t("footer.privacy", "Privacy Policy")}</Link></li>
-                  <li><Link href="/refund" className={styles.footerLink}>{t("footer.refund", "Refund Policy")}</Link></li>
-                  <li><Link href="/data-use" className={styles.footerLink}>{t("footer.dataUse", "Data Use")}</Link></li>
+                  <li><Link href={`/terms/${language}`} className={styles.footerLink}>{t("footer.terms", "Terms of Service")}</Link></li>
+                  <li><Link href={`/privacy/${language}`} className={styles.footerLink}>{t("footer.privacy", "Privacy Policy")}</Link></li>
+                  <li><Link href={`/refund/${language}`} className={styles.footerLink}>{t("footer.refund", "Refund Policy")}</Link></li>
+                  <li><Link href={`/data-use/${language}`} className={styles.footerLink}>{t("footer.dataUse", "Data Use")}</Link></li>
                   <li><Link href={getDocPath("/resources/docs/security")} className={styles.footerLink}>{t("footer.security", "Security")}</Link></li>
                 </ul>
               </div>

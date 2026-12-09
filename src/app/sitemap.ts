@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import type { MetadataRoute } from "next";
 import { DOCS_CONTENT_LANG, SITE_URL } from "../lib/seo";
+import { LEGAL_DOCUMENTS, LEGAL_LANGUAGES } from "../lib/legal";
 
 const STATIC_PATHS = [
   "/",
@@ -13,10 +14,6 @@ const STATIC_PATHS = [
   "/get-in-touch",
   "/resources/learn",
   "/resources/help",
-  "/privacy",
-  "/terms",
-  "/refund",
-  "/data-use",
 ];
 
 function docSlugs(dir: string, base: string): string[] {
@@ -38,6 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const docs = docSlugs(docsDir, docsDir)
     .filter((s) => s !== "index")
     .map((s) => `/resources/docs/${DOCS_CONTENT_LANG}/${s}`);
-  const all = [...STATIC_PATHS, `/resources/docs/${DOCS_CONTENT_LANG}`, ...docs];
+  // Legal pages are translated, so every language has its own canonical URL.
+  const legal = LEGAL_DOCUMENTS.flatMap((name) => LEGAL_LANGUAGES.map((lang) => `/${name}/${lang}`));
+  const all = [...STATIC_PATHS, ...legal, `/resources/docs/${DOCS_CONTENT_LANG}`, ...docs];
   return all.map((p) => ({ url: `${SITE_URL}${p === "/" ? "" : p}` }));
 }

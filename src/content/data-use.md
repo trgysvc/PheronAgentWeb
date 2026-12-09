@@ -27,7 +27,7 @@ To ensure maximum security on macOS, all sensitive configuration keys and creden
 
 ## 3. Remote Services & Optional Integrations
 
-The main network connections are summarised below; the complete list is in the [Privacy Policy](/privacy), which takes precedence if the two ever differ.
+The main network connections are summarised below; the complete list is in the [Privacy Policy](/privacy/en), which takes precedence if the two ever differ.
 
 1. **Authentication**: App sign-in uses Apple Sign In. Our backend (Supabase, hosted in the EU) stores your user ID and email to verify your account state and, once you activate a license, your license key, activation ID and Mac name.
 2. **License Validation**: Lemon Squeezy processes key validation on every app launch while online (the app keeps working normally while offline), verifying only the license key string and your device's hostname. Your purchase and billing records are stored by Lemon Squeezy under their own privacy policy; to remove that data, contact Lemon Squeezy directly in addition to any deletion request sent to us.

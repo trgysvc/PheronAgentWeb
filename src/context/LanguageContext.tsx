@@ -17,6 +17,9 @@ import hi from "../i18n/translations/hi";
 
 type Dictionaries = Record<string, Record<string, string>>;
 
+/** /privacy/<lang>, /terms/<lang>, /refund/<lang>, /data-use/<lang> */
+const LEGAL_PATH = /^\/(privacy|terms|refund|data-use)\/([A-Za-z-]+)\/?$/;
+
 const dictionaries: Dictionaries = {
   en,
   tr,
@@ -61,13 +64,16 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
 
   useEffect(() => {
-    // Initial auto-detection
+    // Initial auto-detection. A legal page's URL (/privacy/<lang>) names its language, and wins.
     let initialLang = DEFAULT_LANGUAGE;
+    const legalMatch = pathname ? pathname.match(LEGAL_PATH) : null;
 
     const savedLocal = typeof window !== "undefined" ? localStorage.getItem("pheron_language") : null;
     const savedCookie = getCookie("pheron_language");
 
-    if (savedLocal && LANGUAGES.some((l) => l.code === savedLocal)) {
+    if (legalMatch && LANGUAGES.some((l) => l.code === legalMatch[2])) {
+      initialLang = legalMatch[2];
+    } else if (savedLocal && LANGUAGES.some((l) => l.code === savedLocal)) {
       initialLang = savedLocal;
     } else if (savedCookie && LANGUAGES.some((l) => l.code === savedCookie)) {
       initialLang = savedCookie;
@@ -101,6 +107,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem("pheron_language", validLang);
     }
     setCookie("pheron_language", validLang);
+
+    // On a legal page, open the same document in the new language
+    const legalMatch = pathname ? pathname.match(LEGAL_PATH) : null;
+    if (legalMatch) {
+      router.push(`/${legalMatch[1]}/${validLang}`);
+      return;
+    }
 
     // If currently on a doc page, navigate to the updated language route
     if (pathname && pathname.startsWith("/resources/docs")) {

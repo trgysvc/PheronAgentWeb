@@ -1,19 +1,15 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
-import Link from "next/link";
 import styles from "../page.module.css";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
-import { useLanguage } from "../../context/LanguageContext";
 
 interface LegalClientProps {
+  /** The document rendered on the server in the language named by the URL (/privacy/<lang>). */
   htmlContent: string;
 }
 
 export default function LegalClient({ htmlContent }: LegalClientProps) {
-  const { language, setLanguage, t } = useLanguage();
 
   return (
     <div className={styles.container}>
