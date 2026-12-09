@@ -17,9 +17,14 @@ This policy covers **Pheron Agent** for macOS and its iPhone companion app, **Ph
 
 ## What Pheron Agent Requires
 
-Pheron Agent uses **Supabase Auth** for account management, with **Sign in with Apple** as the authentication method. When you sign in, you authenticate directly with Apple (Face ID, Touch ID, or password) — your Apple ID credentials are never shared with us. Apple confirms your identity to Supabase, which creates your account and issues a session token to the app. Only your unique user ID and email address are stored in our Supabase backend. Your conversations and files are never sent to Supabase — only your authentication session is stored there.
+Pheron Agent uses **Supabase Auth** for account management, with **Sign in with Apple** as the authentication method. When you sign in, you authenticate directly with Apple (Face ID, Touch ID, or password) — your Apple ID credentials are never shared with us. Apple confirms your identity to Supabase, which creates your account and issues a session token to the app. Our Supabase backend stores only:
 
-If you enable anonymous usage reporting in Settings, aggregated usage events (tool names, duration, error codes — no content) are also stored in Supabase. You can disable this at any time, and the data is deleted on request.
+- your user ID and the email address Apple gives us (an Apple private relay address if you chose **Hide My Email**), and your name only if Apple shares it;
+- once you activate a license, your license key, the Lemon Squeezy activation ID and the activating Mac's name, linked to your user ID, so we can help with license questions and transfers.
+
+Your conversations and files are never sent to Supabase. Our Supabase project is hosted in the EU (Frankfurt, Germany).
+
+If you enable anonymous usage reporting in Settings, usage events (tool names, duration, error codes — no content) are also stored in Supabase under a random ID created on your Mac, which is not linked to your account or email. You can disable this at any time, and the data is deleted on request.
 
 ---
 
@@ -122,7 +127,7 @@ Pheron Agent uses Supabase Auth with Sign in with Apple as the provider. The flo
 2. Apple returns a token to the app — your Apple ID credentials never leave Apple.
 3. The app forwards that token to Supabase, which verifies it and issues a session token back to the app.
 
-Supabase stores your **user ID** and **email** to maintain your session. Your session is kept locally in the macOS Keychain and refreshed automatically. We do not sell or share this data.
+Supabase stores your **user ID** and **email** to maintain your session (plus the license data described under **What Pheron Agent Requires**). Your session is kept locally in the macOS Keychain and refreshed automatically. We do not sell or share this data.
 
 ### 2. Automatic Update Check (Sparkle)
 
@@ -133,7 +138,7 @@ Pheron Agent uses the Sparkle framework to check for updates. When it checks, it
 - CPU architecture (Apple Silicon)
 - IP address (inherent to any network request)
 
-No personal identifiers, no usage data, no conversation content. The IP address is used only for routing the network request and is not stored or logged on our end.
+No personal identifiers, no usage data, no conversation content. We do not use the IP address for anything; our hosting provider may keep it briefly in standard access logs.
 
 ### 3. Optional Anonymous Analytics (Supabase) — Off by Default
 
@@ -142,6 +147,7 @@ If you enable **Share Anonymous Usage Data** in Settings → Privacy, Pheron Age
 - Tool name, duration in milliseconds, and error code (if any) — never the content of your task
 - Session start and end events, and the model ID in use
 - App version and macOS version
+- A random ID created on your Mac for this installation — not your account ID, and not derived from your hardware
 
 No prompts, file contents, or personal information are ever included. You can turn this off at any time, and all stored events are deleted on request at support@pheronagent.com.
 
@@ -154,11 +160,11 @@ When you activate your license key, Pheron Agent sends to Lemon Squeezy:
 
 This happens once at activation, then again on every app launch while you're online — only the license key and a device identifier are sent to verify the license is still valid. Your name, email, or any personal data is not sent from the app — Lemon Squeezy already has your email from the purchase, and we do not re-send it.
 
-If your device is offline, Pheron Agent keeps working normally for up to 24 hours since the last successful check. Offline use does not lock or disable the app — validation simply resumes the next time an internet connection is available.
+If your Mac is offline, Pheron Agent keeps working normally. Offline use does not lock or disable the app — validation simply resumes the next time an internet connection is available.
 
 Lemon Squeezy's privacy policy: [lemonsqueezy.com/privacy](https://www.lemonsqueezy.com/privacy)
 
-> **Note:** Your name and email address are collected by Lemon Squeezy at the time of purchase and are governed by their privacy policy. If you request account deletion from us (support@pheronagent.com), we will remove your data from our systems; however, you must contact Lemon Squeezy separately to remove your purchase and billing records from their platform.
+> **Note:** Lemon Squeezy is the merchant of record for Pheron Agent: it sells the license, takes payment and handles refunds. Your name, email address and payment details are collected by Lemon Squeezy at the time of purchase and are governed by their privacy policy; according to that policy they are stored in the United States. We never receive or store your card details. If you request account deletion from us (support@pheronagent.com), we will remove your data from our systems; however, you must contact Lemon Squeezy separately to remove your purchase and billing records from their platform.
 
 ### 5. Cloud Inference (Optional — Not Yet Available)
 
@@ -200,7 +206,11 @@ To remove all data Pheron Agent has stored:
 
 ### EU / EEA (GDPR)
 
-If you are located in the EU or EEA, you have rights under the General Data Protection Regulation including the right to access, rectify, erase, restrict, and object to processing of your personal data. We hold your email address and a unique user ID in our authentication system (Supabase). To request deletion of this data, contact us at the address below and we will remove it within 30 days.
+If you are located in the EU or EEA, you have rights under the General Data Protection Regulation including the right to access, rectify, erase, restrict, and object to processing of your personal data. We hold the account and license data listed under **What Pheron Agent Requires** in Supabase. We use it to provide your account and license (performance of our contract with you); anonymous usage data is sent only with your consent, which you can withdraw in Settings. We keep this data until you ask us to delete it. To request access or deletion, contact us at the address below and we will respond within 30 days.
+
+### Turkey (KVKK)
+
+The data controller under the Turkish Personal Data Protection Law (KVKK, No. 6698) is Turgay Savacı, Istanbul, Turkey. You can ask whether your data is processed, request access, correction or deletion, and exercise your other rights under Article 11 by writing to the address below; we respond within 30 days.
 
 ### California (CCPA / CPRA)
 
@@ -208,7 +218,7 @@ If you are a California resident, you have the right to know what personal infor
 
 ### Third Parties
 
-We do not share your data with third parties. The services listed under **What Gets Transmitted** receive data directly from your Mac only when you use the related feature, and handle it under their own privacy policies; we require the providers we choose for our own operations (Supabase, Lemon Squeezy) to protect it at least as this policy does.
+We do not sell your data or share it with anyone else. The services listed under **What Gets Transmitted** receive data directly from your Mac only when you use the related feature, and handle it under their own privacy policies. Supabase stores our account data on our behalf, in the EU, under its data processing agreement.
 
 ### Other Jurisdictions
 
