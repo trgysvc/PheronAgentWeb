@@ -1,12 +1,12 @@
 # Política de privacidad
 
-*Fecha de entrada en vigor: 1 de junio de 2026 · Última actualización: 9 de diciembre de 2026*
+*Fecha de entrada en vigor: 1 de junio de 2026 · Última actualización: 10 de diciembre de 2026*
 
 *Este texto es una traducción del original en inglés; en caso de discrepancia, prevalece la versión en inglés.*
 
 Esta política abarca **Pheron Agent** para macOS y su app complementaria para iPhone, **Pheron Agent Remote**.
 
-**Tus conversaciones no se nos envían.** Ni mensajes, ni archivos, ni historial de tareas: nada de lo que escribes en Pheron Agent se transmite jamás a nuestros servidores. El contenido solo sale de tu Mac cuando usas una función que lo necesita, y solo hacia donde esa función lo necesita: un iPhone que hayas enlazado con tu Mac, una búsqueda o página web que el agente abra por ti, un servicio de terceros que conectes o la inferencia en la nube una vez que la actives. Cada caso se describe a continuación.
+**Tus conversaciones no se nos envían.** Ni mensajes, ni archivos, ni historial de tareas: nada de lo que escribes en Pheron Agent se transmite jamás a nuestros servidores. El contenido solo sale de tu Mac cuando usas una función que lo necesita, y solo hacia donde esa función lo necesita: un iPhone que hayas enlazado con tu Mac, una búsqueda o página web que el agente abra por ti o un servicio de terceros que conectes. Cada caso se describe a continuación.
 
 ---
 
@@ -78,7 +78,7 @@ Pheron Agent Remote te permite usar Pheron Agent en tu Mac desde tu iPhone. Func
 Pheron Agent puede importar opcionalmente tu historial de iMessage/SMS, WhatsApp y/o Mail para que el agente responda preguntas sobre conversaciones pasadas («¿qué le dije a X?»). Es totalmente opcional y se hace canal por canal:
 
 - **Ya no se inicia desde los ajustes.** Los controles de importación de la app (antes **Settings → Data & Privacy → Conversation Archive**) se eliminaron el 12/10/2026; ya no se importa nada nuevo al Archivo de conversaciones desde la app. Los resúmenes y perfiles importados anteriormente permanecen en tu base de datos local hasta que los elimines (ver Eliminación de datos más abajo). La importación anterior era opcional por canal (iMessage/SMS, WhatsApp, Mail), solo se iniciaba con una pulsación aparte en **Import** y abarcaba 3, 6 o 9 meses.
-- **Solo local.** Nada de lo que se lee de estas fuentes se transmite jamás a ningún sitio. Todos los resúmenes se generan en el dispositivo con el modelo local; nunca se envían a la inferencia en la nube, aunque tengas configurado el modo Cloud para el chat.
+- **Solo local.** Nada de lo que se lee de estas fuentes se transmite jamás a ningún sitio. Todos los resúmenes se generan en el dispositivo con el modelo local.
 - **Los mensajes originales nunca se almacenan.** Durante una importación, el texto original de tus mensajes solo se mantiene en memoria el tiempo justo para que el modelo local lo condense, y luego se descarta; no se escribe en disco de ninguna forma. En su lugar, Pheron Agent almacena **datos derivados**:
   - un breve resumen por tema de lo que se habló (p. ej., «konser rezervasyonu — Cuma akşamı için masa ayrıldı»), y
   - un perfil recalculado por contacto (relación supuesta, tono, temas recurrentes y compromisos/promesas encontrados, extraídos solo de lo que dicen realmente los resúmenes, nunca deducidos).
@@ -95,7 +95,7 @@ Aparte del Archivo de conversaciones, Pheron Agent puede crear un índice privad
 - **Desactivada por defecto, por fuente.** En **Settings → Memory** hay un interruptor principal y uno para cada fuente: Mail, Notas y WhatsApp. Todos empiezan DESACTIVADOS. No se lee, indexa ni abre nada hasta que activas el interruptor principal y al menos una fuente.
 - **Qué se lee.** Mail: los buzones Entrada y Enviados (en el periodo de importación que elijas en **Settings → Memory**: 3, 6 o 9 meses, o 2 años, el valor por defecto; se omiten Correo no deseado, Papelera, Borradores y Archivo). Notas: las notas no protegidas con contraseña y que no están en Eliminado recientemente. WhatsApp: las exportaciones de chats que coloques en `~/Documents/PheronAgent Chat Exports` y la base de datos local de WhatsApp Desktop si existe.
 - **Permisos.** Mail necesita Acceso total al disco (Settings → Permissions). Notas muestra un aviso único de macOS para permitir que Pheron Agent controle Notas. El almacenamiento local de WhatsApp no tiene protección a nivel de macOS, así que su interruptor es la única barrera; ver la nota en Archivo de conversaciones.
-- **Solo local.** Todo permanece en tu Mac y nunca se envía a la inferencia en la nube ni a ningún servidor, aunque el modo Cloud esté configurado para el chat.
+- **Solo local.** Todo permanece en tu Mac y nunca se envía a ningún servidor.
 - **Cómo se almacena.** En `~/Library/Application Support/PheronAgent/ExternalMemory/ExternalMemory.sqlite`, con títulos, personas y texto cifrados en reposo (AES-256-GCM). La clave es un elemento independiente de tu Llavero de macOS (`external_memory_key`), no la que se usa para el resto de la memoria. Las fechas, el tipo de fuente y una huella del contenido se guardan sin cifrar para poder mantener el índice. Un pequeño archivo junto a ella registra hasta dónde se ha leído cada fuente, de modo que las sincronizaciones solo revisan elementos nuevos.
 - **Cuándo se sincroniza.** Una vez poco después del arranque y luego cada pocas horas, en segundo plano y solo cuando el agente está inactivo (no durante la inferencia, no con presión térmica o de memoria, no en Modo de bajo consumo), y además cada vez que pulsas **Sync Now**. La clave de cifrado solo se crea cuando activas la función o pulsas Sync Now, nunca en una ejecución en segundo plano.
 - **Cuándo se usa.** Solo cuando preguntas algo que hace referencia a tu correo, notas o chats anteriores. Se entregan como máximo 3 fragmentos breves al modelo local por pregunta, cada uno etiquetado con su fuente y fecha y marcado como datos y no como instrucciones; el texto que parece una instrucción para el agente se elimina antes de almacenarlo y de nuevo antes de usarlo. Cada consulta escribe una línea en el registro de auditoría local (fuente, fechas, recuentos); la pregunta y el texto de los fragmentos no se escriben en el registro.
@@ -158,35 +158,25 @@ Nunca se incluyen instrucciones, contenido de archivos ni información personal.
 Al activar tu clave de licencia, Pheron Agent envía a Lemon Squeezy:
 
 - Tu clave de licencia
-- Un nombre de dispositivo (p. ej., «Pheron on MacBook Pro»), derivado del nombre de host de tu Mac
+- Un nombre de dispositivo (p. ej., «Pheron on MacBook Pro»), derivado del nombre de host de tu Mac, seguido de un código de 12 caracteres calculado de forma irreversible a partir del identificador de hardware de tu Mac (el identificador de hardware nunca se envía; el código solo sirve para reconocer una licencia copiada a otro Mac)
 
 Esto ocurre una vez al activarla y después en cada inicio de la app mientras estés en línea: solo se envían la clave de licencia y un identificador de dispositivo para comprobar que la licencia sigue siendo válida. La app no envía tu nombre, tu correo ni ningún dato personal: Lemon Squeezy ya tiene tu correo de la compra y no lo volvemos a enviar.
 
-Si tu Mac está sin conexión, Pheron Agent sigue funcionando con normalidad. El uso sin conexión no bloquea ni desactiva la app: la validación simplemente se reanuda la próxima vez que haya conexión a internet.
+Si tu Mac está sin conexión, Pheron Agent sigue funcionando hasta 7 días después de la última comprobación en línea de la licencia. Pasado ese plazo, pide una comprobación en línea antes de volver a funcionar: no se borra nada y vuelve a funcionar en cuanto la comprobación se completa.
 
 Política de privacidad de Lemon Squeezy: [lemonsqueezy.com/privacy](https://www.lemonsqueezy.com/privacy)
 
 > **Nota:** Lemon Squeezy es el comerciante registrado (merchant of record) de Pheron Agent: vende la licencia, cobra el pago y gestiona los reembolsos. Tu nombre, tu correo y tus datos de pago los recopila Lemon Squeezy en el momento de la compra y se rigen por su política de privacidad; según esa política, se almacenan en Estados Unidos. Nunca recibimos ni almacenamos los datos de tu tarjeta. Si nos solicitas la eliminación de tu cuenta (support@pheronagent.com), eliminaremos tus datos de nuestros sistemas; sin embargo, debes contactar con Lemon Squeezy por separado para eliminar tus registros de compra y facturación de su plataforma.
 
-### 5. Inferencia en la nube (opcional, aún no disponible)
-
-Por defecto, Pheron Agent usa un modelo totalmente local. La inferencia en la nube mediante OpenRouter está integrada en la app, pero aún no está habilitada en esta versión. Cuando esté disponible, añadir una clave de API de OpenRouter en **Settings → AI** enviará tus instrucciones a los servidores de OpenRouter para su procesamiento. Esto:
-
-- Será totalmente opcional
-- Requerirá que configures activamente una clave de API
-- Se indicará con una insignia visible en la ventana de chat cuando esté activa
-
-Cuando la inferencia en la nube esté activa, se aplicarán las mismas expectativas de privacidad que a cualquier servicio de IA en la nube. Consulta [openrouter.ai/privacy](https://openrouter.ai/privacy).
-
-### 6. Descarga de modelos (Hugging Face)
+### 5. Descarga de modelos (Hugging Face)
 
 Los modelos de IA locales que ejecuta Pheron Agent se descargan de Hugging Face (huggingface.co) cuando instalas o cambias de modelo. La solicitud contiene los nombres de archivo del modelo y tu dirección IP (inherente a cualquier solicitud de red); no se envían cuentas, instrucciones ni contenido. Política de privacidad de Hugging Face: [huggingface.co/privacy](https://huggingface.co/privacy)
 
-### 7. Búsqueda web y páginas web
+### 6. Búsqueda web y páginas web
 
 Cuando una tarea necesita información actual, el agente busca en la web y puede abrir páginas web. La consulta de búsqueda (redactada por el agente a partir de tu petición) y las direcciones de las páginas se envían al proveedor de búsqueda o al sitio web, junto con tu dirección IP. Proveedores de búsqueda, por orden: Serper y Brave Search (solo si añades sus claves de API en los ajustes), después DuckDuckGo y Google; como último recurso, Safari. Tu conversación en sí no se envía. A los datos que recibe cada proveedor se aplica su propia política de privacidad.
 
-### 8. Servicios que conectas
+### 7. Servicios que conectas
 
 Puedes conectar servicios de terceros (por ejemplo GitHub, Notion, Slack, Figma, Adobe, Autodesk, Stripe o redes sociales) en **Settings → Connections**. No se envía nada a un servicio hasta que lo conectas con tu propia cuenta o clave, y después solo lo que necesita una tarea que pidas (por ejemplo, el texto de una publicación que pides al agente que publique, o una búsqueda en tu espacio de trabajo de Notion). Tus claves y tokens se guardan en el Llavero de macOS. A los datos que recibe cada servicio se aplica su propia política de privacidad; puedes desconectar un servicio en cualquier momento en los ajustes.
 

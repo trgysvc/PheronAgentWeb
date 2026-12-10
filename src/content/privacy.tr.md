@@ -1,12 +1,12 @@
 # Gizlilik Politikası
 
-*Yürürlük tarihi: 1 Haziran 2026 · Son güncelleme: 9 Aralık 2026*
+*Yürürlük tarihi: 1 Haziran 2026 · Son güncelleme: 10 Aralık 2026*
 
 *Bu metin İngilizce aslının çevirisidir; aralarında bir fark olursa İngilizce sürüm geçerlidir.*
 
 Bu politika, macOS için **Pheron Agent**'ı ve onun iPhone yardımcı uygulaması **Pheron Agent Remote**'u kapsar.
 
-**Sohbetleriniz bize gönderilmez.** Mesajlar, dosyalar, görev geçmişi — Pheron Agent'a yazdığınız hiçbir şey sunucularımıza iletilmez. İçerik Mac'inizden yalnızca buna ihtiyaç duyan bir özelliği kullandığınızda ve yalnızca o özelliğin ihtiyaç duyduğu yere çıkar: Mac'inizle eşlediğiniz bir iPhone, ajanın sizin için yaptığı bir web araması veya açtığı bir web sayfası, bağladığınız bir üçüncü taraf hizmet ya da etkinleştirdiğinizde bulut çıkarımı. Her biri aşağıda açıklanmıştır.
+**Sohbetleriniz bize gönderilmez.** Mesajlar, dosyalar, görev geçmişi — Pheron Agent'a yazdığınız hiçbir şey sunucularımıza iletilmez. İçerik Mac'inizden yalnızca buna ihtiyaç duyan bir özelliği kullandığınızda ve yalnızca o özelliğin ihtiyaç duyduğu yere çıkar: Mac'inizle eşlediğiniz bir iPhone, ajanın sizin için yaptığı bir web araması veya açtığı bir web sayfası ya da bağladığınız bir üçüncü taraf hizmet. Her biri aşağıda açıklanmıştır.
 
 ---
 
@@ -78,7 +78,7 @@ Pheron Agent Remote, Mac'inizdeki Pheron Agent'ı iPhone'unuzdan kullanmanızı 
 Pheron Agent, ajanın geçmiş konuşmalarla ilgili soruları ("X'e ne demiştim") yanıtlayabilmesi için isteğe bağlı olarak iMessage/SMS, WhatsApp ve/veya Mail geçmişinizi içe aktarabilir. Bu tamamen isteğe bağlıdır ve kanal kanal çalışır:
 
 - **Artık Ayarlar'dan başlatılmıyor.** Uygulama içi içe aktarma denetimleri (önceden **Settings → Data & Privacy → Conversation Archive**) 2026-10-12'de kaldırıldı; uygulamadan Sohbet Arşivi'ne artık yeni bir şey aktarılmaz. Daha önce aktarılmış özetler ve profiller siz silene kadar yerel veritabanınızda kalır (aşağıdaki Veri Silme bölümüne bakın). Önceki içe aktarma kanal başına isteğe bağlıydı (iMessage/SMS, WhatsApp, Mail), yalnızca ayrı bir **Import** düğmesine basıldığında başlıyordu ve 3, 6 veya 9 ayı kapsıyordu.
-- **Yalnızca yerel.** Bu kaynaklardan okunan hiçbir şey hiçbir yere iletilmez. Tüm özetleme cihaz üzerinde, yerel modelle yapılır — sohbet için Bulut modunu yapılandırmış olsanız bile asla bulut çıkarımına gönderilmez.
+- **Yalnızca yerel.** Bu kaynaklardan okunan hiçbir şey hiçbir yere iletilmez. Tüm özetleme cihaz üzerinde, yerel modelle yapılır
 - **Ham mesajlar asla saklanmaz.** İçe aktarma sırasında ham mesaj metniniz yalnızca cihaz üzerindeki modelin onu damıtmasına yetecek kadar bellekte tutulur, sonra atılır — hiçbir biçimde diske yazılmaz. Pheron Agent bunun yerine **türetilmiş veri** saklar:
   - konuşulan şeyin konu başına kısa bir özeti (ör. "konser rezervasyonu — Cuma akşamı için masa ayrıldı") ve
   - kişi başına yeniden türetilmiş bir profil (ilişki tahmini, üslup, tekrarlayan konular ve bulunan taahhütler/sözler — yalnızca özetlerin gerçekten söylediklerinden çıkarılır, asla tahmin edilmez).
@@ -95,7 +95,7 @@ Sohbet Arşivi'nden ayrı olarak Pheron Agent, ajanın "X'e Y hakkında ne yazm�
 - **Varsayılan olarak ve kaynak başına kapalı.** Bir ana anahtar ile Mail, Notlar ve WhatsApp için birer anahtar **Settings → Memory** altında bulunur. Tüm anahtarlar KAPALI başlar. Ana anahtarı ve en az bir kaynağı açana kadar hiçbir şey okunmaz, dizinlenmez, hatta açılmaz.
 - **Okunanlar.** Mail: Gelen ve Giden kutuları (**Settings → Memory** içinde seçtiğiniz içe aktarma aralığı: 3, 6 veya 9 ay ya da 2 yıl — varsayılan; Gereksiz, Çöp, Taslaklar ve Arşiv atlanır). Notlar: parola korumalı olmayan ve Son Silinenler'de bulunmayan notlar. WhatsApp: `~/Documents/PheronAgent Chat Exports` klasörüne koyduğunuz sohbet dışa aktarımları ve varsa WhatsApp Desktop'ın yerel veritabanı.
 - **İzinler.** Mail, Tam Disk Erişimi gerektirir (Settings → Permissions). Notlar, Pheron Agent'ın Notlar'ı denetlemesine izin vermeniz için bir kerelik macOS istemi gösterir. WhatsApp'ın yerel deposunun macOS düzeyinde koruması yoktur, bu yüzden tek engel onun anahtarıdır; Sohbet Arşivi altındaki nota bakın.
-- **Yalnızca yerel.** Her şey Mac'inizde kalır ve sohbet için Bulut modu yapılandırılmış olsa bile asla bulut çıkarımına veya herhangi bir sunucuya gönderilmez.
+- **Yalnızca yerel.** Her şey Mac'inizde kalır ve asla herhangi bir sunucuya gönderilmez.
 - **Nasıl saklanır.** `~/Library/Application Support/PheronAgent/ExternalMemory/ExternalMemory.sqlite` içinde; başlıklar, kişiler ve metin şifreli olarak saklanır (AES-256-GCM). Anahtar, macOS Anahtar Zinciri'nizde ayrı bir öğedir (`external_memory_key`), diğer bellek için kullanılan anahtar değildir. Dizinin sürdürülebilmesi için tarihler, kaynak türü ve bir içerik parmak izi şifresiz saklanır. Yanındaki küçük bir dosya her kaynağın ne kadarının okunduğunu kaydeder; böylece eşitlemeler yalnızca yeni öğelere bakar.
 - **Ne zaman eşitlenir.** Açılıştan kısa süre sonra bir kez, ardından birkaç saatte bir, arka planda ve yalnızca ajan boştayken (çıkarım sırasında, ısıl veya bellek baskısı altında ya da Düşük Güç Modu'nda değil); ayrıca **Sync Now**'a her bastığınızda. Şifreleme anahtarı yalnızca özelliği açtığınızda veya Sync Now'a bastığınızda oluşturulur, asla bir arka plan çalışmasıyla oluşturulmaz.
 - **Ne zaman kullanılır.** Yalnızca geçmiş e-postalarınıza, notlarınıza veya sohbetlerinize atıfta bulunan bir şey sorduğunuzda. Her soru için cihaz üzerindeki modele en fazla 3 kısa alıntı verilir; her biri kaynağı ve tarihiyle etiketlenir ve talimat değil veri olarak işaretlenir; ajana talimat gibi görünen metin saklanmadan önce ve kullanılmadan önce yeniden kaldırılır. Her arama yerel denetim günlüğüne bir satır yazar (kaynak, tarihler, sayılar); soru ve alıntı metni günlüğe yazılmaz.
@@ -158,35 +158,25 @@ Kişisel tanımlayıcı, kullanım verisi veya sohbet içeriği yoktur. IP adres
 Lisans anahtarınızı etkinleştirdiğinizde Pheron Agent Lemon Squeezy'ye şunları gönderir:
 
 - Lisans anahtarı metniniz
-- Bir cihaz adı (ör. "Pheron on MacBook Pro") — Mac'inizin ana bilgisayar adından türetilir
+- Bir cihaz adı (ör. "Pheron on MacBook Pro") — Mac'inizin ana bilgisayar adından türetilir, ardından Mac'inizin donanım kimliğinden tek yönlü hesaplanan 12 karakterlik bir kod (donanım kimliğinin kendisi asla gönderilmez; bu kod yalnızca başka bir Mac'e kopyalanan lisansın tanınmasını sağlar)
 
 Bu, etkinleştirmede bir kez, ardından çevrimiçiyken her uygulama açılışında tekrar yapılır — lisansın hâlâ geçerli olduğunu doğrulamak için yalnızca lisans anahtarı ve bir cihaz tanımlayıcısı gönderilir. Adınız, e-postanız veya herhangi bir kişisel veri uygulamadan gönderilmez — Lemon Squeezy e-postanızı satın alma sırasında zaten almıştır ve biz yeniden göndermeyiz.
 
-Mac'iniz çevrimdışıyken Pheron Agent normal şekilde çalışmaya devam eder. Çevrimdışı kullanım uygulamayı kilitlemez veya devre dışı bırakmaz — doğrulama, internet bağlantısı bir sonraki kez sağlandığında kaldığı yerden devam eder.
+Mac'iniz çevrimdışıyken Pheron Agent, lisansın son çevrimiçi doğrulanmasından itibaren 7 güne kadar çalışmaya devam eder. Bu sürenin sonunda yeniden çalışmadan önce bir kez çevrimiçi doğrulama ister — hiçbir şey silinmez ve doğrulama başarılı olur olmaz uygulama yeniden çalışır.
 
 Lemon Squeezy'nin gizlilik politikası: [lemonsqueezy.com/privacy](https://www.lemonsqueezy.com/privacy)
 
 > **Not:** Lemon Squeezy, Pheron Agent'ın yasal satıcısıdır (merchant of record): lisansı satar, ödemeyi alır ve iadeleri yürütür. Adınız, e-posta adresiniz ve ödeme bilgileriniz satın alma sırasında Lemon Squeezy tarafından toplanır ve onların gizlilik politikasına tabidir; bu politikaya göre Amerika Birleşik Devletleri'nde saklanır. Kart bilgilerinizi asla almayız veya saklamayız. Bizden hesap silme talep ederseniz (support@pheronagent.com) verilerinizi sistemlerimizden kaldırırız; ancak satın alma ve fatura kayıtlarınızı onların platformundan kaldırmak için Lemon Squeezy ile ayrıca iletişime geçmeniz gerekir.
 
-### 5. Bulut Çıkarımı (İsteğe Bağlı — Henüz Kullanılamıyor)
-
-Pheron Agent varsayılan olarak tamamen yerel bir model kullanır. OpenRouter üzerinden bulut çıkarımı uygulamaya yerleşiktir ancak bu sürümde henüz etkin değildir. Kullanıma sunulduğunda **Settings → AI** altına bir OpenRouter API anahtarı eklemek, istemlerinizi işlenmek üzere OpenRouter'ın sunucularına gönderecektir. Bu:
-
-- Tamamen isteğe bağlı olacak
-- Bir API anahtarını sizin etkin olarak yapılandırmanızı gerektirecek
-- Etkin olduğunda sohbet penceresinde görsel bir rozetle belirtilecektir
-
-Bulut çıkarımı etkin olduğunda, herhangi bir bulut yapay zekâ hizmeti için geçerli olan gizlilik beklentileri aynen geçerlidir. Bkz. [openrouter.ai/privacy](https://openrouter.ai/privacy).
-
-### 6. Model İndirmeleri (Hugging Face)
+### 5. Model İndirmeleri (Hugging Face)
 
 Pheron Agent'ın çalıştırdığı yerel yapay zekâ modelleri, model kurduğunuzda veya değiştirdiğinizde Hugging Face'ten (huggingface.co) indirilir. İstek, modelin dosya adlarını ve IP adresinizi (her ağ isteğinin doğası gereği) içerir; hesap, istem veya içerik gönderilmez. Hugging Face'in gizlilik politikası: [huggingface.co/privacy](https://huggingface.co/privacy)
 
-### 7. Web Araması ve Web Sayfaları
+### 6. Web Araması ve Web Sayfaları
 
 Bir görev güncel bilgi gerektirdiğinde ajan web'de arama yapar ve web sayfaları açabilir. Arama sorgusu (ajan tarafından isteğinizden yazılır) ve sayfa adresleri, IP adresinizle birlikte arama sağlayıcısına veya web sitesine gönderilir. Arama sağlayıcıları sırasıyla: Serper ve Brave Search (yalnızca API anahtarlarını Ayarlar'a eklerseniz), ardından DuckDuckGo ve Google; son çare olarak Safari. Sohbetinizin kendisi gönderilmez. Her sağlayıcının aldığı veriler için kendi gizlilik politikası geçerlidir.
 
-### 8. Bağladığınız Hizmetler
+### 7. Bağladığınız Hizmetler
 
 **Settings → Connections** üzerinden üçüncü taraf hizmetleri (örneğin GitHub, Notion, Slack, Figma, Adobe, Autodesk, Stripe veya sosyal ağlar) bağlayabilirsiniz. Bir hizmeti kendi hesabınız veya anahtarınızla bağlayana kadar ona hiçbir şey gönderilmez; bağladıktan sonra da yalnızca istediğiniz bir görevin ihtiyaç duyduğu şey gönderilir (örneğin ajandan yayımlamasını istediğiniz bir gönderinin metni veya Notion çalışma alanınızda bir arama). Anahtarlarınız ve belirteçleriniz macOS Anahtar Zinciri'nde saklanır. Her hizmetin aldığı veriler için kendi gizlilik politikası geçerlidir; bir hizmetin bağlantısını Ayarlar'dan istediğiniz zaman kesebilirsiniz.
 

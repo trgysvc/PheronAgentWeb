@@ -19,7 +19,7 @@ Pheron Agent runs local model inference using the Apple Neural Engine and GPU vi
 
 To ensure maximum security on macOS, all sensitive configuration keys and credentials are isolated from application storage:
 
-- **Keychain Storage**: API keys (such as OpenRouter keys or other providers) are stored in the secure macOS Keychain.
+- **Keychain Storage**: API keys for services you connect (such as GitHub or Brave Search) are stored in the secure macOS Keychain.
 - **Config Plist**: Non-sensitive settings and API endpoints are saved in a standard plist file (`vault.plist`), referencing the Keychain items by unique identifiers.
 - **Security Sentinel**: The application does not read or parse plain-text secret keys directly from configuration text files.
 
@@ -30,7 +30,7 @@ To ensure maximum security on macOS, all sensitive configuration keys and creden
 The main network connections are summarised below; the complete list is in the [Privacy Policy](/privacy/en), which takes precedence if the two ever differ.
 
 1. **Authentication**: App sign-in uses Apple Sign In. Our backend (Supabase, hosted in the EU) stores your user ID and email to verify your account state and, once you activate a license, your license key, activation ID and Mac name.
-2. **License Validation**: Lemon Squeezy processes key validation on every app launch while online (the app keeps working normally while offline), verifying only the license key string and your device's hostname. Your purchase and billing records are stored by Lemon Squeezy under their own privacy policy; to remove that data, contact Lemon Squeezy directly in addition to any deletion request sent to us.
+2. **License Validation**: Lemon Squeezy processes key validation on every app launch while online (offline, the app keeps working for up to 7 days after the last successful check), verifying only the license key string and your device's hostname. Your purchase and billing records are stored by Lemon Squeezy under their own privacy policy; to remove that data, contact Lemon Squeezy directly in addition to any deletion request sent to us.
 3. **Update Checks**: The Sparkle framework polls for new releases. You may disable automatic updates inside the settings menu.
 4. **Cloud Inference (Opt-In)**: If you explicitly add and configure external API providers, prompt payloads will be sent to the respective third-party models. This is disabled by default and clearly visualised.
 

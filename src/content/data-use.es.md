@@ -21,7 +21,7 @@ Pheron Agent ejecuta la inferencia del modelo en local usando el Apple Neural En
 
 Para garantizar la máxima seguridad en macOS, todas las claves de configuración sensibles y las credenciales se aíslan del almacenamiento de la aplicación:
 
-- **Almacenamiento en el Llavero**: las claves de API (como las de OpenRouter u otros proveedores) se guardan en el Llavero seguro de macOS.
+- **Almacenamiento en el Llavero**: las claves de API de los servicios que conectas (como GitHub o Brave Search) se guardan en el Llavero seguro de macOS.
 - **Plist de configuración**: los ajustes no sensibles y los endpoints de API se guardan en un archivo plist estándar (`vault.plist`), que hace referencia a los elementos del Llavero mediante identificadores únicos.
 - **Centinela de seguridad**: la aplicación no lee ni analiza directamente claves secretas en texto plano desde archivos de configuración.
 
@@ -32,7 +32,7 @@ Para garantizar la máxima seguridad en macOS, todas las claves de configuració
 Las principales conexiones de red se resumen a continuación; la lista completa está en la [Política de privacidad](/privacy/es), que prevalece si ambas difieren.
 
 1. **Autenticación**: el inicio de sesión en la app usa Iniciar sesión con Apple. Nuestro backend (Supabase, alojado en la UE) almacena tu ID de usuario y tu correo para verificar el estado de tu cuenta y, una vez que activas una licencia, tu clave de licencia, el ID de activación y el nombre del Mac.
-2. **Validación de la licencia**: Lemon Squeezy valida la clave en cada inicio de la app mientras estés en línea (sin conexión, la app sigue funcionando con normalidad), verificando solo la clave de licencia y el nombre de host de tu dispositivo. Lemon Squeezy conserva tus registros de compra y facturación conforme a su propia política de privacidad; para eliminarlos, contacta directamente con Lemon Squeezy además de enviarnos cualquier solicitud de eliminación.
+2. **Validación de la licencia**: Lemon Squeezy valida la clave en cada inicio de la app mientras estés en línea (sin conexión, la app sigue funcionando hasta 7 días después de la última comprobación correcta), verificando solo la clave de licencia y el nombre de host de tu dispositivo. Lemon Squeezy conserva tus registros de compra y facturación conforme a su propia política de privacidad; para eliminarlos, contacta directamente con Lemon Squeezy además de enviarnos cualquier solicitud de eliminación.
 3. **Comprobación de actualizaciones**: el framework Sparkle busca nuevas versiones. Puedes desactivar las actualizaciones automáticas en los ajustes.
 4. **Inferencia en la nube (opcional)**: si añades y configuras expresamente proveedores de API externos, el contenido de las instrucciones se enviará a los modelos de terceros correspondientes. Está desactivada por defecto y se indica claramente.
 

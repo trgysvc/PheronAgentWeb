@@ -21,7 +21,7 @@ Pheron Agent, yerel model çıkarımını Apple'ın MLX çerçevesi aracılığ�
 
 macOS'ta en yüksek güvenliği sağlamak için tüm hassas yapılandırma anahtarları ve kimlik bilgileri uygulama depolamasından ayrı tutulur:
 
-- **Anahtar Zinciri'nde Saklama**: API anahtarları (OpenRouter veya diğer sağlayıcıların anahtarları gibi) güvenli macOS Anahtar Zinciri'nde saklanır.
+- **Anahtar Zinciri'nde Saklama**: Bağladığınız hizmetlerin API anahtarları (GitHub veya Brave Search gibi) güvenli macOS Anahtar Zinciri'nde saklanır.
 - **Yapılandırma Plist'i**: Hassas olmayan ayarlar ve API uç noktaları standart bir plist dosyasına (`vault.plist`) kaydedilir ve Anahtar Zinciri öğelerine benzersiz tanımlayıcılarla başvurur.
 - **Güvenlik Nöbetçisi**: Uygulama, yapılandırma metin dosyalarındaki düz metin gizli anahtarları doğrudan okumaz veya ayrıştırmaz.
 
@@ -32,7 +32,7 @@ macOS'ta en yüksek güvenliği sağlamak için tüm hassas yapılandırma anaht
 Başlıca ağ bağlantıları aşağıda özetlenmiştir; tam liste [Gizlilik Politikası](/privacy/tr)'ndadır ve ikisi arasında bir fark olursa Gizlilik Politikası geçerlidir.
 
 1. **Kimlik Doğrulama**: Uygulamaya giriş Apple ile Giriş Yap ile yapılır. Altyapımız (AB'de barındırılan Supabase), hesap durumunuzu doğrulamak için kullanıcı kimliğinizi ve e-postanızı, bir lisansı etkinleştirdiğinizde de lisans anahtarınızı, etkinleştirme kimliğini ve Mac adını saklar.
-2. **Lisans Doğrulama**: Lemon Squeezy, çevrimiçiyken her uygulama açılışında anahtar doğrulamasını yapar (uygulama çevrimdışıyken normal şekilde çalışmaya devam eder) ve yalnızca lisans anahtarı metnini ve cihazınızın ana bilgisayar adını doğrular. Satın alma ve fatura kayıtlarınız Lemon Squeezy tarafından kendi gizlilik politikasına göre saklanır; bu verileri kaldırmak için bize gönderdiğiniz silme talebine ek olarak doğrudan Lemon Squeezy ile iletişime geçin.
+2. **Lisans Doğrulama**: Lemon Squeezy, çevrimiçiyken her uygulama açılışında anahtar doğrulamasını yapar (uygulama çevrimdışıyken son başarılı doğrulamadan itibaren 7 güne kadar çalışmaya devam eder) ve yalnızca lisans anahtarı metnini ve cihazınızın ana bilgisayar adını doğrular. Satın alma ve fatura kayıtlarınız Lemon Squeezy tarafından kendi gizlilik politikasına göre saklanır; bu verileri kaldırmak için bize gönderdiğiniz silme talebine ek olarak doğrudan Lemon Squeezy ile iletişime geçin.
 3. **Güncelleme Denetimleri**: Sparkle çerçevesi yeni sürümleri denetler. Otomatik güncellemeleri ayarlar menüsünden kapatabilirsiniz.
 4. **Bulut Çıkarımı (İsteğe Bağlı)**: Harici API sağlayıcılarını açıkça ekleyip yapılandırırsanız, istem içerikleri ilgili üçüncü taraf modellere gönderilir. Bu varsayılan olarak kapalıdır ve açıkça gösterilir.
 
