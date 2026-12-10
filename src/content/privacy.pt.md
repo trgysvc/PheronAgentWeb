@@ -1,6 +1,6 @@
 # Política de Privacidade
 
-*Data de vigência: 1º de junho de 2026 · Última atualização: 9 de dezembro de 2026*
+*Data de vigência: 1º de junho de 2026 · Última atualização: 10 de dezembro de 2026*
 
 *Este texto é uma tradução do original em inglês; em caso de divergência, prevalece a versão em inglês.*
 
@@ -22,7 +22,7 @@ Esta política abrange o **Pheron Agent** para macOS e seu app complementar para
 O Pheron Agent usa o **Supabase Auth** para o gerenciamento de contas, com **Iniciar sessão com a Apple** como método de autenticação. Ao entrar, você se autentica diretamente com a Apple (Face ID, Touch ID ou senha) — suas credenciais do Apple ID nunca são compartilhadas conosco. A Apple confirma sua identidade ao Supabase, que cria sua conta e emite um token de sessão para o app. Nosso backend no Supabase armazena apenas:
 
 - seu ID de usuário e o endereço de e-mail que a Apple nos fornece (um endereço de retransmissão privado da Apple se você escolheu **Ocultar Meu E-mail**), e seu nome somente se a Apple o compartilhar;
-- depois que você ativa uma licença, sua chave de licença, o ID de ativação do Lemon Squeezy e o nome do Mac que a ativou, vinculados ao seu ID de usuário, para que possamos ajudar com dúvidas e transferências de licença.
+- depois que você ativa uma licença, sua chave de licença, o ID de ativação do Lemon Squeezy e o nome do Mac que a ativou, vinculados ao seu ID de usuário, para que possamos ajudar com dúvidas e transferências de licença e impedir que uma licença seja usada em mais Macs do que permite. Se uma licença for encontrada ativa em Macs demais, ou uma ativação for recusada por esse motivo, também registramos esse evento (ID de usuário, chave de licença, nome do Mac e número de ativações).
 
 Suas conversas e arquivos nunca são enviados ao Supabase. Nosso projeto no Supabase está hospedado na UE (Frankfurt, Alemanha).
 
