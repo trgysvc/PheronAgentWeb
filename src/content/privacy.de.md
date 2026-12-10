@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-*Gültig ab: 1. Juni 2026 · Zuletzt aktualisiert: 10. Dezember 2026*
+*Gültig ab: 1. Juni 2026 · Zuletzt aktualisiert: 9. Dezember 2026*
 
 *Dies ist eine Übersetzung des englischen Originals; bei Abweichungen gilt die englische Fassung.*
 
@@ -22,7 +22,7 @@ Diese Erklärung gilt für **Pheron Agent** für macOS und die zugehörige iPhon
 Pheron Agent verwendet **Supabase Auth** für die Kontoverwaltung, mit **Mit Apple anmelden** als Anmeldeverfahren. Bei der Anmeldung authentifizieren Sie sich direkt bei Apple (Face ID, Touch ID oder Passwort) — Ihre Apple-ID-Zugangsdaten werden niemals mit uns geteilt. Apple bestätigt Ihre Identität gegenüber Supabase, das Ihr Konto erstellt und der App ein Sitzungstoken ausstellt. In unserem Supabase-Backend wird nur Folgendes gespeichert:
 
 - Ihre Benutzer-ID und die E-Mail-Adresse, die Apple uns übermittelt (eine private Apple-Weiterleitungsadresse, wenn Sie **E-Mail-Adresse verbergen** gewählt haben), und Ihr Name nur, wenn Apple ihn weitergibt;
-- sobald Sie eine Lizenz aktivieren: Ihr Lizenzschlüssel, die Lemon-Squeezy-Aktivierungs-ID und der Name des aktivierenden Macs, verknüpft mit Ihrer Benutzer-ID, damit wir bei Lizenzfragen und -übertragungen helfen und verhindern können, dass eine Lizenz auf mehr Macs genutzt wird, als sie erlaubt. Wird eine Lizenz auf zu vielen Macs aktiv vorgefunden oder eine Aktivierung aus diesem Grund abgelehnt, protokollieren wir auch dieses Ereignis (Benutzer-ID, Lizenzschlüssel, Mac-Name und Anzahl der Aktivierungen).
+- sobald Sie eine Lizenz aktivieren: Ihr Lizenzschlüssel, die Lemon-Squeezy-Aktivierungs-ID und der Name des aktivierenden Macs, verknüpft mit Ihrer Benutzer-ID, damit wir bei Lizenzfragen und -übertragungen helfen können.
 
 Ihre Unterhaltungen und Dateien werden niemals an Supabase gesendet. Unser Supabase-Projekt wird in der EU (Frankfurt, Deutschland) gehostet.
 

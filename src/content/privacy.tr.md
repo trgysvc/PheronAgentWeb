@@ -1,6 +1,6 @@
 # Gizlilik Politikası
 
-*Yürürlük tarihi: 1 Haziran 2026 · Son güncelleme: 10 Aralık 2026*
+*Yürürlük tarihi: 1 Haziran 2026 · Son güncelleme: 9 Aralık 2026*
 
 *Bu metin İngilizce aslının çevirisidir; aralarında bir fark olursa İngilizce sürüm geçerlidir.*
 
@@ -22,7 +22,7 @@ Bu politika, macOS için **Pheron Agent**'ı ve onun iPhone yardımcı uygulamas
 Pheron Agent, hesap yönetimi için **Supabase Auth**'u, kimlik doğrulama yöntemi olarak da **Apple ile Giriş Yap**'ı kullanır. Giriş yaptığınızda kimliğinizi doğrudan Apple'a doğrularsınız (Face ID, Touch ID veya parola) — Apple Kimliği bilgileriniz asla bizimle paylaşılmaz. Apple kimliğinizi Supabase'e onaylar; Supabase hesabınızı oluşturur ve uygulamaya bir oturum anahtarı verir. Supabase altyapımızda yalnızca şunlar saklanır:
 
 - kullanıcı kimliğiniz ve Apple'ın bize verdiği e-posta adresi (**E-postamı Gizle**'yi seçtiyseniz Apple'ın gizli yönlendirme adresi) ve yalnızca Apple paylaşırsa adınız;
-- bir lisansı etkinleştirdiğinizde, lisans sorularında ve aktarımlarda yardımcı olabilmemiz ve bir lisansın izin verilenden fazla Mac'te kullanılmasını önleyebilmemiz için kullanıcı kimliğinize bağlı olarak lisans anahtarınız, Lemon Squeezy etkinleştirme kimliği ve lisansı etkinleştiren Mac'in adı. Bir lisans çok fazla Mac'te etkin bulunursa ya da bu nedenle bir etkinleştirme reddedilirse bu olayı da kaydederiz (kullanıcı kimliği, lisans anahtarı, Mac adı ve etkinleştirme sayısı).
+- bir lisansı etkinleştirdiğinizde, lisans sorularında ve aktarımlarda yardımcı olabilmemiz için kullanıcı kimliğinize bağlı olarak lisans anahtarınız, Lemon Squeezy etkinleştirme kimliği ve lisansı etkinleştiren Mac'in adı.
 
 Sohbetleriniz ve dosyalarınız asla Supabase'e gönderilmez. Supabase projemiz AB'de (Frankfurt, Almanya) barındırılır.
 
