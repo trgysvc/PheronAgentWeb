@@ -207,7 +207,7 @@ const es: Record<string, string> = {
   "download.specRamRec": "RAM — Recomendado",
   "download.specRamRecValue": "24 GB+ de memoria unificada",
   "download.specStorage": "Almacenamiento",
-  "download.specStorageValue": "~250 MB para la app, más 0,7–37 GB por modelo (Qwen3.5 9B: 5,6 GB)",
+  "download.specStorageValue": "~250 MB para la app, más 0,7–37 GB por modelo (Qwen3.5 9B: 5,6 GB); modelos MoE grandes 42–301 GB",
   "download.specGpu": "GPU",
   "download.specGpuValue": "Metal (integrada en Apple Silicon)",
   "download.latest": "Más reciente",

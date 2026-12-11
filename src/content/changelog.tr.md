@@ -7,7 +7,7 @@ Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) esas alınmışt
 ## [1.1.0] - 2026-12-08
 
 ### Eklenenler
-- **Rapor Ajanı** — Raporlar artık sabit bir araştırma sürecini izliyor: birden fazla arama motoru, gerçekten okunan sayfalar, bir kanıt defteri ve her cümlenin alıntılanan bir kaynaktan yazılıp teslimden önce o kaynağa karşı doğrulanması. Resmî kaynaklar Wikidata ile doğrulanır, araştırma planını önce siz onaylarsınız ve durdurulan bir rapor o ana kadar yazılmış bölümleri yine teslim eder.
+- **Rapor Ajanı** — Raporlar artık sabit bir araştırma sürecini izliyor: birden fazla arama motoru, gerçekten okunan sayfalar, bir kanıt defteri ve her cümlenin alıntılanan bir kaynaktan yazılıp teslimden önce o kaynağa karşı doğrulanması. Resmî kaynaklar Wikidata ile doğrulanır, araştırma planını önce onaylayabilirsiniz (Ayarlar > General > Reports) ve durdurulan bir rapor o ana kadar yazılmış bölümleri yine teslim eder.
 - **Aylık Görev ve Maliyet Analizi** — Ayarlar > Maliyet, aylık bir özet ve üç sekmeli bir rapor (Kategoriye Göre Görevler, Verimlilik ve Ölçüm, Kanallar, Modeller ve Günler) gösterir; ölçülen enerji kullanımı kendi tarifenizle fiyatlanır ve Markdown olarak dışa aktarılabilir. Ajan, "bu ay ne kadar tuttu?" sorusunu yeni `monthly_cost_report` aracıyla yanıtlar.
 - **Ana Modelde Görüntü Desteği** — Görüntü katmanı içeren modeller (Qwen3.5/3.6/3.8, Gemma 3/4, Ministral 3, Devstral Small) görsel desteğiyle yüklenir ve görsel sorularını bellekte ikinci bir model olmadan kendileri yanıtlar — 16 GB Mac'lerde Qwen3.5 9B dahil.
 - **LLM Altyapısı ve Kataloğu** — MLX, mlx-swift 0.33.0 / mlx-swift-lm 3.33.0 sürümüne güncellendi; modeller yayımlandıkları haliyle ve yayıncının kendi örnekleme ayarlarıyla yüklenir, bir modelin çalışıp çalışamayacağına hiçbir şey indirilmeden önce motorun kendisi karar verir. Yeni: Qwen3.8 27B, NVIDIA Nemotron 3.5 Lightning 30B-A3B, LFM2.5 24B-A2B, Qwen3.5 4B 3D-Coder ve MiniCPM5 2B.
@@ -17,6 +17,13 @@ Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) esas alınmışt
 - **Bağlantı Merkezi ve Dual-Era MCP** — 31 servisin tamamında Bağlantıyı Test Et, anahtar ya da uygulama gereken her serviste o sayfaya giden düğme ve tek tıkla Redirect URI kopyalama; MCP bağlantıları önce 2026-07-28 protokolünü dener, desteklenmiyorsa otomatik olarak eskisine döner. Toplam 105 araç.
 - **Anonim Tanılama Dışa Aktarımı** (Ayarlar > Gizlilik) — Sohbet geçmişi, dosya yolları, e-posta ya da token içermeyen, gizlilik için temizlenmiş bir destek paketi.
 - **Canlı Etkinlik Görünümü ve Pencere Menüsü** — Çalışan bir görev; her adımı, canlı düşünme önizlemesini ve gerçek önbellek/hız değerlerini gösteren katlanabilir bir kartla izlenir; uygulamaya standart bir Pencere menüsü (Küçült, Yakınlaştır, Sohbet ⌘0, Tümünü Öne Getir) ve Kapat ⌘W eklendi.
+- **Bir Kez Onayla, Her Zaman Onayla veya İptal** — Yüksek riskli işlemlerde onay kartının altında düğmeler çıkar (uygulamada "Approve Once", "Always Approve", "Cancel"). "Always Approve" o tür işlem için onayı saklar; Ayarlar > Security kaç onay saklandığını gösterir, Manage… listeyi açar ve istediğinizi silebilirsiniz.
+- **Konum Yanıtları** — "Neredeyim?" sorusu, Konum izni verildiyse (Ayarlar > Permissions) bu Mac'in konum servislerinden ve sorunun dilinde yanıtlanır.
+- **Dosya Yedekleri** — Ajan bir dosyanın üzerine yazmadan önce uygulamanın kendi klasöründe bir kopyasını saklar; Ayarlar > General > File Backups ne kadar yer kullanabileceklerini belirler.
+- **OrbStack (`orbstack_control`)** — Konteynerler, Docker Compose projeleri ve Linux makineleri. Konteyner ya da komut çalıştırmak, bir Linux makinesine dosya erişimi vermek ve silmek önce onay ister.
+- **96–512 GB Mac'ler için Büyük MoE Modelleri** — Qwen3.5 397B-A17B ve 122B-A10B (metin + görüntü), Qwen3-Coder 480B-A35B, Qwen3 235B-A22B 2507 Instruct/Thinking, Qwen3-Next 80B-A3B Instruct/Thinking, Qwen3-Coder-Next, GLM-4.7, GLM-4.5-Air ve Nemotron 3 Super; 6-bit ve 8-bit sürümleriyle. Yalnızca Model Hub'da seçtiğinizde kurulur; ilk kurulum en fazla 20 GB indirir.
+- **Web Arama Anahtarları** — Serper ve Brave'in MCP Hub'da kendi kartları var: Get API Key düğmesi ve canlı anahtar testi.
+- **Lisans** — Bir lisans tek bir Mac'te çalışır (Ayarlar > Profile > Deactivate on This Mac… ile taşınır), her görev lisansı kontrol eder ve uygulama 7 güne kadar çevrimdışı çalışır.
 
 ### Düzeltilenler
 - **Sohbet Penceresi Kararlılığı** — Konuşmalar birbirinden ayrı tutulur (çalışan bir görev artık başka bir sohbete sızmaz), yanıtlar bir kez ve sırasıyla görünür, tamamlanmış bir görev artık "planning loop" hatasıyla bitmez.
@@ -29,6 +36,11 @@ Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) esas alınmışt
 - **Görev Ortasında MCP Sunucuları** — Tarayıcı ve diğer MCP sunucuları artık başladıktan 15–30 saniye sonra, görevin ortasında kapatılmıyor.
 - **Motor Başlangıcı ve Görüntü** — Açılıştan sonraki ilk istek "Engine not primed" hatasıyla başarısız olmak yerine modelin yüklenmesini bekler; Qwen3.5 görüntü modelleri artık ilk yanıttan sonra hata vermiyor.
 - **Hız** — Ajanın sabit talimatları görevler arasında önbellekte tutulur: tekrarlanan görevler yaklaşık iki kat hızlı yanıtlanır, çok adımlı bir görevin sonraki adımları saniyeler sürer.
+- **Güvenlik Sıkılaştırması** — Ajanın AppleScript, JavaScript, Python veya kabuk komutlarına koyduğu metin tırnak içine alınır, böylece asla kod olarak çalışamaz. GitHub, Notion, Linear, Jira, Zapier, Sentry, Postgres veya Kit'e yazmak, bir klasörü silmek ve çok adımlı bir planda sosyal sitelerde tıklamak onay ister; X ve LinkedIn kimlikleri denetlenir, bir gönderiye artık yerel dosya ya da yerel ağ adresi eklenemez ve MCP sunucuları sabit sürümlerle çalışır.
+- **Yerel API** — İstekler, uygulamanın açılışta yazdığı anahtarı gerektirir (`pheron` komut satırı bunu okur) ve yerel API üzerinden gönderilen bir onay kabul edilmez.
+- **Gizlilik** — Oturum açma kayıtları artık anahtar veya e-posta adresi içermez; telemetri rastgele bir kurulum kimliği kullanır.
+- **Güvenilirlik** — Bekleyen bir klasör izni penceresi artık uygulamayı dondurmaz, otomasyonlar artık çalışma kaybetmez ve Audacity eksik bir giriş dosyasını reddeder, dışa aktarımın gerçekten oluştuğunu kontrol eder.
+- **Raporlar ve Dosyalar** — "rapor.md" gibi bir dosya yazma isteği artık web araştırma raporu başlatmaz ve "Masaüstüne" istenen bir rapor oraya kaydedilir.
 
 ## [1.0.7] - 2026-09-19
 

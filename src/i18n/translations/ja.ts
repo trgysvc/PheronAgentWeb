@@ -204,7 +204,7 @@ const ja: Record<string, string> = {
   "download.specRamRec": "RAM — 推奨",
   "download.specRamRecValue": "24GB以上のユニファイドメモリ",
   "download.specStorage": "ストレージ",
-  "download.specStorageValue": "アプリ本体 約 250 MB、加えてモデルごとに 0.7〜37 GB（Qwen3.5 9B：5.6 GB）",
+  "download.specStorageValue": "アプリ本体 約 250 MB、加えてモデルごとに 0.7〜37 GB（Qwen3.5 9B：5.6 GB）、大型 MoE モデルは 42〜301 GB",
   "download.specGpu": "GPU",
   "download.specGpuValue": "Metal (Apple Siliconに内蔵)",
   "download.latest": "最新",

@@ -204,7 +204,7 @@ const zhTW: Record<string, string> = {
   "download.specRamRec": "記憶體 — 建議",
   "download.specRamRecValue": "24 GB+ 統一記憶體",
   "download.specStorage": "儲存空間",
-  "download.specStorageValue": "App 約 250 MB，另需每個模型 0.7–37 GB（Qwen3.5 9B：5.6 GB）",
+  "download.specStorageValue": "App 約 250 MB，另需每個模型 0.7–37 GB（Qwen3.5 9B：5.6 GB），大型 MoE 模型 42–301 GB",
   "download.specGpu": "GPU",
   "download.specGpuValue": "Metal (內建於 Apple Silicon)",
   "download.latest": "最新",

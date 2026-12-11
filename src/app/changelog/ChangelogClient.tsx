@@ -16,6 +16,12 @@ interface ChangelogClientProps {
 export default function ChangelogClient({ htmlContent }: ChangelogClientProps) {
   const { language, setLanguage, t } = useLanguage();
 
+  // Opened from "View Changelog" (/changelog#v1.0.7): bring that version's heading into view once the HTML is in.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, [htmlContent]);
+
   return (
     <div className={styles.container}>
       {/* Navigation Header */}

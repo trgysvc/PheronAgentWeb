@@ -219,7 +219,7 @@ const tr: Record<string, string> = {
   "download.specRamRec": "RAM — Önerilen",
   "download.specRamRecValue": "24 GB+ birleşik bellek",
   "download.specStorage": "Depolama",
-  "download.specStorageValue": "Uygulama için ~250 MB, ayrıca model başına 0,7–37 GB (Qwen3.5 9B: 5,6 GB)",
+  "download.specStorageValue": "Uygulama için ~250 MB, ayrıca model başına 0,7–37 GB (Qwen3.5 9B: 5,6 GB); büyük MoE modelleri 42–301 GB",
   "download.specGpu": "GPU",
   "download.specGpuValue": "Metal (Apple Silicon'a dahil)",
   "download.latest": "En Güncel",

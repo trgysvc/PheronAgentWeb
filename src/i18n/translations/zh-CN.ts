@@ -204,7 +204,7 @@ const zhCN: Record<string, string> = {
   "download.specRamRec": "内存 — 推荐",
   "download.specRamRecValue": "24 GB+ 统一内存",
   "download.specStorage": "存储空间",
-  "download.specStorageValue": "应用约 250 MB，另需每个模型 0.7–37 GB（Qwen3.5 9B：5.6 GB）",
+  "download.specStorageValue": "应用约 250 MB，另需每个模型 0.7–37 GB（Qwen3.5 9B：5.6 GB），大型 MoE 模型 42–301 GB",
   "download.specGpu": "GPU",
   "download.specGpuValue": "Metal (内置于 Apple Silicon)",
   "download.latest": "最新",

@@ -204,7 +204,7 @@ const ko: Record<string, string> = {
   "download.specRamRec": "RAM — 권장",
   "download.specRamRecValue": "24GB 이상 통합 메모리",
   "download.specStorage": "저장 공간",
-  "download.specStorageValue": "앱 약 250 MB, 모델당 0.7–37 GB 추가(Qwen3.5 9B: 5.6 GB)",
+  "download.specStorageValue": "앱 약 250 MB, 모델당 0.7–37 GB 추가(Qwen3.5 9B: 5.6 GB), 대형 MoE 모델은 42–301 GB",
   "download.specGpu": "GPU",
   "download.specGpuValue": "Metal (Apple Silicon 내장)",
   "download.latest": "최신",

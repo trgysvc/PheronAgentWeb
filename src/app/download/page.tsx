@@ -145,13 +145,13 @@ export default function DownloadPage() {
                   {t("download.previousRelease", "Pheron Agent v{version} is a previous release for macOS (Apple Silicon).").replace("{version}", "1.0.7")}
                 </p>
                 <div style={{ display: "flex", alignItems: "center", gap: "16px", marginTop: "8px" }}>
-                  <a
-                    href="https://app.pheronagent.com/PheronAgent107.dmg"
+                  <span
                     className={styles.versionDetailsLink}
-                    onClick={() => trackDownload("PheronAgent107.dmg", "1.0.7", "https://app.pheronagent.com/PheronAgent107.dmg", "Download PheronAgent107.dmg directly (v1.0.7)")}
+                    aria-disabled="true"
+                    style={{ opacity: 0.45, cursor: "not-allowed", pointerEvents: "none" }}
                   >
                     {t("download.directDownload", "Download {file} directly (v{version})").replace("{file}", "PheronAgent107.dmg").replace("{version}", "1.0.7")}
-                  </a>
+                </span>
                   <Link href="/changelog#v1.0.7" className={styles.versionDetailsLink}>
                     {t("download.viewChangelog", "View Changelog")}
                   </Link>
@@ -187,13 +187,13 @@ export default function DownloadPage() {
                   {t("download.previousRelease", "Pheron Agent v{version} is a previous release for macOS (Apple Silicon).").replace("{version}", "1.0.6")}
                 </p>
                 <div style={{ display: "flex", alignItems: "center", gap: "16px", marginTop: "8px" }}>
-                  <a
-                    href="https://app.pheronagent.com/PheronAgent106.dmg"
+                  <span
                     className={styles.versionDetailsLink}
-                    onClick={() => trackDownload("PheronAgent106.dmg", "1.0.6", "https://app.pheronagent.com/PheronAgent106.dmg", "Download PheronAgent106.dmg directly (v1.0.6)")}
+                    aria-disabled="true"
+                    style={{ opacity: 0.45, cursor: "not-allowed", pointerEvents: "none" }}
                   >
                     {t("download.directDownload", "Download {file} directly (v{version})").replace("{file}", "PheronAgent106.dmg").replace("{version}", "1.0.6")}
-                  </a>
+                </span>
                   <Link href="/changelog#v1.0.6" className={styles.versionDetailsLink}>
                     {t("download.viewChangelog", "View Changelog")}
                   </Link>
@@ -229,13 +229,13 @@ export default function DownloadPage() {
                   {t("download.previousRelease", "Pheron Agent v{version} is a previous release for macOS (Apple Silicon).").replace("{version}", "1.0.5")}
                 </p>
                 <div style={{ display: "flex", alignItems: "center", gap: "16px", marginTop: "8px" }}>
-                  <a
-                    href="https://app.pheronagent.com/PheronAgent105.dmg"
+                  <span
                     className={styles.versionDetailsLink}
-                    onClick={() => trackDownload("PheronAgent105.dmg", "1.0.5", "https://app.pheronagent.com/PheronAgent105.dmg", "Download PheronAgent105.dmg directly (v1.0.5)")}
+                    aria-disabled="true"
+                    style={{ opacity: 0.45, cursor: "not-allowed", pointerEvents: "none" }}
                   >
                     {t("download.directDownload", "Download {file} directly (v{version})").replace("{file}", "PheronAgent105.dmg").replace("{version}", "1.0.5")}
-                  </a>
+                </span>
                   <Link href="/changelog#v1.0.5" className={styles.versionDetailsLink}>
                     {t("download.viewChangelog", "View Changelog")}
                   </Link>
@@ -271,13 +271,13 @@ export default function DownloadPage() {
                   {t("download.previousRelease", "Pheron Agent v{version} is a previous release for macOS (Apple Silicon).").replace("{version}", "1.0.4")}
                 </p>
                 <div style={{ display: "flex", alignItems: "center", gap: "16px", marginTop: "8px" }}>
-                  <a
-                    href="https://app.pheronagent.com/PheronAgent104.dmg"
+                  <span
                     className={styles.versionDetailsLink}
-                    onClick={() => trackDownload("PheronAgent104.dmg", "1.0.4", "https://app.pheronagent.com/PheronAgent104.dmg", "Download PheronAgent104.dmg directly (v1.0.4)")}
+                    aria-disabled="true"
+                    style={{ opacity: 0.45, cursor: "not-allowed", pointerEvents: "none" }}
                   >
                     {t("download.directDownload", "Download {file} directly (v{version})").replace("{file}", "PheronAgent104.dmg").replace("{version}", "1.0.4")}
-                  </a>
+                </span>
                   <Link href="/changelog#v1.0.4" className={styles.versionDetailsLink}>
                     {t("download.viewChangelog", "View Changelog")}
                   </Link>
@@ -313,13 +313,13 @@ export default function DownloadPage() {
                   {t("download.previousRelease", "Pheron Agent v{version} is a previous release for macOS (Apple Silicon).").replace("{version}", "1.0.3")}
                 </p>
                 <div style={{ display: "flex", alignItems: "center", gap: "16px", marginTop: "8px" }}>
-                  <a
-                    href="https://app.pheronagent.com/PheronAgent103.dmg"
+                  <span
                     className={styles.versionDetailsLink}
-                    onClick={() => trackDownload("PheronAgent103.dmg", "1.0.3", "https://app.pheronagent.com/PheronAgent103.dmg", "Download PheronAgent103.dmg directly (v1.0.3)")}
+                    aria-disabled="true"
+                    style={{ opacity: 0.45, cursor: "not-allowed", pointerEvents: "none" }}
                   >
                     {t("download.directDownload", "Download {file} directly (v{version})").replace("{file}", "PheronAgent103.dmg").replace("{version}", "1.0.3")}
-                  </a>
+                </span>
                   <Link href="/changelog#v1.0.3" className={styles.versionDetailsLink}>
                     {t("download.viewChangelog", "View Changelog")}
                   </Link>
@@ -355,13 +355,13 @@ export default function DownloadPage() {
                   {t("download.previousRelease", "Pheron Agent v{version} is a previous release for macOS (Apple Silicon).").replace("{version}", "1.0.2")}
                 </p>
                 <div style={{ display: "flex", alignItems: "center", gap: "16px", marginTop: "8px" }}>
-                  <a
-                    href="https://app.pheronagent.com/PheronAgent102.dmg"
+                  <span
                     className={styles.versionDetailsLink}
-                    onClick={() => trackDownload("PheronAgent102.dmg", "1.0.2", "https://app.pheronagent.com/PheronAgent102.dmg", "Download PheronAgent102.dmg directly (v1.0.2)")}
+                    aria-disabled="true"
+                    style={{ opacity: 0.45, cursor: "not-allowed", pointerEvents: "none" }}
                   >
                     {t("download.directDownload", "Download {file} directly (v{version})").replace("{file}", "PheronAgent102.dmg").replace("{version}", "1.0.2")}
-                  </a>
+                </span>
                   <Link href="/changelog#v1.0.2" className={styles.versionDetailsLink}>
                     {t("download.viewChangelog", "View Changelog")}
                   </Link>
@@ -397,13 +397,13 @@ export default function DownloadPage() {
                   {t("download.previousRelease", "Pheron Agent v{version} is a previous release for macOS (Apple Silicon).").replace("{version}", "1.0.1")}
                 </p>
                 <div style={{ display: "flex", alignItems: "center", gap: "16px", marginTop: "8px" }}>
-                  <a
-                    href="https://app.pheronagent.com/PheronAgent101.dmg"
+                  <span
                     className={styles.versionDetailsLink}
-                    onClick={() => trackDownload("PheronAgent101.dmg", "1.0.1", "https://app.pheronagent.com/PheronAgent101.dmg", "Download PheronAgent101.dmg directly (v1.0.1)")}
+                    aria-disabled="true"
+                    style={{ opacity: 0.45, cursor: "not-allowed", pointerEvents: "none" }}
                   >
                     {t("download.directDownload", "Download {file} directly (v{version})").replace("{file}", "PheronAgent101.dmg").replace("{version}", "1.0.1")}
-                  </a>
+                </span>
                   <Link href="/changelog#v1.0.1" className={styles.versionDetailsLink}>
                     {t("download.viewChangelog", "View Changelog")}
                   </Link>
@@ -430,7 +430,7 @@ export default function DownloadPage() {
             [t("download.specProcessor", "Processor"), t("download.specProcessorValue", "Apple Silicon (M1 or later)")],
             [t("download.specRamMin", "RAM — Minimum"), t("download.specRamMinValue", "16 GB unified memory")],
             [t("download.specRamRec", "RAM — Recommended"), t("download.specRamRecValue", "24 GB+ unified memory")],
-            [t("download.specStorage", "Storage"), t("download.specStorageValue", "~250 MB for the app, plus 0.7–37 GB per model (Qwen3.5 9B: 5.6 GB)")],
+            [t("download.specStorage", "Storage"), t("download.specStorageValue", "~250 MB for the app, plus 0.7–37 GB per model (Qwen3.5 9B: 5.6 GB); large MoE models 42–301 GB")],
             [t("download.specGpu", "GPU"), t("download.specGpuValue", "Metal (built into Apple Silicon)")],
           ].map(([label, value]) => (
             <div key={label} style={{

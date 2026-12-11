@@ -17,7 +17,12 @@ export default async function ChangelogPage() {
     : path.join(contentDir, "changelog.md");
 
   const fileContent = fs.readFileSync(filePath, "utf8");
-  const htmlContent = await parseMarkdown(fileContent);
+  // Each version heading ("## [1.1.0] - 2026-12-08") gets the id "v1.1.0", which the download page's
+  // "View Changelog" links use; the generic slug ("110-2026-12-08") matched none of them.
+  const htmlContent = (await parseMarkdown(fileContent)).replace(
+    /<h2 id="[^"]*">\[(\d+\.\d+\.\d+)\]/g,
+    '<h2 id="v$1" style="scroll-margin-top: 120px">[$1]'
+  );
 
   return <ChangelogClient htmlContent={htmlContent} />;
 }

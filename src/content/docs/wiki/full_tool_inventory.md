@@ -3,7 +3,7 @@
 **Verification method:** Verified against `Tests/PheronAgentTests/RouterHealth/UBIDCoverageTests.swift` — `allKnownTools` (102) + `dependencyInjectedToolUBIDs` (2) total **104**, matching the 104 `ToolUBID` cases in `ToolIDs.swift` one to one. 8 tools added in v1.1.0: `long_page_summarize` (149), `search_personal_memory` (171), `monthly_cost_report` (172), `audio_processor` (173), `adobe_creativity_tool` (174), `adobe_desktop_tool` (175), `autocad_dxf_tool` (176) and `autodesk_aps_tool` (177) — see section 19.
 
 This document details the capabilities of ALL 105 PheronAgent tools across 3 distinct architectures:
-1. **Native/built-in** (55 tools) — written directly in Swift, calling system APIs such as AppleScript, Core Audio, WeatherKit, and Vision. `subagent_spawn` belongs to this category but is registered separately via dependency injection.
+1. **Native/built-in** (56 tools) — written directly in Swift, calling system APIs such as AppleScript, Core Audio, WeatherKit, and Vision. `subagent_spawn` belongs to this category but is registered separately via dependency injection.
 2. **Official MCP protocol** (22 tools, including `xcode_mcp_tool`) — JSON-RPC 2.0, the official `initialize`/`tools/list`/`tools/call` lifecycle, negotiated with protocol 2026-07-28 first and 2025-06-18 as automatic fallback.
 3. **Direct REST API / custom process bridge** (27 tools) — Higgsfield, LemonSqueezy, Kit, Blender and AutoCAD DXF (process bridges), and the full LinkedIn/X/Instagram/TikTok/Facebook social-media tool set — none of these are MCP.
 

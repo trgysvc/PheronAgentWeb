@@ -204,7 +204,7 @@ const hi: Record<string, string> = {
   "download.specRamRec": "RAM — अनुशंसित",
   "download.specRamRecValue": "24 GB+ यूनिफाइड मेमोरी",
   "download.specStorage": "स्टोरेज",
-  "download.specStorageValue": "ऐप के लिए ~250 MB, साथ में हर मॉडल के लिए 0.7–37 GB (Qwen3.5 9B: 5.6 GB)",
+  "download.specStorageValue": "ऐप के लिए ~250 MB, साथ में हर मॉडल के लिए 0.7–37 GB (Qwen3.5 9B: 5.6 GB); बड़े MoE मॉडल 42–301 GB",
   "download.specGpu": "GPU",
   "download.specGpuValue": "Metal (Apple Silicon में अंतर्निहित)",
   "download.latest": "नवीनतम",

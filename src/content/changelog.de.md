@@ -7,7 +7,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [1.1.0] - 2026-12-08
 
 ### Hinzugefügt
-- **Report-Agent** — Berichte folgen jetzt einem festen Rechercheprozess: mehrere Suchmaschinen, tatsächlich gelesene Seiten, ein Belegregister, und jeder Satz wird aus einer zitierten Quelle geschrieben und vor der Auslieferung daran geprüft. Offizielle Quellen werden über Wikidata verifiziert, Sie bestätigen zuerst den Rechercheplan, und ein gestoppter Bericht liefert die bis dahin geschriebenen Abschnitte trotzdem aus.
+- **Report-Agent** — Berichte folgen jetzt einem festen Rechercheprozess: mehrere Suchmaschinen, tatsächlich gelesene Seiten, ein Belegregister, und jeder Satz wird aus einer zitierten Quelle geschrieben und vor der Auslieferung daran geprüft. Offizielle Quellen werden über Wikidata verifiziert, Sie können den Rechercheplan zuerst bestätigen (Einstellungen > General > Reports), und ein gestoppter Bericht liefert die bis dahin geschriebenen Abschnitte trotzdem aus.
 - **Monatliche Aufgaben- & Kostenanalyse** — Einstellungen > Kosten zeigt eine Monatsübersicht und einen Bericht mit drei Tabs (Aufgaben nach Kategorie, Effizienz & Messung, Kanäle, Modelle & Tage) mit gemessenem Energieverbrauch zu Ihrem eigenen Tarif sowie Markdown-Export. Der Agent beantwortet „Was hat dieser Monat gekostet?“ mit dem neuen Tool `monthly_cost_report`.
 - **Bildverständnis im Hauptmodell** — Modelle mit Vision-Tower (Qwen3.5/3.6/3.8, Gemma 3/4, Ministral 3, Devstral Small) laden mit Bildunterstützung und beantworten Bildfragen selbst, ohne zweites Modell im Speicher — auch Qwen3.5 9B auf Macs mit 16 GB.
 - **LLM-Infrastruktur & Katalog** — MLX auf mlx-swift 0.33.0 / mlx-swift-lm 3.33.0 aktualisiert; Modelle werden genau so geladen, wie sie veröffentlicht wurden, mit den Sampling-Einstellungen ihres Herausgebers, und die Engine entscheidet vor jedem Download, ob ein Modell lauffähig ist. Neu: Qwen3.8 27B, NVIDIA Nemotron 3.5 Lightning 30B-A3B, LFM2.5 24B-A2B, Qwen3.5 4B 3D-Coder und MiniCPM5 2B.
@@ -17,6 +17,13 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Connections Hub & Dual-Era MCP** — Verbindungstest für alle 31 Dienste, ein Schlüssel- bzw. Entwicklerportal-Button überall dort, wo ein Schlüssel oder eine App nötig ist, und Redirect-URI-Kopieren mit einem Klick; MCP-Verbindungen verhandeln zuerst das Protokoll 2026-07-28 und fallen automatisch zurück. Insgesamt 105 Tools.
 - **Anonyme Diagnose exportieren** (Einstellungen > Datenschutz) — Ein datenschutzbereinigtes Support-Paket ohne Chatverlauf, Pfade, E-Mails oder Tokens.
 - **Live-Aktivitätsansicht & Fenster-Menü** — Eine laufende Aufgabe zeigt eine einklappbare Karte mit jedem Schritt, einer Live-Vorschau des Denkens und echten Cache-/Geschwindigkeitswerten; die App erhält ein Standard-Fenster-Menü (Minimieren, Zoomen, Chat ⌘0, Alle nach vorne bringen) und Schließen ⌘W.
+- **Einmal genehmigen, Immer genehmigen oder Abbrechen** — Aktionen mit hohem Risiko zeigen Buttons unter der Genehmigungskarte (in der App "Approve Once", "Always Approve", "Cancel"). "Always Approve" speichert die Genehmigung für diese Art von Aktion; Einstellungen > Security zeigt, wie viele gespeichert sind, und Manage… listet sie zum Entfernen auf.
+- **Standortantworten** — "Wo bin ich?" wird mit den Ortungsdiensten dieses Macs beantwortet, wenn die Standortberechtigung erteilt ist (Einstellungen > Permissions), in der Sprache der Frage.
+- **Dateisicherungen** — Bevor der Agent eine Datei überschreibt, legt er eine Kopie im eigenen Ordner der App ab; Einstellungen > General > File Backups legt fest, wie viel Platz sie belegen dürfen.
+- **OrbStack (`orbstack_control`)** — Container, Docker-Compose-Projekte und Linux-Maschinen. Container oder Befehle ausführen, einer Linux-Maschine Dateizugriff geben und Löschen fragen zuerst nach.
+- **Große MoE-Modelle für Macs mit 96–512 GB** — Qwen3.5 397B-A17B und 122B-A10B (Text + Bilder), Qwen3-Coder 480B-A35B, Qwen3 235B-A22B 2507 Instruct/Thinking, Qwen3-Next 80B-A3B Instruct/Thinking, Qwen3-Coder-Next, GLM-4.7, GLM-4.5-Air und Nemotron 3 Super, mit 6-Bit- und 8-Bit-Varianten. Sie werden nur installiert, wenn Sie sie im Model Hub auswählen; die Ersteinrichtung lädt höchstens 20 GB.
+- **Websuche-Schlüssel** — Serper und Brave haben eigene Karten im MCP Hub, mit einem Get-API-Key-Button und einem Live-Schlüsseltest.
+- **Lizenzierung** — Eine Lizenz läuft auf einem Mac (Umzug über Einstellungen > Profile > Deactivate on This Mac…), jede Aufgabe prüft die Lizenz, und die App funktioniert bis zu 7 Tage offline.
 
 ### Behoben
 - **Stabilität des Chatfensters** — Unterhaltungen bleiben getrennt (eine laufende Aufgabe erscheint nicht mehr in einem anderen Chat), Antworten erscheinen einmal und in der richtigen Reihenfolge, und eine abgeschlossene Aufgabe endet nicht mehr mit dem „planning loop“-Fehler.
@@ -29,6 +36,11 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **MCP-Server während einer Aufgabe** — Browser- und andere MCP-Server werden nicht mehr 15–30 Sekunden nach dem Start mitten in einer Aufgabe beendet.
 - **Engine-Start & Vision** — Die erste Anfrage nach dem Start wartet auf das Modell, statt mit „Engine not primed“ zu scheitern, und Qwen3.5-Vision-Modelle schlagen nach der ersten Antwort nicht mehr fehl.
 - **Geschwindigkeit** — Die festen Anweisungen des Agenten werden zwischen Aufgaben zwischengespeichert: Wiederholte Aufgaben antworten etwa doppelt so schnell, spätere Schritte einer mehrstufigen Aufgabe dauern Sekunden.
+- **Sicherheitshärtung** — Text, den der Agent in AppleScript-, JavaScript-, Python- oder Shell-Befehle einsetzt, wird maskiert und kann nie als Code ausgeführt werden. Schreiben in GitHub, Notion, Linear, Jira, Zapier, Sentry, Postgres oder Kit, das Löschen eines Ordners und Klicks auf sozialen Websites in einem mehrstufigen Plan erfordern eine Genehmigung; X- und LinkedIn-IDs werden geprüft, ein Beitrag kann keine lokale Datei und keine Adresse im lokalen Netz mehr anhängen, und MCP-Server laufen in festen Versionen.
+- **Lokale API** — Anfragen brauchen das Token, das die App beim Start schreibt (die `pheron`-Befehlszeile liest es), und eine über die lokale API gesendete Genehmigung wird nicht angenommen.
+- **Datenschutz** — Anmeldeprotokolle enthalten keine Tokens oder E-Mail-Adressen mehr, und die Telemetrie nutzt eine zufällige Installations-ID.
+- **Zuverlässigkeit** — Eine offene Ordnerberechtigungsabfrage friert die App nicht mehr ein, Automationen verlieren keine Ausführungen mehr, und Audacity lehnt eine fehlende Eingabedatei ab und prüft, ob ein Export wirklich existiert.
+- **Berichte und Dateien** — Eine Anfrage, eine Datei wie "rapor.md" zu schreiben, startet keinen Web-Recherchebericht mehr, und ein "auf dem Schreibtisch" angeforderter Bericht wird dort gespeichert.
 
 ## [1.0.7] - 2026-09-19
 

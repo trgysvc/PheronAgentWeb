@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.1.0] - 2026-12-08
 
 ### Added
-- **Report Agent** — Reports now follow a fixed research process: several search engines, pages actually read, an evidence ledger, and every sentence written from a cited source and checked against it before delivery. Official sources are verified against Wikidata, you approve the research plan first, and a stopped report still delivers the sections written so far.
+- **Report Agent** — Reports now follow a fixed research process: several search engines, pages actually read, an evidence ledger, and every sentence written from a cited source and checked against it before delivery. Official sources are verified against Wikidata, you can approve the research plan first (Settings > General > Reports), and a stopped report still delivers the sections written so far.
 - **Monthly Task & Cost Analytics** — Settings > Cost shows a monthly summary and a three-tab report (Tasks by Category, Efficiency & Measurement, Channels, Models & Days) with measured energy use priced at your own tariff, plus Markdown export. The agent can answer "what did this month cost?" with the new `monthly_cost_report` tool.
 - **Vision in the Main Model** — Models that ship a vision tower (Qwen3.5/3.6/3.8, Gemma 3/4, Ministral 3, Devstral Small) load with image support and answer image questions themselves, with no second model in memory — including Qwen3.5 9B on 16 GB Macs.
 - **LLM Infrastructure & Catalog** — MLX updated to mlx-swift 0.33.0 / mlx-swift-lm 3.33.0; models load exactly as published with their publisher's own sampling settings, and the engine decides whether a model can run before anything is downloaded. New: Qwen3.8 27B, NVIDIA Nemotron 3.5 Lightning 30B-A3B, LFM2.5 24B-A2B, Qwen3.5 4B 3D-Coder and MiniCPM5 2B.
@@ -18,6 +18,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Connections Hub & Dual-Era MCP** — Test Connection for all 31 services, a key or developer-portal button wherever a key or app is needed, and one-click Copy Redirect URI; MCP connections negotiate protocol 2026-07-28 first with automatic fallback. 105 tools in total.
 - **Export Anonymous Diagnostics** (Settings > Privacy) — A privacy-scrubbed support bundle with no chat history, paths, emails or tokens.
 - **Live Activity View & Window Menu** — A running task shows a collapsible card with every step, a live thinking preview and real cache/speed figures; the app gains a standard Window menu (Minimize, Zoom, Chat ⌘0, Bring All to Front) and Close ⌘W.
+- **Approve Once, Always Approve or Cancel** — High-risk actions show buttons under the approval card. "Always Approve" keeps the approval for that kind of action; Settings > Security shows how many are kept and Manage… lists them so any can be removed.
+- **Location Answers** — "Where am I?" is answered from this Mac's location services when Location permission is granted (Settings > Permissions), in the language of the question.
+- **File Backups** — Before the agent overwrites a file it keeps a copy in the app's own folder; Settings > General > File Backups sets how much space they may use.
+- **OrbStack (`orbstack_control`)** — Containers, Docker Compose projects and Linux machines. Running containers or commands, giving a Linux machine access to files, and deleting ask first.
+- **Large MoE Models for 96–512 GB Macs** — Qwen3.5 397B-A17B and 122B-A10B (text + images), Qwen3-Coder 480B-A35B, Qwen3 235B-A22B 2507 Instruct/Thinking, Qwen3-Next 80B-A3B Instruct/Thinking, Qwen3-Coder-Next, GLM-4.7, GLM-4.5-Air and Nemotron 3 Super, with 6-bit and 8-bit variants. They are installed only when you pick them in the Model Hub; first-run setup downloads at most 20 GB.
+- **Web Search Keys** — Serper and Brave have their own cards in the MCP Hub, with a Get API Key button and a live key test.
+- **Licensing** — One license runs on one Mac (move it with Settings > Profile > Deactivate on This Mac…), every task checks the license, and the app works offline for up to 7 days.
 
 ### Fixed
 - **Chat Window Stability** — Conversations are kept apart (a running task no longer leaks into another chat), replies appear once and in order, and a finished task no longer ends with the "planning loop" error.
@@ -30,6 +37,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **MCP Servers Mid-Task** — Browser and other MCP servers are no longer shut down 15–30 seconds after starting, in the middle of a task.
 - **Engine Start-Up & Vision** — The first request after launch waits for the model instead of failing with "Engine not primed", and Qwen3.5 vision models no longer fail after the first answer.
 - **Speed** — The agent's fixed instructions are cached between tasks: repeated tasks answer about twice as fast and later steps of a multi-step task take seconds.
+- **Security Hardening** — Text the agent puts into AppleScript, JavaScript, Python or shell commands is quoted so it can never run as code. Writing to GitHub, Notion, Linear, Jira, Zapier, Sentry, Postgres or Kit, deleting a folder, and clicking on social sites during a multi-step plan ask for approval; X and LinkedIn IDs are checked, a post can no longer attach a local file or a local-network address, and MCP servers run at fixed versions.
+- **Local API** — Requests need the token the app writes when it starts (the `pheron` command line reads it), and an approval sent through the local API is not accepted.
+- **Privacy** — Sign-in logs no longer contain tokens or email addresses, and telemetry uses a random install ID.
+- **Reliability** — A pending folder-permission prompt no longer freezes the app, automations no longer lose runs, and Audacity refuses a missing input file and checks that an export really exists.
+- **Reports and Files** — A request to write a file such as "rapor.md" no longer starts a web-research report, and a report asked for "on the Desktop" is saved there.
 
 ## [1.0.7] - 2026-09-19
 
