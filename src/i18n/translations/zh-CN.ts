@@ -18,7 +18,7 @@ const zhCN: Record<string, string> = {
 
   "hero.badge": "v1.1.0 现已发布 · SWIFT 6 & MLX 引擎",
   "hero.title": "macOS 原生自主 AI Agent",
-  "hero.subtitle": "完全运行在你的 Apple Silicon 上的全自主、硬件原生 AI 智能体。本地 MLX 推理、设备端意图路由以及 104 个集成原生工具。隐私源于设计，自主源于本质。",
+  "hero.subtitle": "完全运行在你的 Apple Silicon 上的全自主、硬件原生 AI 智能体。本地 MLX 推理、设备端意图路由以及 105 个集成原生工具。隐私源于设计，自主源于本质。",
   "hero.ctaDownload": "下载 macOS 版",
   "hero.ctaDocs": "探索文档",
   "hero.hardwareNotice": "需要 macOS 26.0+（Tahoe 或更高版本）和 Apple Silicon（M1 或更新）",
@@ -95,7 +95,7 @@ const zhCN: Record<string, string> = {
   "pricing.localMlx": "完整本地 MLX 4-bit 推理",
   "pricing.multiAgent": "专业子智能体（研究、开发、系统、媒体）",
   "pricing.aneRouting": "设备端意图路由",
-  "pricing.allTools": "全部 104 个集成原生工具",
+  "pricing.allTools": "全部 105 个集成原生工具",
 
   "download.pageTitle": "下载 macOS 版",
   "download.pageSubtitle": "需要 macOS 26.0+ (Tahoe 或更高), Apple Silicon — 至少 16 GB 内存，推荐 24 GB+",
@@ -105,8 +105,8 @@ const zhCN: Record<string, string> = {
   "download.releaseHeading": "Pheron Agent 桌面应用适用于 macOS 正式版；",
 
   "ecosystem.title": "原生工具生态",
-  "ecosystem.subtitle": "涵盖文件管理、系统自动化、网络、通讯、视觉、媒体以及开发和创意工作流的 104 个集成原生工具。",
-  "ecosystem.searchPlaceholder": "搜索 104 个原生工具...",
+  "ecosystem.subtitle": "涵盖文件管理、系统自动化、网络、通讯、视觉、媒体以及开发和创意工作流的 105 个集成原生工具。",
+  "ecosystem.searchPlaceholder": "搜索 105 个原生工具...",
   "ecosystem.catAll": "全部",
   "ecosystem.catSystem": "系统",
   "ecosystem.catFile": "文件",

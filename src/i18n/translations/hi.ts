@@ -18,7 +18,7 @@ const hi: Record<string, string> = {
 
   "hero.badge": "v1.1.0 अब उपलब्ध है · SWIFT 6 एवं MLX इंजन",
   "hero.title": "macOS के लिए स्वदेशी स्वायत्त AI एजेंट",
-  "hero.subtitle": "पूरी तरह स्वायत्त, हार्डवेयर-नेटिव AI एजेंट जो पूरी तरह आपके Apple Silicon पर चलता है। लोकल MLX इन्फ़रेंस, ऑन-डिवाइस इंटेंट रूटिंग और 104 एकीकृत नेटिव टूल। डिज़ाइन से निजता, स्वभाव से स्वायत्तता।",
+  "hero.subtitle": "पूरी तरह स्वायत्त, हार्डवेयर-नेटिव AI एजेंट जो पूरी तरह आपके Apple Silicon पर चलता है। लोकल MLX इन्फ़रेंस, ऑन-डिवाइस इंटेंट रूटिंग और 105 एकीकृत नेटिव टूल। डिज़ाइन से निजता, स्वभाव से स्वायत्तता।",
   "hero.ctaDownload": "macOS के लिए डाउनलोड करें",
   "hero.ctaDocs": "दस्तावेज़ देखें",
   "hero.hardwareNotice": "macOS 26.0+ (Tahoe या बाद का) और Apple Silicon (M1 या बाद का) आवश्यक है",
@@ -95,7 +95,7 @@ const hi: Record<string, string> = {
   "pricing.localMlx": "पूर्ण स्थानीय MLX 4-बिट अनुमान",
   "pricing.multiAgent": "विशेषज्ञ सब-एजेंट (रिसर्च, डेवलपर, सिस्टम, मीडिया)",
   "pricing.aneRouting": "ऑन-डिवाइस इंटेंट रूटिंग",
-  "pricing.allTools": "सभी 104 एकीकृत नेटिव टूल",
+  "pricing.allTools": "सभी 105 एकीकृत नेटिव टूल",
 
   "download.pageTitle": "macOS डाउनलोड करें",
   "download.pageSubtitle": "macOS 26.0+ (Tahoe या बाद का), Apple Silicon — न्यूनतम 16 GB RAM, 24 GB+ अनुशंसित",
@@ -105,8 +105,8 @@ const hi: Record<string, string> = {
   "download.releaseHeading": "Pheron Agent डेस्कटॉप ऐप macOS रिलीज़ के लिए उपलब्ध है;",
 
   "ecosystem.title": "देशी उपकरण पारिस्थितिकी तंत्र",
-  "ecosystem.subtitle": "फ़ाइल प्रबंधन, सिस्टम ऑटोमेशन, वेब, संचार, विज़न, मीडिया, डेवलपर और क्रिएटिव वर्कफ़्लो में 104 एकीकृत नेटिव टूल।",
-  "ecosystem.searchPlaceholder": "104 नेटिव टूल खोजें...",
+  "ecosystem.subtitle": "फ़ाइल प्रबंधन, सिस्टम ऑटोमेशन, वेब, संचार, विज़न, मीडिया, डेवलपर और क्रिएटिव वर्कफ़्लो में 105 एकीकृत नेटिव टूल।",
+  "ecosystem.searchPlaceholder": "105 नेटिव टूल खोजें...",
   "ecosystem.catAll": "सभी",
   "ecosystem.catSystem": "सिस्टम",
   "ecosystem.catFile": "फाइल",

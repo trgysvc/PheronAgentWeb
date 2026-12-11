@@ -1,8 +1,8 @@
-# PheronAgent — Full Tool Inventory & Capability Reference (104 Tools)
+# PheronAgent — Full Tool Inventory & Capability Reference (105 Tools)
 **Last updated:** 2026-12-08 (v1.1.0)
 **Verification method:** Verified against `Tests/PheronAgentTests/RouterHealth/UBIDCoverageTests.swift` — `allKnownTools` (102) + `dependencyInjectedToolUBIDs` (2) total **104**, matching the 104 `ToolUBID` cases in `ToolIDs.swift` one to one. 8 tools added in v1.1.0: `long_page_summarize` (149), `search_personal_memory` (171), `monthly_cost_report` (172), `audio_processor` (173), `adobe_creativity_tool` (174), `adobe_desktop_tool` (175), `autocad_dxf_tool` (176) and `autodesk_aps_tool` (177) — see section 19.
 
-This document details the capabilities of ALL 104 PheronAgent tools across 3 distinct architectures:
+This document details the capabilities of ALL 105 PheronAgent tools across 3 distinct architectures:
 1. **Native/built-in** (55 tools) — written directly in Swift, calling system APIs such as AppleScript, Core Audio, WeatherKit, and Vision. `subagent_spawn` belongs to this category but is registered separately via dependency injection.
 2. **Official MCP protocol** (22 tools, including `xcode_mcp_tool`) — JSON-RPC 2.0, the official `initialize`/`tools/list`/`tools/call` lifecycle, negotiated with protocol 2026-07-28 first and 2025-06-18 as automatic fallback.
 3. **Direct REST API / custom process bridge** (27 tools) — Higgsfield, LemonSqueezy, Kit, Blender and AutoCAD DXF (process bridges), and the full LinkedIn/X/Instagram/TikTok/Facebook social-media tool set — none of these are MCP.
@@ -303,7 +303,7 @@ Bridges Apple's own official, Xcode-embedded MCP server (`xcrun mcpbridge`, Xcod
 
 ---
 
-## 19. Added in v1.1.0 (8 tools)
+## 19. Added in v1.1.0 (9 tools)
 
 | Tool | UBID | Architecture | What it does |
 |---|---|---|---|
@@ -315,9 +315,10 @@ Bridges Apple's own official, Xcode-embedded MCP server (`xcrun mcpbridge`, Xcod
 | `adobe_desktop_tool` | 175 | Official MCP (stdio, `adobe-mcp-suite`) | Controls locally installed Adobe desktop apps — Photoshop, Illustrator, InDesign, Premiere Pro, After Effects (needs Node.js) |
 | `autocad_dxf_tool` | 176 | Custom process bridge (`ezdxf`) | Local headless AutoCAD / DXF engine: create, edit, inspect and export 2D/3D drawings, with SVG preview export — AutoCAD not required |
 | `autodesk_aps_tool` | 177 | Official MCP | Autodesk Platform Services (APS / ACC / BIM 360) — Construction Cloud hubs, projects, folders and cloud CAD metadata |
+| `orbstack_control` | 178 | Native (OrbStack CLI) | Docker containers, Compose projects and Linux machines through OrbStack, under Pheron Agent's own file and network rules. Running containers or commands, giving a Linux machine file access, and deleting ask first; reads, logs and starting or stopping one container do not |
 
 ---
 
-## Total: 104 tools
-- **55 native/built-in tools** (written directly in Swift; includes `subagent_spawn`, which is registered separately/conditionally)
+## Total: 105 tools
+- **56 native/built-in tools** (written directly in Swift; includes `subagent_spawn`, which is registered separately/conditionally)
 - **49 MCP/REST/bridge tools** (connecting to external services: 22 official MCP-protocol tools including `xcode_mcp_tool` + 25 REST API tools [Higgsfield, LemonSqueezy, Kit, and the full LinkedIn/X/Instagram/TikTok/Facebook social-media set] + 2 custom process bridges [Blender, AutoCAD DXF])

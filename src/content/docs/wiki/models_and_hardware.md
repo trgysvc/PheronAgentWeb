@@ -6,7 +6,7 @@ Pheron Agent is designed exclusively for on-device inference using Apple Silicon
 
 ## 1. Supported Local Models (v1.1.0 catalog)
 
-The Model Hub offers 40 models from the `mlx-community` Hugging Face organization, all 4-bit MLX; v1.1.1 adds 11 large MoE models plus 17 of their 6-bit and 8-bit variants (see below). "Context" is the model's default context length; the real window is sized to your Mac's memory (section 3). "Images" marks models whose files include a vision tower: they answer image questions themselves, with no second model in memory.
+The Model Hub offers 40 models from the `mlx-community` Hugging Face organization, all 4-bit MLX, plus 11 large MoE models plus 17 of their 6-bit and 8-bit variants (see below). "Context" is the model's default context length; the real window is sized to your Mac's memory (section 3). "Images" marks models whose files include a vision tower: they answer image questions themselves, with no second model in memory.
 
 ### Qwen
 | Model | Download | Min. RAM | Context | Tool Calling | Thinking | Images |
@@ -76,8 +76,8 @@ The Model Hub offers 40 models from the `mlx-community` Hugging Face organizatio
 | **Gemma 4 E4B (Uncensored)** | 3.97 GB | 8 GB | 64K | ✓ | ✓ | — |
 | **Llama 3.1 8B (Uncensored)** | 3.98 GB | 8 GB | 16K | — | — | — |
 
-### Large MoE models (coming in v1.1.1)
-These 11 models join the Model Hub with v1.1.1, for Macs with 96 GB to 512 GB of memory. Only a few billion parameters are active per token, but every expert stays in memory, so the RAM requirement follows the full download. Speeds have not been measured yet.
+### Large MoE models
+These 11 models are in the Model Hub for Macs with 96 GB to 512 GB of memory. Only a few billion parameters are active per token, but every expert stays in memory, so the RAM requirement follows the full download. Speeds have not been measured yet.
 
 | Model | Download | Min. RAM | Context | Tool Calling | Thinking | Images |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -93,7 +93,7 @@ These 11 models join the Model Hub with v1.1.1, for Macs with 96 GB to 512 GB of
 | **GLM-4.5-Air** | 56.03 GB | 128 GB | 128K | ✓ | ✓ | — |
 | **Nemotron 3 Super 120B-A12B** | 63.35 GB | 128 GB | 256K | ✓ | ✓ | — |
 
-#### 6-bit and 8-bit variants (coming in v1.1.1)
+#### 6-bit and 8-bit variants
 Higher-precision versions of the models above: closer to the original weights, but larger and slower, since every generated token reads more data from memory. Which one to run is your choice in the Model Hub.
 
 | Model | Quantization | Download | Min. RAM | Thinking | Images |
@@ -130,7 +130,7 @@ On first setup, `ModelSelector` picks the recommended model:
 2. **Tool calling required:** only models with native tool calling are eligible, because the agent relies on tool execution.
 3. **Architecture preference:** **Qwen3.5 family** (priority 3) > **Llama 3.x** (2) > **Gemma 3/4** (1) > others (0); within the same family, the largest model that fits wins.
 4. **Fallback:** if nothing eligible fits, the smallest local model is chosen.
-5. **First-run download cap (v1.1.1):** setup installs at most a 20 GB download on its own (Qwen3.6 35B-A3B on Macs with 48 GB or more). The large MoE models are installed only when you pick one in the Model Hub.
+5. **First-run download cap:** setup installs at most a 20 GB download on its own (Qwen3.6 35B-A3B on Macs with 48 GB or more). The large MoE models are installed only when you pick one in the Model Hub.
 
 On a 16 GB Mac this selects **Qwen3.5 9B**, which handles both text and images.
 

@@ -18,7 +18,7 @@ const fr: Record<string, string> = {
 
   "hero.badge": "v1.1.0 DISPONIBLE · MOTEUR SWIFT 6 & MLX",
   "hero.title": "Agent IA Autonome Native pour macOS",
-  "hero.subtitle": "Un agent IA entièrement autonome et natif du matériel, qui tourne intégralement sur votre Apple Silicon. Inférence MLX locale, routage des intentions sur l'appareil et 104 outils natifs intégrés. Confidentialité dès la conception, autonomie par nature.",
+  "hero.subtitle": "Un agent IA entièrement autonome et natif du matériel, qui tourne intégralement sur votre Apple Silicon. Inférence MLX locale, routage des intentions sur l'appareil et 105 outils natifs intégrés. Confidentialité dès la conception, autonomie par nature.",
   "hero.ctaDownload": "Télécharger pour macOS",
   "hero.ctaDocs": "Explorer la doc",
   "hero.hardwareNotice": "Nécessite macOS 26.0+ (Tahoe ou ultérieur) et Apple Silicon (M1 ou ultérieur)",
@@ -95,7 +95,7 @@ const fr: Record<string, string> = {
   "pricing.localMlx": "Inférence MLX 4 bits locale complète",
   "pricing.multiAgent": "Sous-agents spécialisés (recherche, développement, système, médias)",
   "pricing.aneRouting": "Routage des intentions sur l'appareil",
-  "pricing.allTools": "Les 104 outils natifs intégrés",
+  "pricing.allTools": "Les 105 outils natifs intégrés",
 
   "download.pageTitle": "Télécharger pour macOS",
   "download.pageSubtitle": "Nécessite macOS 26.0+ (Tahoe ou ultérieur), Apple Silicon — 16 Go RAM min, 24 Go+ recommandé",
@@ -105,8 +105,8 @@ const fr: Record<string, string> = {
   "download.releaseHeading": "L'application de bureau Pheron Agent est disponible pour macOS Release ;",
 
   "ecosystem.title": "Écosystème d'outils natifs",
-  "ecosystem.subtitle": "104 outils natifs intégrés pour la gestion de fichiers, l'automatisation du système, le web, la communication, la vision, les médias et les flux de travail de développement et de création.",
-  "ecosystem.searchPlaceholder": "Rechercher parmi 104 outils natifs...",
+  "ecosystem.subtitle": "105 outils natifs intégrés pour la gestion de fichiers, l'automatisation du système, le web, la communication, la vision, les médias et les flux de travail de développement et de création.",
+  "ecosystem.searchPlaceholder": "Rechercher parmi 105 outils natifs...",
   "ecosystem.catAll": "Tout",
   "ecosystem.catSystem": "Système",
   "ecosystem.catFile": "Fichier",

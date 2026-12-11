@@ -10,7 +10,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { LANGUAGES } from "../../i18n";
 import toolsTranslations from "../../i18n/toolsTranslations";
 
-// 104 integrated native tools categorized and described
+// 105 integrated native tools categorized and described
 const TOOLS = [
   // File (3 tools)
   { id: "fileManager", name: "File Manager", icon: "📁", desc: "Native file explorer: scan large files, copy, move, and delete items securely", category: "File" },
@@ -130,7 +130,7 @@ const TOOLS = [
   { id: "socialCrossPost", name: "Social Cross-Post", icon: "🔁", desc: "Publish the same text to several platforms — LinkedIn, X, Facebook, Instagram — in a single call", category: "Communication" },
   { id: "socialSchedule", name: "Social Schedule", icon: "🗓️", desc: "Schedule a social post to publish automatically at a future time, or list/cancel scheduled posts", category: "Communication" },
 
-  // Added in 1.1.0 (8 tools)
+  // Added in 1.1.0 (9 tools)
   { id: "audioProcessor", name: "Audio Processor", icon: "🎚️", desc: "Headless FFmpeg audio editing: noise reduction, normalize, trim, fade, EQ, compressor, tempo and pitch", category: "Media" },
   { id: "monthlyCostReport", name: "Monthly Cost Report", icon: "📊", desc: "Monthly task, energy and cost analysis from the on-device task ledger", category: "Productivity" },
   { id: "searchPersonalMemory", name: "Personal Memory Search", icon: "🔎", desc: "Searches your opt-in, on-device index of Mail, Notes and chats for what was said about a topic, person or date", category: "Self-Improvement" },
@@ -139,6 +139,7 @@ const TOOLS = [
   { id: "adobeDesktop", name: "Adobe Desktop Suite", icon: "🖌️", desc: "Controls locally installed Photoshop, Illustrator, InDesign, Premiere Pro and After Effects", category: "MCP Bridges" },
   { id: "autocadDxf", name: "AutoCAD DXF Engine", icon: "📐", desc: "Local headless DXF engine (ezdxf): create, edit, inspect and export 2D/3D drawings with SVG export — no AutoCAD needed", category: "Development" },
   { id: "autodeskAps", name: "Autodesk APS", icon: "🏗️", desc: "Autodesk Platform Services MCP: Construction Cloud hubs, projects, folders and cloud CAD metadata", category: "MCP Bridges" },
+  { id: "orbstackControl", name: "OrbStack Control", icon: "🐳", desc: "Docker containers, Compose projects and Linux machines through OrbStack, under Pheron Agent's file and network rules; running code, giving a machine file access and deleting ask first", category: "Development" },
 ];
 
 const CATEGORIES = ["All", "System", "File", "Web", "Vision", "Development", "Communication", "Productivity", "Self-Improvement", "Media", "MCP Bridges"];
@@ -191,7 +192,7 @@ export default function Ecosystem() {
           <span className={styles.sectionTag}>{t("ecosystem.title", "Integrated Native Tools")}</span>
           <h2 className={styles.sectionTitle}>{t("ecosystem.title", "Native Tool Ecosystem")}</h2>
           <p className={styles.sectionSubtitle}>
-            {t("ecosystem.subtitle", "104 integrated native tools across file management, system automation, web, communication, vision, media, developer and creative workflows.")}
+            {t("ecosystem.subtitle", "105 integrated native tools across file management, system automation, web, communication, vision, media, developer and creative workflows.")}
           </p>
         </div>
 

@@ -18,7 +18,7 @@ const ko: Record<string, string> = {
 
   "hero.badge": "v1.1.0 출시 · SWIFT 6 및 MLX 엔진",
   "hero.title": "macOS 전용 네이티브 자율 AI 에이전트",
-  "hero.subtitle": "Apple Silicon에서 완전히 실행되는 완전 자율형 하드웨어 네이티브 AI 에이전트. 로컬 MLX 추론, 온디바이스 의도 라우팅, 104개의 통합 네이티브 도구. 설계부터 프라이버시, 본질부터 자율.",
+  "hero.subtitle": "Apple Silicon에서 완전히 실행되는 완전 자율형 하드웨어 네이티브 AI 에이전트. 로컬 MLX 추론, 온디바이스 의도 라우팅, 105개의 통합 네이티브 도구. 설계부터 프라이버시, 본질부터 자율.",
   "hero.ctaDownload": "macOS용 다운로드",
   "hero.ctaDocs": "문서 둘러보기",
   "hero.hardwareNotice": "macOS 26.0 이상(Tahoe 이상)과 Apple Silicon(M1 이상)이 필요합니다",
@@ -95,7 +95,7 @@ const ko: Record<string, string> = {
   "pricing.localMlx": "완전한 로컬 MLX 4-bit 추론",
   "pricing.multiAgent": "전문 하위 에이전트(리서치, 개발, 시스템, 미디어)",
   "pricing.aneRouting": "온디바이스 의도 라우팅",
-  "pricing.allTools": "104개 통합 네이티브 도구 전체",
+  "pricing.allTools": "105개 통합 네이티브 도구 전체",
 
   "download.pageTitle": "macOS 다운로드",
   "download.pageSubtitle": "macOS 26.0+ (Tahoe 이상), Apple Silicon — 최소 16 GB RAM, 24 GB+ 권장",
@@ -105,8 +105,8 @@ const ko: Record<string, string> = {
   "download.releaseHeading": "Pheron Agent 데스크톱 앱은 macOS 정식 버전용으로 제공됩니다;",
 
   "ecosystem.title": "네이티브 툴 생태계",
-  "ecosystem.subtitle": "파일 관리, 시스템 자동화, 웹, 커뮤니케이션, 비전, 미디어, 개발 및 크리에이티브 워크플로 전반의 104개 통합 네이티브 도구.",
-  "ecosystem.searchPlaceholder": "104개 네이티브 도구 검색...",
+  "ecosystem.subtitle": "파일 관리, 시스템 자동화, 웹, 커뮤니케이션, 비전, 미디어, 개발 및 크리에이티브 워크플로 전반의 105개 통합 네이티브 도구.",
+  "ecosystem.searchPlaceholder": "105개 네이티브 도구 검색...",
   "ecosystem.catAll": "전체",
   "ecosystem.catSystem": "시스템",
   "ecosystem.catFile": "파일",

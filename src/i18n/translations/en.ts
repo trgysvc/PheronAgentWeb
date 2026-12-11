@@ -20,7 +20,7 @@ const en: Record<string, string> = {
   // Hero Section
   "hero.badge": "v1.1.0 NOW AVAILABLE · SWIFT 6 & MLX ENGINE",
   "hero.title": "Native Autonomous AI Agent for macOS",
-  "hero.subtitle": "A fully autonomous, hardware-native AI agent running entirely on your Apple Silicon. Local MLX inference, on-device intent routing, and 104 integrated native tools. Privacy by design, autonomy by nature.",
+  "hero.subtitle": "A fully autonomous, hardware-native AI agent running entirely on your Apple Silicon. Local MLX inference, on-device intent routing, and 105 integrated native tools. Privacy by design, autonomy by nature.",
   "hero.ctaDownload": "Download for macOS",
   "hero.ctaDocs": "Explore Documentation",
   "hero.hardwareNotice": "Requires macOS 26.0+ (Tahoe or later) and Apple Silicon (M1 or later)",
@@ -103,7 +103,7 @@ const en: Record<string, string> = {
   "pricing.localMlx": "Complete local MLX 4-bit inference",
   "pricing.multiAgent": "Specialist sub-agents (research, developer, system, media)",
   "pricing.aneRouting": "On-device intent routing",
-  "pricing.allTools": "All 104 integrated native tools",
+  "pricing.allTools": "All 105 integrated native tools",
 
   // Download Page
   "download.pageTitle": "Download macOS",
@@ -115,8 +115,8 @@ const en: Record<string, string> = {
 
   // Ecosystem Page
   "ecosystem.title": "Native Tool Ecosystem",
-  "ecosystem.subtitle": "104 integrated native tools across file management, system automation, web, communication, vision, media, developer and creative workflows.",
-  "ecosystem.searchPlaceholder": "Search 104 native tools...",
+  "ecosystem.subtitle": "105 integrated native tools across file management, system automation, web, communication, vision, media, developer and creative workflows.",
+  "ecosystem.searchPlaceholder": "Search 105 native tools...",
   "ecosystem.catAll": "All",
   "ecosystem.catSystem": "System",
   "ecosystem.catFile": "File",

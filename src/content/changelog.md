@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Self-Improving Memory** — Background learning waits for 45 seconds of idle time, learned skills are validated before saving, every skill update keeps its previous version, and failing skills are repaired or retired automatically.
 - **Headless Audio Editing (`audio_processor`)** — FFmpeg-based noise reduction, normalize, trim, fade, EQ, compressor, tempo, pitch and silence trimming with no audio editor open, plus a full non-destructive ID3v2.3/2.4 tag engine.
 - **Adobe & CAD Integrations** — Adobe Creativity (Cloud OAuth), Adobe Desktop Suite, Autodesk APS, and a local AutoCAD / DXF engine with SVG export.
-- **Connections Hub & Dual-Era MCP** — Developer-portal buttons, one-click Copy Redirect URI and Test Connection for all 29 services; MCP connections negotiate protocol 2026-07-28 first with automatic fallback. 104 tools in total.
+- **Connections Hub & Dual-Era MCP** — Test Connection for all 31 services, a key or developer-portal button wherever a key or app is needed, and one-click Copy Redirect URI; MCP connections negotiate protocol 2026-07-28 first with automatic fallback. 105 tools in total.
 - **Export Anonymous Diagnostics** (Settings > Privacy) — A privacy-scrubbed support bundle with no chat history, paths, emails or tokens.
 - **Live Activity View & Window Menu** — A running task shows a collapsible card with every step, a live thinking preview and real cache/speed figures; the app gains a standard Window menu (Minimize, Zoom, Chat ⌘0, Bring All to Front) and Close ⌘W.
 

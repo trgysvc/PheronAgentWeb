@@ -18,7 +18,7 @@ const pt: Record<string, string> = {
 
   "hero.badge": "v1.1.0 DISPONÍVEL · MOTOR SWIFT 6 E MLX",
   "hero.title": "Agente de IA Autônomo Nativo para macOS",
-  "hero.subtitle": "Um agente de IA totalmente autônomo e nativo do hardware, executado inteiramente no seu Apple Silicon. Inferência MLX local, roteamento de intenções no dispositivo e 104 ferramentas nativas integradas. Privacidade por design, autonomia por natureza.",
+  "hero.subtitle": "Um agente de IA totalmente autônomo e nativo do hardware, executado inteiramente no seu Apple Silicon. Inferência MLX local, roteamento de intenções no dispositivo e 105 ferramentas nativas integradas. Privacidade por design, autonomia por natureza.",
   "hero.ctaDownload": "Baixar para macOS",
   "hero.ctaDocs": "Explorar documentação",
   "hero.hardwareNotice": "Requer macOS 26.0+ (Tahoe ou posterior) e Apple Silicon (M1 ou posterior)",
@@ -95,7 +95,7 @@ const pt: Record<string, string> = {
   "pricing.localMlx": "Inferência local completa MLX 4-bit",
   "pricing.multiAgent": "Subagentes especializados (pesquisa, desenvolvimento, sistema, mídia)",
   "pricing.aneRouting": "Roteamento de intenções no dispositivo",
-  "pricing.allTools": "Todas as 104 ferramentas nativas integradas",
+  "pricing.allTools": "Todas as 105 ferramentas nativas integradas",
 
   "download.pageTitle": "Baixar para macOS",
   "download.pageSubtitle": "Requer macOS 26.0+ (Tahoe ou posterior), Apple Silicon — 16 GB RAM mín., 24 GB+ recomendado",
@@ -105,8 +105,8 @@ const pt: Record<string, string> = {
   "download.releaseHeading": "O aplicativo Pheron Agent está disponível para macOS Release;",
 
   "ecosystem.title": "Ecossistema de ferramentas nativas",
-  "ecosystem.subtitle": "104 ferramentas nativas integradas para gerenciamento de arquivos, automação do sistema, web, comunicação, visão, mídia e fluxos de trabalho de desenvolvimento e criação.",
-  "ecosystem.searchPlaceholder": "Pesquisar 104 ferramentas nativas...",
+  "ecosystem.subtitle": "105 ferramentas nativas integradas para gerenciamento de arquivos, automação do sistema, web, comunicação, visão, mídia e fluxos de trabalho de desenvolvimento e criação.",
+  "ecosystem.searchPlaceholder": "Pesquisar 105 ferramentas nativas...",
   "ecosystem.catAll": "Tudo",
   "ecosystem.catSystem": "Sistema",
   "ecosystem.catFile": "Arquivo",

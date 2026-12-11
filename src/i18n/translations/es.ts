@@ -18,7 +18,7 @@ const es: Record<string, string> = {
 
   "hero.badge": "v1.1.0 YA DISPONIBLE · MOTOR SWIFT 6 Y MLX",
   "hero.title": "Agente de IA Autónomo Nativo para macOS",
-  "hero.subtitle": "Un agente de IA totalmente autónomo y nativo del hardware que se ejecuta por completo en tu Apple Silicon. Inferencia MLX local, enrutamiento de intenciones en el dispositivo y 104 herramientas nativas integradas. Privacidad por diseño, autonomía por naturaleza.",
+  "hero.subtitle": "Un agente de IA totalmente autónomo y nativo del hardware que se ejecuta por completo en tu Apple Silicon. Inferencia MLX local, enrutamiento de intenciones en el dispositivo y 105 herramientas nativas integradas. Privacidad por diseño, autonomía por naturaleza.",
   "hero.ctaDownload": "Descargar para macOS",
   "hero.ctaDocs": "Explorar documentación",
   "hero.hardwareNotice": "Requiere macOS 26.0+ (Tahoe o posterior) y Apple Silicon (M1 o posterior)",
@@ -95,7 +95,7 @@ const es: Record<string, string> = {
   "pricing.localMlx": "Inferencia local completa MLX 4-bit",
   "pricing.multiAgent": "Subagentes especializados (investigación, desarrollo, sistema, multimedia)",
   "pricing.aneRouting": "Enrutamiento de intenciones en el dispositivo",
-  "pricing.allTools": "Las 104 herramientas nativas integradas",
+  "pricing.allTools": "Las 105 herramientas nativas integradas",
 
   "download.pageTitle": "Descargar macOS",
   "download.pageSubtitle": "Requiere macOS 26.0+ (Tahoe o posterior), Apple Silicon — 16 GB RAM mínimo, 24 GB+ recomendado",
@@ -105,8 +105,8 @@ const es: Record<string, string> = {
   "download.releaseHeading": "La aplicación de escritorio de Pheron Agent está disponible para macOS Release;",
 
   "ecosystem.title": "Ecosistema de herramientas nativas",
-  "ecosystem.subtitle": "104 herramientas nativas integradas para gestión de archivos, automatización del sistema, web, comunicación, visión, multimedia y flujos de trabajo de desarrollo y creativos.",
-  "ecosystem.searchPlaceholder": "Buscar entre 104 herramientas nativas...",
+  "ecosystem.subtitle": "105 herramientas nativas integradas para gestión de archivos, automatización del sistema, web, comunicación, visión, multimedia y flujos de trabajo de desarrollo y creativos.",
+  "ecosystem.searchPlaceholder": "Buscar entre 105 herramientas nativas...",
   "ecosystem.catAll": "Todo",
   "ecosystem.catSystem": "Sistema",
   "ecosystem.catFile": "Archivo",

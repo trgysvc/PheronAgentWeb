@@ -18,7 +18,7 @@ const ja: Record<string, string> = {
 
   "hero.badge": "v1.1.0 リリース · SWIFT 6 & MLX エンジン",
   "hero.title": "macOS用ネイティブ自律型AIエージェント",
-  "hero.subtitle": "Apple Silicon 上で完全に動作する、完全自律型のハードウェアネイティブ AI エージェント。ローカル MLX 推論、オンデバイスの意図ルーティング、104 の統合ネイティブツール。設計からプライバシー、本質から自律。",
+  "hero.subtitle": "Apple Silicon 上で完全に動作する、完全自律型のハードウェアネイティブ AI エージェント。ローカル MLX 推論、オンデバイスの意図ルーティング、105 の統合ネイティブツール。設計からプライバシー、本質から自律。",
   "hero.ctaDownload": "macOS版をダウンロード",
   "hero.ctaDocs": "ドキュメントを見る",
   "hero.hardwareNotice": "macOS 26.0 以降（Tahoe 以降）と Apple Silicon（M1 以降）が必要です",
@@ -95,7 +95,7 @@ const ja: Record<string, string> = {
   "pricing.localMlx": "完全なローカルMLX 4-bit推論",
   "pricing.multiAgent": "専門サブエージェント（リサーチ、開発、システム、メディア）",
   "pricing.aneRouting": "オンデバイスの意図ルーティング",
-  "pricing.allTools": "104 の統合ネイティブツールすべて",
+  "pricing.allTools": "105 の統合ネイティブツールすべて",
 
   "download.pageTitle": "macOS版ダウンロード",
   "download.pageSubtitle": "macOS 26.0+ (Tahoe以降), Apple Silicon — 最小16 GB RAM、24 GB+ 推奨",
@@ -105,8 +105,8 @@ const ja: Record<string, string> = {
   "download.releaseHeading": "Pheron AgentデスクトップアプリはmacOSリリース用に提供されています；",
 
   "ecosystem.title": "ネイティブツールエコシステム",
-  "ecosystem.subtitle": "ファイル管理、システム自動化、Web、コミュニケーション、ビジョン、メディア、開発・クリエイティブのワークフローにわたる 104 の統合ネイティブツール。",
-  "ecosystem.searchPlaceholder": "104 のネイティブツールを検索...",
+  "ecosystem.subtitle": "ファイル管理、システム自動化、Web、コミュニケーション、ビジョン、メディア、開発・クリエイティブのワークフローにわたる 105 の統合ネイティブツール。",
+  "ecosystem.searchPlaceholder": "105 のネイティブツールを検索...",
   "ecosystem.catAll": "すべて",
   "ecosystem.catSystem": "システム",
   "ecosystem.catFile": "ファイル",

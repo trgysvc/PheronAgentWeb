@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "./" },
   title: "Pheron Agent | Native Autonomous AI Agent for macOS",
-  description: "A fully autonomous, hardware-native AI agent running entirely on your Apple Silicon. Local MLX inference, on-device intent routing, and 104 integrated native tools. Privacy by design, autonomy by nature.",
+  description: "A fully autonomous, hardware-native AI agent running entirely on your Apple Silicon. Local MLX inference, on-device intent routing, and 105 integrated native tools. Privacy by design, autonomy by nature.",
   keywords: ["AI Agent", "macOS Agent", "Apple Silicon", "MLX Inference", "Local LLM", "Autonomous Agent", "Privacy AI", "Swift 6"],
   authors: [{ name: "Pheron Team" }],
   openGraph: {
