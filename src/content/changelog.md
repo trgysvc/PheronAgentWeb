@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-15
+
+### Added
+- **Pheron Agent Remote for iPhone (iOS 26)** — Free companion app on your local Wi-Fi network with Bonjour discovery, TLS 1.3 + Secure Enclave QR pairing, live chat and approval mirroring, task progress updates, Local Push notifications, and full English + Turkish support.
+- **26 Built-In Professional Expertise Packs & 7 Role Presets** — Curated playbooks across 9 disciplines that load on demand only when your request matches (zero extra tokens in ordinary chats), with live search, category filtering, previews, and an optional Onboarding role picker.
+- **Custom Skills Import/Export (`agentskills.io`) & Candidate Review** — Import standard `SKILL.md` folders or Xcode 27+ `.skillsbundle` packs in **Settings → AI → Skills Options…** with pre-import security, symlink, size, and script checks. All imported and newly learned skills start as passive candidates until approved; bundled scripts never auto-run and `allowed-tools` is ignored. Includes **Origin & Impact** evidence previews, **Broad scope** warnings, one-click **Undo**, and **Disable / Enable / Delete / Export…**.
+- **Xcode 27.3 Integrations** — Native String Catalog (`.xcstrings`) MCP workflow guidance in `xcode_mcp_tool`, official `xcrun lldb-mcp` live debugger support (`lldb_mcp_tool` for backtraces, crash inspection, and Swift Concurrency task trees), one-click **Import from Xcode…** (`xcrun agent skills export`), and on-device CoreSpotlight / App Intents 27.3 conversation indexing.
+- **Smart Record Verification for External Memory** — Your local model verifies recalled Mail, Notes, and WhatsApp items before showing them in the reminder strip beneath reports. Verified built-in models (such as Qwen3.5 9B) work immediately; other local models run an automatic idle 20-case local check (or on demand via **Verify Now**).
+- **Polar.sh MCP (`polar_tool`) & 108 Tools** — Official Polar.sh remote MCP server with Production & Sandbox OAuth in the Connections Hub (32 services, 108 native tools total).
+- **Hybrid Location Routing (`get_current_location`)** — Read-only city/district lookup (never raw coordinates) for everyday local queries like duty pharmacies, showtimes, traffic, and nearby events alongside *"Where am I?"* and weather.
+- **In-App Help Guides & Legal Docs** — Comprehensive English + Turkish User Guide and Settings Guide, plus Turkish Privacy Policy, License Agreement, and Refund Policy that follow your app language automatically.
+
+### Improved
+- **Streamlined 11-Tab Settings & Apple HIG Polish** — Consolidated **Automations** and **Timeline** into **Settings → Advanced**, unified skill management under **Settings → AI → Skills Options…**, moved Privacy history/delete controls to the bottom-right, and matched the Cost detailed report window scaling to other sheets.
+- **100% On-Device Inference** — Removed third-party cloud LLM routing (OpenRouter) so all conversations run strictly on your Apple Silicon Mac.
+- **Safer Background Learning** — Missing API keys, offline local apps/servers, and declined approvals or permissions are never learned as rules; learned rules stay strictly scoped to their originating tool pair.
+
+### Fixed
+- **Self-Window Accessibility Crash (`SIGSEGV`)** — Reading the live accessibility tree when Pheron Agent itself is frontmost now runs safely on the main thread with a bounded traversal budget; external apps stay in the background.
+- **Browser Live-Inspection Deduplication** — Live inspection actions (`browser_snapshot`, screenshots, console/network checks, UI tree reads) are no longer blocked as duplicate calls after clicks or page updates.
+- **First-Launch Menu Bar Activation** — Menu bar items now respond immediately at launch without switching apps.
+- **Routing, Parser & Step Status Fixes** — Action commands and Expertise Pack tasks stay out of casual chat mode; non-3D design/video prompts no longer route to Blender; HTML/JSX/Swift angle brackets and full answers are preserved; Expertise Pack drafts skip unnecessary web-research delays; and failed activity steps clearly show negative wording beside the red warning icon.
+- **Sidebar Timestamps & WebFetch Cleanup** — Fixed live relative sidebar timestamps and prevented background WebFetch overlay windows from lingering on the desktop.
+
 ## [1.1.0] - 2026-12-08
 
 ### Added

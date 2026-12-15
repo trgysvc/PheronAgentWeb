@@ -4,6 +4,29 @@
 
 フォーマットは[Keep a Changelog](https://keepachangelog.com/en/1.1.0/)に基づいており、このプロジェクトは[セマンティックバージョニング](https://semver.org/spec/v2.0.0.html)に準拠しています。
 
+## [1.1.1] - 2026-12-15
+
+### 追加
+- **iPhone 用 Pheron Agent Remote (iOS 26)** — ローカル Wi-Fi で動作するコンパニオンアプリ（Bonjour、TLS 1.3 + Secure Enclave QR ペアリング、チャット／承認ミラーリング、Local Push、英・土対応）。
+- **26 の専門エキスパートパックと 7 つのロールプリセット** — 9 分野のプレイブックを関連時のみ自動読み込み（通常チャットは追加トークン 0）。検索・絞り込み・プレビュー・オンボーディング選択に対応。
+- **`agentskills.io` / `.skillsbundle` インポート・エクスポートと候補レビュー** — **Settings → AI → Skills Options…** でセキュリティ・symlink・スクリプトを事前確認。すべて承認待ち候補として取り込まれ、**Origin & Impact**・**Broad scope** 警告・**Undo**・**Disable / Enable / Delete / Export…** を提供。
+- **Xcode 27.3 連携** — `xcode_mcp_tool` の String Catalog（`.xcstrings`）MCP ワークフロー、公式 `xcrun lldb-mcp`（`lldb_mcp_tool`）、**Import from Xcode…**（`xcrun agent skills export`）、オンデバイス CoreSpotlight / App Intents 27.3 会話インデックス。
+- **外部メモリのスマート記録検証 (Record Verification)** — Mail・メモ・WhatsApp の候補をローカル LLM が表示前に検証。未測定モデルはアイドル時に 20 件の自動検証（または **Verify Now**）を実行。
+- **Polar.sh MCP (`polar_tool`) と 108 ツール** — Production / Sandbox OAuth 対応の公式 Polar.sh リモート MCP サーバー（合計 32 サービス・108 ツール）。
+- **ハイブリッド位置情報ルーティング (`get_current_location`)** — 生座標を使わず市区町村のみを取得してローカル質問に回答。
+- **アプリ内ヘルプガイドとトルコ語法務文書** — 英語・トルコ語のユーザー／設定ガイドとトルコ語プライバシー・EULA・返金ポリシー。
+
+### 改善
+- **11 タブに整理された設定画面と Apple HIG 対応** — **Automations** と **Timeline** を **Settings → Advanced** に統合し、スキル管理を **Settings → AI → Skills Options…** に集約。
+- **100% オンデバイス推論** — OpenRouter クラウド経路を削除。
+- **安全なバックグラウンド学習** — API キー未設定・オフライン・拒否された承認はルールとして保存されません。
+
+### 修正
+- **`AccessibilityTool` の自己ウィンドウ `SIGSEGV` クラッシュ** — 自身のウィンドウ検査をメインスレッドで安全に実行するよう修正。
+- **`browser_snapshot` の重複ブロック** — クリックや再描画後のライブ検査が誤ってブロックされないよう修正。
+- **初回起動時のメニューバー応答** — アプリを切り替えずに即座に操作可能。
+- **ルーティング・パーサー・ステップ表示の改善** — 非 3D デザイン要求の誤ルーティング修正、HTML/JSX/Swift タグ保持、失敗ステップの適切な文言、サイドバー時刻表示を修正。
+
 ## [1.1.0] - 2026-12-08
 
 ### 追加

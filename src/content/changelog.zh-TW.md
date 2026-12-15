@@ -4,6 +4,29 @@
 
 格式基於 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，本專案遵循[語意化版本](https://semver.org/spec/v2.0.0.html)規範。
 
+## [1.1.1] - 2026-12-15
+
+### 新增
+- **iPhone 版 Pheron Agent Remote (iOS 26)** — 區域網路夥伴 App，支援 Bonjour 探索、TLS 1.3 + Secure Enclave QR 配對、即時聊天與核准鏡像、任務進度、Local Push 及英／土雙語。
+- **26 個內建專業領域包與 7 個角色預設** — 涵蓋 9 大領域，僅於相關請求時按需載入（一般對話 0 額外 token），支援搜尋、篩選、預覽與引導頁選擇。
+- **`agentskills.io` / `.skillsbundle` 匯入匯出與候選審核** — 於 **Settings → AI → Skills Options…** 進行安全、symlink 與指令碼預檢；所有技能均以候選狀態匯入，支援 **Origin & Impact**、**Broad scope** 警告、**Undo** 與 **Disable / Enable / Delete / Export…**。
+- **Xcode 27.3 整合** — `xcode_mcp_tool` 支援原生 String Catalog（`.xcstrings`）MCP 工作流程、官方 `xcrun lldb-mcp` 除錯器（`lldb_mcp_tool`）、一鍵 **Import from Xcode…**（`xcrun agent skills export`）與裝置端 CoreSpotlight / App Intents 27.3 對話索引。
+- **外部記憶智慧紀錄驗證 (Record Verification)** — 本地模型在顯示 Mail、備忘錄與 WhatsApp 提醒前逐筆核驗；新模型閒置時自動執行 20 題本地校準（或點按 **Verify Now**）。
+- **Polar.sh MCP (`polar_tool`) 與 108 個工具** — 支援 Production 與 Sandbox OAuth 的官方 Polar.sh 遠端 MCP 伺服器（共 32 項服務、108 個工具）。
+- **混合位置路由 (`get_current_location`)** — 僅讀取城市／區域名稱（絕不傳送原始座標）以回答在地查詢。
+- **App 內說明指南與土耳其文法務文件** — 完整英／土使用者與設定指南及土耳其文隱私權、EULA 與退款政策。
+
+### 改進
+- **精簡為 11 個設定分頁並優化 Apple HIG** — 將 **Automations** 與 **Timeline** 整合至 **Settings → Advanced**，將技能管理統一至 **Settings → AI → Skills Options…**，並統一 Cost 詳細視窗尺寸。
+- **100% 裝置端推論** — 移除 OpenRouter 雲端路由。
+- **更安全的背景學習** — 缺少金鑰、離線服務與被拒的核准不會被學成規則。
+
+### 修正
+- **`AccessibilityTool` 自身視窗 `SIGSEGV` 當機** — 檢查自身視窗時改在主執行緒執行並限制走訪預算，外部 App 維持背景執行。
+- **`browser_snapshot` 重複呼叫誤擋** — 點擊或頁面更新後的即時檢查不再被誤判為重複。
+- **首次啟動選單列回應** — 啟動後立即可用，無須切換 App。
+- **路由、剖析器與狀態標籤修正** — 修正非 3D 設計提示誤入 Blender、保留 HTML/JSX/Swift 角括號、修正失敗步驟文案與側邊欄相對時間戳。
+
 ## [1.1.0] - 2026-12-08
 
 ### 新增

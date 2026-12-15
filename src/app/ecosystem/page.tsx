@@ -10,7 +10,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { LANGUAGES } from "../../i18n";
 import toolsTranslations from "../../i18n/toolsTranslations";
 
-// 105 integrated native tools categorized and described
+// 108 integrated native tools categorized and described
 const TOOLS = [
   // File (3 tools)
   { id: "fileManager", name: "File Manager", icon: "📁", desc: "Native file explorer: scan large files, copy, move, and delete items securely", category: "File" },
@@ -59,7 +59,7 @@ const TOOLS = [
   { id: "gitAction", name: "Git Action", icon: "🌿", desc: "Basic local Git operations: commit, status, diff, log, and revert", category: "Development" },
   { id: "patchFile", name: "Patch File", icon: "🩹", desc: "Line-by-line diff match and semantic file patching without external dependencies", category: "Development" },
   { id: "xcodeEngine", name: "Xcode Engine", icon: "🛠️", desc: "Automated Xcode project building, error tracking, and simulator control", category: "Development" },
-  { id: "xcodeMcpTool", name: "Xcode MCP Bridge", icon: "📱", desc: "Bridges Apple's own official, Xcode-embedded MCP server: build/test/read/write a project, plus real Simulator device interaction (tap, type, swipe, hardware buttons)", category: "Development" },
+  { id: "xcodeMcpTool", name: "Xcode MCP Bridge", icon: "📱", desc: "Bridges Apple's official Xcode-embedded MCP server: build/test/read/write a project, Xcode 27.3 String Catalog (.xcstrings) localization, plus real Simulator device interaction (tap, type, swipe, hardware buttons)", category: "Development" },
   { id: "blender3d", name: "Blender 3D", icon: "🧊", desc: "Automate Blender 3D rendering and meshes via custom background Python process bridge (Non-MCP)", category: "Development" },
   { id: "higgsfieldVideo", name: "Higgsfield Video", icon: "🎥", desc: "Generate generative AI video and motion dynamics via direct Higgsfield REST API (Non-MCP)", category: "Development" },
   { id: "subagentSpawn", name: "Subagent Spawn", icon: "👥", desc: "Delegate recursive sub-tasks to child orchestrator runtimes", category: "Development" },
@@ -140,6 +140,11 @@ const TOOLS = [
   { id: "autocadDxf", name: "AutoCAD DXF Engine", icon: "📐", desc: "Local headless DXF engine (ezdxf): create, edit, inspect and export 2D/3D drawings with SVG export — no AutoCAD needed", category: "Development" },
   { id: "autodeskAps", name: "Autodesk APS", icon: "🏗️", desc: "Autodesk Platform Services MCP: Construction Cloud hubs, projects, folders and cloud CAD metadata", category: "MCP Bridges" },
   { id: "orbstackControl", name: "OrbStack Control", icon: "🐳", desc: "Docker containers, Compose projects and Linux machines through OrbStack, under Pheron Agent's file and network rules; running code, giving a machine file access and deleting ask first", category: "Development" },
+
+  // Added in 1.1.1 (3 tools)
+  { id: "getCurrentLocation", name: "Current Location", icon: "📍", desc: "Read-only city and district lookup (never raw coordinates) for local queries like weather, duty pharmacies, traffic, and showtimes", category: "Productivity" },
+  { id: "polarTool", name: "Polar.sh", icon: "🛍️", desc: "Official Polar.sh remote MCP server (Production & Sandbox OAuth) for products, customers, subscriptions, orders, benefits, and meters", category: "MCP Bridges" },
+  { id: "lldbMcpTool", name: "LLDB Debugger (Xcode)", icon: "🐞", desc: "Apple's official Xcode 27 LLDB MCP server (xcrun lldb-mcp) for live backtraces, crash inspection, and Swift Concurrency task trees", category: "Development" },
 ];
 
 const CATEGORIES = ["All", "System", "File", "Web", "Vision", "Development", "Communication", "Productivity", "Self-Improvement", "Media", "MCP Bridges"];
@@ -192,7 +197,7 @@ export default function Ecosystem() {
           <span className={styles.sectionTag}>{t("ecosystem.title", "Integrated Native Tools")}</span>
           <h2 className={styles.sectionTitle}>{t("ecosystem.title", "Native Tool Ecosystem")}</h2>
           <p className={styles.sectionSubtitle}>
-            {t("ecosystem.subtitle", "105 integrated native tools across file management, system automation, web, communication, vision, media, developer and creative workflows.")}
+            {t("ecosystem.subtitle", "108 integrated native tools across file management, system automation, web, communication, vision, media, developer and creative workflows.")}
           </p>
         </div>
 

@@ -4,6 +4,30 @@ Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir.
 
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) esas alınmıştır ve bu proje [Semantic Versioning](https://semver.org/spec/v2.0.0.html) sürümlemesine uyar.
 
+## [1.1.1] - 2026-12-15
+
+### Eklenenler
+- **iPhone için Pheron Agent Remote (iOS 26)** — Yerel Wi-Fi ağında Bonjour keşfi, TLS 1.3 + Secure Enclave QR eşleştirme, canlı sohbet/onay yansıtma, görev ilerleme güncellemeleri, Yerel Anlık Bildirimler ve tam Türkçe + İngilizce desteği.
+- **26 Hazır Mesleki Uzmanlık Paketi ve 7 Rol Profili** — 9 disiplinde yalnızca ilgili isteklerde yüklenen uzmanlık paketleri (sıradan sohbetlerde 0 ek token), canlı arama, kategori filtresi, önizleme ve Onboarding rol seçicisi.
+- **`agentskills.io` / `.skillsbundle` İçe-Dışa Aktarma ve Aday Beceriler** — **Settings → AI → Skills Options…** altında güvenlik, symlink, boyut ve betik önizlemeli beceri içe aktarma. Tüm yeni ve içe aktarılan beceriler onaylanana kadar aday olarak bekler; betikler asla otomatik çalıştırılmaz ve `allowed-tools` yoksayılır. **Origin & Impact** kanıt önizlemesi, **Broad scope** uyarısı, tek tıkla **Undo** ve **Disable / Enable / Delete / Export…** kontrolleri dahil.
+- **Xcode 27.3 Entegrasyonları** — `xcode_mcp_tool` içinde yerel String Catalog (`.xcstrings`) MCP iş akışı, resmi `xcrun lldb-mcp` hata ayıklayıcı desteği (`lldb_mcp_tool` — backtrace, çökme analizi ve Swift Concurrency görev ağaçları), tek tıkla **Import from Xcode…** (`xcrun agent skills export`) ve cihaz içi CoreSpotlight / App Intents 27.3 konuşma indeksleme.
+- **Harici Bellek için Akıllı Kayıt Doğrulama (Record Verification)** — Yerel model, rapor altındaki hatırlatma şeridinde gösterilmeden önce Mail, Notlar ve WhatsApp kayıtlarını doğrular. Doğrulanmış modeller (ör. Qwen3.5 9B) hemen çalışır; diğer yerel modeller boştayken otomatik 20 vakalık yerel ölçüm yapar (veya **Verify Now** ile hemen).
+- **Polar.sh MCP (`polar_tool`) ve 108 Araç** — Bağlantı Merkezi'nde Production & Sandbox OAuth destekli resmi Polar.sh uzak MCP sunucusu (toplam 32 servis, 108 yerel araç).
+- **Hibrit Konum Yönlendirmesi (`get_current_location`)** — Nöbetçi eczane, sinema, trafik ve etkinlik gibi yerel sorular için yalnızca şehir/ilçe bilgisi (ham koordinat asla paylaşılmaz).
+- **Uygulama İçi Yardım Rehberleri ve Türkçe Hukuki Metinler** — Kapsamlı Türkçe + İngilizce Kullanım ve Ayarlar Kılavuzları ile uygulama dilini takip eden Türkçe Gizlilik Politikası, EULA ve İade Politikası.
+
+### Geliştirilenler
+- **11 Sekmeli Sadeleştirilmiş Ayarlar ve Apple HIG İyileştirmeleri** — **Automations** ve **Timeline** bölümleri **Settings → Advanced** altına toplandı; beceri yönetimi **Settings → AI → Skills Options…** penceresinde birleştirildi; Gizlilik geçmiş/silme kontrolleri sağ alta alındı ve Cost detaylı rapor penceresi diğer sekmelerle aynı boyutlandırmaya kavuştu.
+- **%100 Cihaz İçi Çıkarım** — Üçüncü taraf bulut LLM yönlendirmesi (OpenRouter) tamamen kaldırıldı; tüm sohbetler yalnızca Apple Silicon Mac'inizde çalışır.
+- **Daha Güvenli Arka Plan Öğrenmesi** — Eksik API anahtarları, çevrimdışı yerel uygulamalar ve reddedilen onay/izinler asla kural olarak öğrenilmez; öğrenilen kurallar yalnızca kaynak araç çiftine bağlı kalır.
+
+### Düzeltilenler
+- **Kendi Penceresinde Erişilebilirlik Çökmesi (`SIGSEGV`)** — Pheron Agent ön plandayken erişilebilirlik ağacı okunduğunda artık ana thread'de ve sınırlı tarama bütçesiyle çalışıyor; dış uygulamalar arka planda kalıyor.
+- **Tarayıcı Canlı İnceleme Tekrar Engeli** — `browser_snapshot`, ekran görüntüleri, konsol/ağ denetimleri ve UI ağacı okumaları tıklama/sayfa güncellemesi sonrası mükerrer çağrı olarak engellenmiyor.
+- **İlk Açılışta Menü Çubuğu Yanıtı** — Menü çubuğu öğeleri uygulama ilk açıldığında başka uygulamaya geçmeye gerek kalmadan hemen aktif oluyor.
+- **Yönlendirme, Parser ve Adım Durumu Düzeltmeleri** — Emir kipli komutlar ve uzmanlık paketi görevleri sohbet moduna düşmüyor; 3B olmayan tasarım/video istekleri Blender'a gitmiyor; HTML/JSX/Swift açılı parantezleri ve tam cevaplar korunuyor; uzmanlık taslakları gereksiz web araştırması gecikmesini atlıyor ve başarısız adımlar kırmızı `!` yanında olumsuz ifadeyle gösteriliyor.
+- **Kenar Çubuğu Zaman Damgaları ve WebFetch Temizliği** — Canlı göreli zaman damgaları düzeltildi ve arka plan WebFetch pencerelerinin masaüstünde açık kalması önlendi.
+
 ## [1.1.0] - 2026-12-08
 
 ### Eklenenler

@@ -1,6 +1,6 @@
 # SkillVault — Self-Improving Procedural Memory
 
-**Added:** 2026-05-10 | **Last updated:** 2026-12-08 (v1.1.0)
+**Added:** 2026-05-10 | **Last updated:** 2026-12-15 (v1.1.1) — includes `agentskills.io` & Xcode 27+ `.skillsbundle` import/export, one-click **Import from Xcode…** (`xcrun agent skills export`), and Candidate/Active/Quarantined review in **Settings → AI → Skills Options…** with **Origin & Impact** previews, **Broad scope** warnings, and one-click **Undo**.
 
 ---
 

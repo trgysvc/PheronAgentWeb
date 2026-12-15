@@ -1,5 +1,5 @@
 # PheronAgent External Tool Integrations — Complete Capability Reference
-**Last updated:** 2026-12-08 (v1.1.0)  
+**Last updated:** 2026-12-15 (v1.1.1) — 32 Connections Hub services (added Polar.sh, Xcode 27.3 String Catalog MCP, and `xcrun lldb-mcp`).  
 **Purpose:** Single reference document for ALL external tool integrations in PheronAgent.
 
 ## Architecture Overview

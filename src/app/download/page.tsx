@@ -11,6 +11,7 @@ import { useLanguage } from "../../context/LanguageContext";
 
 export default function DownloadPage() {
   const { language, t } = useLanguage();
+  const [version111Expanded, setVersion111Expanded] = useState(false);
   const [version110Expanded, setVersion110Expanded] = useState(false);
   const [version107Expanded, setVersion107Expanded] = useState(false);
   const [version106Expanded, setVersion106Expanded] = useState(false);
@@ -46,9 +47,9 @@ export default function DownloadPage() {
         
         <div style={{ marginBottom: "50px", display: "flex", flexDirection: "column", alignItems: "center" }}>
           <a
-            href="https://app.pheronagent.com/PheronAgent110.dmg"
+            href="https://app.pheronagent.com/PheronAgent111.dmg"
             className={styles.downloadPillBtn}
-            onClick={() => trackDownload("PheronAgent110.dmg", "1.1.0", "https://app.pheronagent.com/PheronAgent110.dmg", "Download for macOS")}
+            onClick={() => trackDownload("PheronAgent111.dmg", "1.1.1", "https://app.pheronagent.com/PheronAgent111.dmg", "Download for macOS")}
           >
             <span>{t("download.downloadBtn", "Download for macOS")}</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: "16px", height: "16px" }}>
@@ -79,11 +80,53 @@ export default function DownloadPage() {
           <div className={styles.versionItem}>
             <div
               className={styles.versionRow}
+              onClick={() => setVersion111Expanded(!version111Expanded)}
+            >
+              <div className={styles.versionLeft}>
+                <span className={styles.versionNum}>1.1.1</span>
+                <span className={styles.versionLatestBadge}>{t("download.latest", "Latest")}</span>
+              </div>
+              <svg
+                className={`${styles.versionCaret} ${version111Expanded ? styles.versionCaretOpen : ""}`}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            {version111Expanded && (
+              <div className={styles.versionDetails}>
+                <p>
+                  {t("download.activeRelease", "Pheron Agent v{version} is the active, stable release for macOS (Apple Silicon).").replace("{version}", "1.1.1")}
+                </p>
+                <div style={{ display: "flex", alignItems: "center", gap: "16px", marginTop: "8px" }}>
+                  <a
+                    href="https://app.pheronagent.com/PheronAgent111.dmg"
+                    className={styles.versionDetailsLink}
+                    onClick={() => trackDownload("PheronAgent111.dmg", "1.1.1", "https://app.pheronagent.com/PheronAgent111.dmg", "Download PheronAgent111.dmg directly (v1.1.1)")}
+                  >
+                    {t("download.directDownload", "Download {file} directly (v{version})").replace("{file}", "PheronAgent111.dmg").replace("{version}", "1.1.1")}
+                  </a>
+                  <Link href="/changelog#v1.1.1" className={styles.versionDetailsLink}>
+                    {t("download.viewChangelog", "View Changelog")}
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className={styles.versionItem}>
+            <div
+              className={styles.versionRow}
               onClick={() => setVersion110Expanded(!version110Expanded)}
             >
               <div className={styles.versionLeft}>
                 <span className={styles.versionNum}>1.1.0</span>
-                <span className={styles.versionLatestBadge}>{t("download.latest", "Latest")}</span>
+                <span className={styles.versionLatestBadge} style={{ background: "rgba(255, 255, 255, 0.1)", color: "var(--text-secondary)", borderColor: "transparent" }}>{t("download.previous", "Previous")}</span>
               </div>
               <svg
                 className={`${styles.versionCaret} ${version110Expanded ? styles.versionCaretOpen : ""}`}
@@ -100,16 +143,16 @@ export default function DownloadPage() {
             {version110Expanded && (
               <div className={styles.versionDetails}>
                 <p>
-                  {t("download.activeRelease", "Pheron Agent v{version} is the active, stable release for macOS (Apple Silicon).").replace("{version}", "1.1.0")}
+                  {t("download.previousRelease", "Pheron Agent v{version} is a previous release for macOS (Apple Silicon).").replace("{version}", "1.1.0")}
                 </p>
                 <div style={{ display: "flex", alignItems: "center", gap: "16px", marginTop: "8px" }}>
-                  <a
-                    href="https://app.pheronagent.com/PheronAgent110.dmg"
+                  <span
                     className={styles.versionDetailsLink}
-                    onClick={() => trackDownload("PheronAgent110.dmg", "1.1.0", "https://app.pheronagent.com/PheronAgent110.dmg", "Download PheronAgent110.dmg directly (v1.1.0)")}
+                    aria-disabled="true"
+                    style={{ opacity: 0.45, cursor: "not-allowed", pointerEvents: "none" }}
                   >
                     {t("download.directDownload", "Download {file} directly (v{version})").replace("{file}", "PheronAgent110.dmg").replace("{version}", "1.1.0")}
-                  </a>
+                  </span>
                   <Link href="/changelog#v1.1.0" className={styles.versionDetailsLink}>
                     {t("download.viewChangelog", "View Changelog")}
                   </Link>

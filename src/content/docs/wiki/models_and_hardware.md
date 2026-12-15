@@ -4,7 +4,7 @@ Pheron Agent is designed exclusively for on-device inference using Apple Silicon
 
 ---
 
-## 1. Supported Local Models (v1.1.0 catalog)
+## 1. Supported Local Models (v1.1.1 catalog)
 
 The Model Hub offers 40 models from the `mlx-community` Hugging Face organization, all 4-bit MLX, plus 11 large MoE models plus 17 of their 6-bit and 8-bit variants (see below). "Context" is the model's default context length; the real window is sized to your Mac's memory (section 3). "Images" marks models whose files include a vision tower: they answer image questions themselves, with no second model in memory.
 

@@ -4,6 +4,29 @@
 
 형식은 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)를 기반으로 하며, 이 프로젝트는 [시맨틱 버전 관리](https://semver.org/spec/v2.0.0.html)를 따릅니다.
 
+## [1.1.1] - 2026-12-15
+
+### 추가됨
+- **iPhone용 Pheron Agent Remote (iOS 26)** — 로컬 Wi-Fi 동반 앱(Bonjour, TLS 1.3 + Secure Enclave QR 페어링, 채팅/승인 미러링, Local Push, 영어·튀르키예어 지원).
+- **26개 전문 익스퍼티즈 팩 및 7개 역할 프리셋** — 9개 분야 플레이북을 관련 요청에서만 온디맨드 로드(일반 채팅 추가 토큰 0). 검색·필터·미리보기 및 온보딩 선택 지원.
+- **`agentskills.io` / `.skillsbundle` 가져오기·내보내기 및 후보 검토** — **Settings → AI → Skills Options…**에서 보안·symlink·스크립트를 사전 점검하며, **Origin & Impact**, **Broad scope** 경고, **Undo**, **Disable / Enable / Delete / Export…** 제공.
+- **Xcode 27.3 통합** — `xcode_mcp_tool`의 String Catalog(`.xcstrings`) MCP 워크플로, 공식 `xcrun lldb-mcp`(`lldb_mcp_tool`), **Import from Xcode…**(`xcrun agent skills export`), 온디바이스 CoreSpotlight / App Intents 27.3 대화 인덱싱.
+- **외부 메모리 스마트 기록 검증(Record Verification)** — 보고서 하단 Mail·메모·WhatsApp 알림을 로컬 LLM이 표시 전에 검증하며, 자동 20케이스 보정 또는 **Verify Now** 지원.
+- **Polar.sh MCP(`polar_tool`) 및 108개 도구** — Production/Sandbox OAuth 지원 공식 Polar.sh 원격 MCP 서버(총 32개 서비스, 108개 도구).
+- **하이브리드 위치 라우팅(`get_current_location`)** — 원시 좌표 없이 도시/지역명만 읽기 전용으로 조회해 지역 질문에 답변.
+- **앱 내 도움말 가이드 및 튀르키예어 법적 문서** — 영문/튀르키예어 사용자·설정 가이드와 튀르키예어 개인정보·EULA·환불 정책.
+
+### 개선됨
+- **11개 탭 설정 정리 및 Apple HIG 다듬기** — **Automations**와 **Timeline**을 **Settings → Advanced**로 통합하고, 스킬 관리를 **Settings → AI → Skills Options…**에 모았으며 Cost 보고서 창 크기를 통일.
+- **100% 온디바이스 추론** — OpenRouter 클라우드 라우팅 제거.
+- **더 안전한 백그라운드 학습** — 누락된 API 키, 오프라인 서비스, 거절된 승인은 규칙으로 저장하지 않음.
+
+### 수정됨
+- **`AccessibilityTool` 자체 창 `SIGSEGV` 충돌** — 자체 창 접근성 조회를 메인 스레드에서 제한된 예산으로 안전하게 실행.
+- **`browser_snapshot` 중복 차단** — 클릭/업데이트 이후 라이브 점검이 잘못 차단되지 않도록 수정.
+- **첫 실행 메뉴 바 응답** — 앱 전환 없이 즉시 활성화.
+- **라우팅·파서·상태 표시 수정** — 비-3D 디자인 요청의 오분류 방지, HTML/JSX/Swift 태그 보존, 실패 단계의 명확한 부정 문구, 사이드바 상대 시간 수정.
+
 ## [1.1.0] - 2026-12-08
 
 ### 추가됨

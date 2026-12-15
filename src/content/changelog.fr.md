@@ -4,6 +4,29 @@ Tous les changements notables apportés à ce projet sont documentés dans ce fi
 
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et ce projet adhère au [Versionnage sémantique](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-15
+
+### Ajouté
+- **Pheron Agent Remote pour iPhone (iOS 26)** — Application compagnon Wi-Fi local avec appairage QR (TLS 1.3 + Secure Enclave), miroir de chat/approbations, suivi des tâches, Local Push et support EN/TR.
+- **26 packs d'expertise intégrés et 7 profils de rôle** — Guides chargés à la demande dans 9 disciplines (0 token supplémentaire dans les chats ordinaires), avec recherche, filtres, aperçu et sélection lors de l'Onboarding.
+- **Import/export `agentskills.io` & `.skillsbundle`** — Inspection préalable de sécurité, symlinks et scripts dans **Settings → AI → Skills Options…**, preuves **Origin & Impact**, alerte **Broad scope**, **Undo** et **Disable / Enable / Delete / Export…**.
+- **Intégrations Xcode 27.3** — Flux String Catalog (`.xcstrings`) via `xcode_mcp_tool`, débogueur officiel `xcrun lldb-mcp` (`lldb_mcp_tool`), **Import from Xcode…** (`xcrun agent skills export`) et indexation locale CoreSpotlight / App Intents 27.3.
+- **Vérification intelligente des enregistrements (Record Verification)** — Le modèle local vérifie les rappels Mail, Notes et WhatsApp avant affichage, avec calibration automatique (20 cas) ou **Verify Now**.
+- **Polar.sh MCP (`polar_tool`) et 108 outils** — Serveur MCP distant officiel Polar.sh (OAuth Production et Sandbox) ; 32 services et 108 outils au total.
+- **Localisation hybride (`get_current_location`)** — Ville/quartier en lecture seule (jamais de coordonnées brutes) pour les requêtes locales.
+- **Guides intégrés et documents légaux en turc** — Guides complets utilisateur et réglages (EN/TR) et documents légaux turcs.
+
+### Amélioré
+- **Réglages simplifiés en 11 onglets et Apple HIG** — **Automations** et **Timeline** regroupés dans **Settings → Advanced**, gestion des compétences dans **Settings → AI → Skills Options…** et fenêtre Cost harmonisée.
+- **Inférence 100 % locale** — Suppression du routage cloud (OpenRouter).
+- **Apprentissage en arrière-plan plus sûr** — Les clés manquantes, services hors ligne et refus d'approbation ne sont jamais appris comme règles.
+
+### Corrigé
+- **Crash `SIGSEGV` dans `AccessibilityTool`** — Les requêtes sur la fenêtre de Pheron Agent s'exécutent désormais sur le thread principal avec budget borné.
+- **Déduplication de `browser_snapshot`** — Les inspections en direct ne sont plus bloquées après un clic ou un rechargement.
+- **Barre de menus au lancement** — Active immédiatement sans changer d'application.
+- **Routage, parseur et statuts** — Meilleur routage pour les packs/prompts design, préservation des balises HTML/JSX/Swift, libellés d'échec clairs et horodatages en direct.
+
 ## [1.1.0] - 2026-12-08
 
 ### Ajouté

@@ -4,6 +4,29 @@ Todas as alterações notáveis deste projeto são documentadas neste arquivo.
 
 O formato é baseado no [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e este projeto adere ao [Versionamento Semântico](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-15
+
+### Adicionado
+- **Pheron Agent Remote para iPhone (iOS 26)** — App complementar em Wi-Fi local com pareamento QR (TLS 1.3 + Secure Enclave), espelhamento de chat/aprovações, progresso, Local Push e suporte EN/TR.
+- **26 pacotes de especialidade integrados e 7 perfis de função** — Playbooks sob demanda em 9 áreas (0 tokens extras em conversas comuns) com busca, filtros, prévia e escolha no Onboarding.
+- **Importação/exportação `agentskills.io` e `.skillsbundle`** — Inspeção prévia de segurança, symlinks e scripts em **Settings → AI → Skills Options…**, evidências **Origin & Impact**, aviso **Broad scope**, **Undo** e **Disable / Enable / Delete / Export…**.
+- **Integrações do Xcode 27.3** — Fluxo String Catalog (`.xcstrings`) em `xcode_mcp_tool`, suporte oficial `xcrun lldb-mcp` (`lldb_mcp_tool`), **Import from Xcode…** (`xcrun agent skills export`) e indexação local CoreSpotlight / App Intents 27.3.
+- **Verificação inteligente de registros (Record Verification)** — O modelo local valida lembretes de Mail, Notas e WhatsApp antes da exibição, com calibração automática (20 casos) ou **Verify Now**.
+- **Polar.sh MCP (`polar_tool`) e 108 ferramentas** — Servidor remoto oficial Polar.sh (OAuth Production e Sandbox); 32 serviços e 108 ferramentas no total.
+- **Localização híbrida (`get_current_location`)** — Cidade/bairro somente leitura (nunca coordenadas brutas) para perguntas locais.
+- **Guias integrados e documentos legais em turco** — Guias completos (EN/TR) e documentos legais turcos.
+
+### Melhorado
+- **Ajustes em 11 abas e Apple HIG** — **Automations** e **Timeline** reunidos em **Settings → Advanced**, gestão de habilidades em **Settings → AI → Skills Options…** e janela Cost ajustada.
+- **Inferência 100% local** — Roteamento em nuvem (OpenRouter) removido.
+- **Aprendizado mais seguro** — Chaves ausentes, apps offline e aprovações recusadas nunca viram regras.
+
+### Corrigido
+- **Crash `SIGSEGV` em `AccessibilityTool`** — Consultas à própria janela agora rodam com segurança na main thread.
+- **Deduplicação de `browser_snapshot`** — Inspeções ao vivo não são mais bloqueadas após cliques ou atualizações.
+- **Barra de menus ao abrir** — Responde imediatamente na inicialização.
+- **Roteamento, parser e status** — Roteamento mais preciso, tags HTML/JSX/Swift preservadas, textos negativos em etapas falhas e horários relativos ao vivo.
+
 ## [1.1.0] - 2026-12-08
 
 ### Adicionado

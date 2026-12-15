@@ -16,9 +16,9 @@ const de: Record<string, string> = {
   "nav.blog": "Blog",
   "nav.community": "Community",
 
-  "hero.badge": "v1.1.0 JETZT VERFÜGBAR · SWIFT 6 & MLX ENGINE",
+  "hero.badge": "v1.1.1 JETZT VERFÜGBAR · SWIFT 6 & MLX ENGINE",
   "hero.title": "Nativer autonomer KI-Agent für macOS",
-  "hero.subtitle": "Ein vollständig autonomer, hardwarenaher KI-Agent, der komplett auf Ihrem Apple Silicon läuft. Lokale MLX-Inferenz, Intent-Routing auf dem Gerät und 105 integrierte native Tools. Datenschutz von Grund auf, Autonomie aus Prinzip.",
+  "hero.subtitle": "Ein vollständig autonomer, hardwarenaher KI-Agent, der komplett auf Ihrem Apple Silicon läuft. Lokale MLX-Inferenz, Intent-Routing auf dem Gerät und 108 integrierte native Tools. Datenschutz von Grund auf, Autonomie aus Prinzip.",
   "hero.ctaDownload": "Für macOS herunterladen",
   "hero.ctaDocs": "Dokumentation durchsuchen",
   "hero.hardwareNotice": "Erfordert macOS 26.0+ (Tahoe oder neuer) und Apple Silicon (M1 oder neuer)",
@@ -95,7 +95,7 @@ const de: Record<string, string> = {
   "pricing.localMlx": "Vollständige lokale MLX 4-Bit-Inferenz",
   "pricing.multiAgent": "Spezialisierte Sub-Agenten (Recherche, Entwicklung, System, Medien)",
   "pricing.aneRouting": "Intent-Routing auf dem Gerät",
-  "pricing.allTools": "Alle 105 integrierten nativen Tools",
+  "pricing.allTools": "Alle 108 integrierten nativen Tools",
 
   "download.pageTitle": "macOS Herunterladen",
   "download.pageSubtitle": "Erfordert macOS 26.0+ (Tahoe oder neuer), Apple Silicon — min. 16 GB RAM, 24 GB+ empfohlen",
@@ -105,8 +105,8 @@ const de: Record<string, string> = {
   "download.releaseHeading": "Die Pheron Agent Desktop-App ist für macOS verfügbar;",
 
   "ecosystem.title": "Natives Werkzeug-Ökosystem",
-  "ecosystem.subtitle": "105 integrierte native Tools für Dateiverwaltung, Systemautomatisierung, Web, Kommunikation, Bildverständnis, Medien sowie Entwickler- und Kreativ-Workflows.",
-  "ecosystem.searchPlaceholder": "105 native Tools durchsuchen...",
+  "ecosystem.subtitle": "108 integrierte native Tools für Dateiverwaltung, Systemautomatisierung, Web, Kommunikation, Bildverständnis, Medien sowie Entwickler- und Kreativ-Workflows.",
+  "ecosystem.searchPlaceholder": "108 native Tools durchsuchen...",
   "ecosystem.catAll": "Alle",
   "ecosystem.catSystem": "System",
   "ecosystem.catFile": "Datei",

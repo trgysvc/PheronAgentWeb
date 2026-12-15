@@ -4,6 +4,29 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), y este proyecto se adhiere al [Versionado Semántico](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-15
+
+### Añadido
+- **Pheron Agent Remote para iPhone (iOS 26)** — App complementaria en red Wi-Fi local con emparejamiento QR (TLS 1.3 + Secure Enclave), espejo de chat y aprobaciones en vivo, progreso de tareas, Local Push y soporte EN/TR.
+- **26 paquetes de especialización integrados y 7 perfiles de rol** — Guías bajo demanda en 9 disciplinas (0 tokens extra en chats normales) con búsqueda, filtros, vista previa y selector opcional en Onboarding.
+- **Importación/exportación `agentskills.io` y `.skillsbundle`** — Revisión previa de seguridad, symlinks y scripts en **Settings → AI → Skills Options…**, evidencias **Origin & Impact**, aviso **Broad scope**, **Undo** y **Disable / Enable / Delete / Export…**.
+- **Integraciones de Xcode 27.3** — Flujo nativo de String Catalog (`.xcstrings`) en `xcode_mcp_tool`, soporte oficial `xcrun lldb-mcp` (`lldb_mcp_tool`), **Import from Xcode…** (`xcrun agent skills export`) e indexación local CoreSpotlight / App Intents 27.3 para conversaciones.
+- **Verificación inteligente de registros (Record Verification)** — El modelo local verifica recordatorios de Mail, Notas y WhatsApp antes de mostrarlos, con calibración automática de 20 casos o **Verify Now**.
+- **Polar.sh MCP (`polar_tool`) y 108 herramientas** — Servidor remoto oficial Polar.sh (OAuth Production y Sandbox); 32 servicios y 108 herramientas en total.
+- **Ubicación híbrida (`get_current_location`)** — Consulta de solo lectura de ciudad/distrito (nunca coordenadas exactas) para preguntas locales.
+- **Guías integradas y documentos legales en turco** — Guías completas de usuario y ajustes (EN/TR) y documentos legales en turco.
+
+### Mejorado
+- **Ajustes en 11 pestañas y Apple HIG** — **Automations** y **Timeline** integrados en **Settings → Advanced**, gestión de habilidades en **Settings → AI → Skills Options…** y ventana de informe Cost ajustada.
+- **Inferencia 100 % local** — Se eliminó el enrutamiento en la nube (OpenRouter).
+- **Aprendizaje más seguro** — Claves ausentes, servicios offline y aprobaciones rechazadas no se guardan como reglas.
+
+### Corregido
+- **Fallo `SIGSEGV` en `AccessibilityTool`** — Las consultas sobre la propia ventana se ejecutan en el hilo principal con límite de recorrido.
+- **Deduplicación de `browser_snapshot`** — Las inspecciones en vivo ya no se bloquean tras clics o cambios de página.
+- **Barra de menús al iniciar** — Responde inmediatamente sin cambiar de aplicación.
+- **Enrutamiento, parser y etiquetas de estado** — Mejor precisión en prompts de diseño/paquetes, etiquetas HTML/JSX/Swift intactas, textos negativos en pasos fallidos y marcas de tiempo en vivo.
+
 ## [1.1.0] - 2026-12-08
 
 ### Añadido

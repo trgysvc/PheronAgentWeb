@@ -16,7 +16,7 @@ const ko: Record<string, string> = {
   "nav.blog": "블로그",
   "nav.community": "커뮤니티",
 
-  "hero.badge": "v1.1.0 출시 · SWIFT 6 및 MLX 엔진",
+  "hero.badge": "v1.1.1 출시 · SWIFT 6 및 MLX 엔진",
   "hero.title": "macOS 전용 네이티브 자율 AI 에이전트",
   "hero.subtitle": "Apple Silicon에서 완전히 실행되는 완전 자율형 하드웨어 네이티브 AI 에이전트. 로컬 MLX 추론, 온디바이스 의도 라우팅, 105개의 통합 네이티브 도구. 설계부터 프라이버시, 본질부터 자율.",
   "hero.ctaDownload": "macOS용 다운로드",

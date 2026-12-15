@@ -136,12 +136,12 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className={styles.hero}>
-        <div className={styles.heroTagline}>{t("hero.badge", "v1.1.0 NOW AVAILABLE · SWIFT 6 & MLX ENGINE")}</div>
+        <div className={styles.heroTagline}>{t("hero.badge", "v1.1.1 NOW AVAILABLE · SWIFT 6 & MLX ENGINE")}</div>
         <h1 className={styles.heroTitle}>
           <span>{t("hero.title", "Native Autonomous AI Agent for macOS")}</span>
         </h1>
         <p className={styles.heroSubtitle}>
-          {t("hero.subtitle", "A fully autonomous, hardware-native AI agent running entirely on your Apple Silicon. Local MLX inference, on-device intent routing, and 105 integrated native tools. Privacy by design, autonomy by nature.")}
+          {t("hero.subtitle", "A fully autonomous, hardware-native AI agent running entirely on your Apple Silicon. Local MLX inference, on-device intent routing, and 108 integrated native tools. Privacy by design, autonomy by nature.")}
         </p>
 
         {/* Hero Screenshot */}
@@ -509,6 +509,14 @@ export default function Home() {
 
             <div className={styles.changelogCard}>
               <div className={styles.changelogMeta}>
+                <span className={styles.changelogBadge}>1.1.1</span>
+                <span>Dec 15, 2026</span>
+              </div>
+              <span className={styles.changelogTitle}>Pheron Remote (iOS 26), 26 Expertise Packs, agentskills.io & Xcode 27.3 Integrations, Record Verification & Polar.sh</span>
+            </div>
+
+            <div className={styles.changelogCard}>
+              <div className={styles.changelogMeta}>
                 <span className={styles.changelogBadge}>1.1.0</span>
                 <span>Dec 8, 2026</span>
               </div>
@@ -521,14 +529,6 @@ export default function Home() {
                 <span>Sep 19, 2026</span>
               </div>
               <span className={styles.changelogTitle}>Xcode/Simulator, TikTok, Expanded X/LinkedIn/Facebook & Conversation Archive</span>
-            </div>
-
-            <div className={styles.changelogCard}>
-              <div className={styles.changelogMeta}>
-                <span className={styles.changelogBadge}>1.0.6</span>
-                <span>Aug 1, 2026</span>
-              </div>
-              <span className={styles.changelogTitle}>Lark, LemonSqueezy & Kit Integrations, Audacity, Notes, Reminders & 22 Fixes</span>
             </div>
 
           </div>

@@ -4,6 +4,29 @@ Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert
 
 Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), und dieses Projekt hält sich an [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-15
+
+### Hinzugefügt
+- **Pheron Agent Remote für iPhone (iOS 26)** — Kostenlose Begleit-App im lokalen WLAN mit TLS 1.3 + Secure Enclave QR-Kopplung, Live-Chat- und Freigabe-Spiegelung, Fortschrittsanzeigen, Local Push und EN/TR-Lokalisierung.
+- **26 integrierte Fachpakete & 7 Rollenprofile** — On-Demand-Playbooks aus 9 Disziplinen (0 zusätzliche Token in normalen Chats) mit Suche, Kategoriefilter, Vorschau und optionaler Rollenwahl im Onboarding.
+- **`agentskills.io` / `.skillsbundle` Import/Export & Kandidatenprüfung** — Sichere Prüfung von `SKILL.md`-Ordnern und Xcode-27+-.skillsbundle-Paketen unter **Settings → AI → Skills Options…** mit Sicherheits-, Symlink- und Skriptvorschau, **Origin & Impact**-Nachweisen, **Broad scope**-Warnung, **Undo** und **Disable / Enable / Delete / Export…**.
+- **Xcode-27.3-Integrationen** — Natives String-Catalog-MCP-Workflow (`.xcstrings`) in `xcode_mcp_tool`, offizielles `xcrun lldb-mcp` (`lldb_mcp_tool`), **Import from Xcode…** (`xcrun agent skills export`) und lokale CoreSpotlight-/App-Intents-27.3-Konversationsindizierung.
+- **Intelligente Eintragsprüfung (Record Verification)** — Lokales LLM prüft Mail-, Notizen- und WhatsApp-Erinnerungen vor der Anzeige; automatische 20-Fälle-Kalibrierung im Leerlauf oder über **Verify Now**.
+- **Polar.sh MCP (`polar_tool`) & 108 Tools** — Offizieller Polar.sh-Remote-MCP-Server (Production & Sandbox OAuth); insgesamt 32 Dienste und 108 Tools.
+- **Hybride Standortabfrage (`get_current_location`)** — Schreibgeschützte Stadt-/Bezirksabfrage (ohne Rohkoordinaten) für lokale Alltagsfragen.
+- **Integrierte Hilfe & türkische Rechtstexte** — Umfangreiche Benutzer- und Einstellungsleitfäden (EN/TR) sowie türkische Datenschutz-, Lizenz- und Rückerstattungsseiten.
+
+### Verbessert
+- **11-Tab-Einstellungen & Apple HIG** — **Automations** und **Timeline** in **Settings → Advanced** zusammengelegt, Skill-Verwaltung unter **Settings → AI → Skills Options…**, Datenschutz-Verlaufssteuerung unten rechts und angepasste Cost-Berichtsgröße.
+- **100 % lokale Inferenz** — OpenRouter-Cloud-Routing entfernt; alle Gespräche laufen ausschließlich auf Apple Silicon.
+- **Sichereres Lernen im Hintergrund** — Fehlende API-Keys, Offline-Dienste und abgelehnte Freigaben werden nie als Regeln gespeichert.
+
+### Behoben
+- **P0-Absturz in `AccessibilityTool` (`SIGSEGV`)** — Abfragen auf das eigene Fenster laufen nun sicher auf dem Main Thread; externe Apps bleiben im Hintergrund.
+- **Browser-Snapshot-Deduplizierung** — Live-Inspektionen (`browser_snapshot`, Screenshots, Konsolen-/Netzwerkprüfungen) werden nach Klicks nicht mehr fälschlich blockiert.
+- **Menüleisten-Aktivierung beim Start** — Menüleistenbefehle reagieren sofort nach dem Öffnen.
+- **Routing-, Parser- & Statusfehler** — Präziseres Routing für Fachpakete/Design-Prompts, erhaltene HTML/JSX/Swift-Tags, korrekte Fehlerbeschriftungen und saubere Seitenleisten-Zeitstempel.
+
 ## [1.1.0] - 2026-12-08
 
 ### Hinzugefügt
