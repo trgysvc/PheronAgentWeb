@@ -26,6 +26,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), 
 - **Deduplicación de `browser_snapshot`** — Las inspecciones en vivo ya no se bloquean tras clics o cambios de página.
 - **Barra de menús al iniciar** — Responde inmediatamente sin cambiar de aplicación.
 - **Enrutamiento, parser y etiquetas de estado** — Mejor precisión en prompts de diseño/paquetes, etiquetas HTML/JSX/Swift intactas, textos negativos en pasos fallidos y marcas de tiempo en vivo.
+- **Notas, imágenes, titulares web y paquetes de especialidad** — Listar notas ya no falla con un error de AppleScript; el texto, los números y los códigos de las imágenes se leen con exactitud mediante el reconocimiento de texto en el dispositivo; las preguntas sobre titulares se responden desde la página ya abierta; las tareas de paquetes de especialidad van al especialista correcto, entregan un documento completo con marcadores en lugar de un título o preguntas, y terminan en cuanto se guarda el documento.
 
 ## [1.1.0] - 2026-12-08
 

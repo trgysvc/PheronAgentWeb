@@ -27,6 +27,7 @@ Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) esas alınmışt
 - **İlk Açılışta Menü Çubuğu Yanıtı** — Menü çubuğu öğeleri uygulama ilk açıldığında başka uygulamaya geçmeye gerek kalmadan hemen aktif oluyor.
 - **Yönlendirme, Parser ve Adım Durumu Düzeltmeleri** — Emir kipli komutlar ve uzmanlık paketi görevleri sohbet moduna düşmüyor; 3B olmayan tasarım/video istekleri Blender'a gitmiyor; HTML/JSX/Swift açılı parantezleri ve tam cevaplar korunuyor; uzmanlık taslakları gereksiz web araştırması gecikmesini atlıyor ve başarısız adımlar kırmızı `!` yanında olumsuz ifadeyle gösteriliyor.
 - **Kenar Çubuğu Zaman Damgaları ve WebFetch Temizliği** — Canlı göreli zaman damgaları düzeltildi ve arka plan WebFetch pencerelerinin masaüstünde açık kalması önlendi.
+- **Notlar, Görseller, Web Başlıkları ve Uzmanlık Paketleri** — Notları listelemek artık AppleScript hatasıyla başarısız olmuyor; görsellerdeki metin, sayı ve kodlar cihaz içi metin tanımayla birebir okunuyor; başlık soruları açık sayfadan yanıtlanıyor; Uzmanlık Paketi görevleri doğru uzmana gidiyor, başlık ya da soru yerine yer tutuculu tek ve eksiksiz bir doküman teslim ediyor ve doküman kaydedilir kaydedilmez tamamlanıyor.
 
 ## [1.1.0] - 2026-12-08
 

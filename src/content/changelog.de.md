@@ -26,6 +26,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Browser-Snapshot-Deduplizierung** — Live-Inspektionen (`browser_snapshot`, Screenshots, Konsolen-/Netzwerkprüfungen) werden nach Klicks nicht mehr fälschlich blockiert.
 - **Menüleisten-Aktivierung beim Start** — Menüleistenbefehle reagieren sofort nach dem Öffnen.
 - **Routing-, Parser- & Statusfehler** — Präziseres Routing für Fachpakete/Design-Prompts, erhaltene HTML/JSX/Swift-Tags, korrekte Fehlerbeschriftungen und saubere Seitenleisten-Zeitstempel.
+- **Notizen, Bilder, Web-Schlagzeilen & Fachpakete** — Das Auflisten von Notizen scheitert nicht mehr an einem AppleScript-Fehler; Text, Zahlen und Codes in Bildern werden mit der Texterkennung auf dem Gerät exakt gelesen; Fragen nach Schlagzeilen werden aus der bereits geöffneten Seite beantwortet; Fachpaket-Aufgaben gehen an den richtigen Spezialisten, liefern ein vollständiges Dokument mit Platzhaltern statt eines Titels oder Rückfragen und enden, sobald das Dokument gespeichert ist.
 
 ## [1.1.0] - 2026-12-08
 

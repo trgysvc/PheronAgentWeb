@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **First-Launch Menu Bar Activation** — Menu bar items now respond immediately at launch without switching apps.
 - **Routing, Parser & Step Status Fixes** — Action commands and Expertise Pack tasks stay out of casual chat mode; non-3D design/video prompts no longer route to Blender; HTML/JSX/Swift angle brackets and full answers are preserved; Expertise Pack drafts skip unnecessary web-research delays; and failed activity steps clearly show negative wording beside the red warning icon.
 - **Sidebar Timestamps & WebFetch Cleanup** — Fixed live relative sidebar timestamps and prevented background WebFetch overlay windows from lingering on the desktop.
+- **Notes, Images, Web Headlines & Expertise Packs** — Listing notes no longer fails with an AppleScript error; text, numbers and codes in images are read exactly with on-device text recognition; headline questions are answered from the page already open; Expertise Pack tasks go to the right specialist, deliver one complete document with placeholders instead of a title or follow-up questions, and finish as soon as the document is saved.
 
 ## [1.1.0] - 2026-12-08
 
