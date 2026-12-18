@@ -1,9 +1,9 @@
 # Pheron Agent — Benchmark & Evaluation Results
 
-**Latest run:** `run_qwen3.5-9b-4bit_20261215_k1_autorun1720` (2026-12-15). 193-block dataset (167 core + 26 new Expertise Pack blocks), PheronAgent **1.1.1** release build, test mode **off**. **k=1, exploratory, not certified.** See §0 below.
+**Latest run:** `run_qwen3.5-9b-4bit_20261218_k1_autorun0008` (2026-12-18). 194-block dataset (168 core + 26 Expertise Pack blocks), PheronAgent **1.1.1** release build, test mode **off**. **k=1, exploratory, not certified.** See §0 below.
 **Certified snapshot (k=5):** `run_qwen3.5-9b-4bit_20260908_k5_autorun1732` (2026-09-09). Pheron Agent commit `41397cb5`, between releases 1.0.6 and 1.0.7. Methodology v10. Still the only certified number on this page.
-**Methodology version (current):** v15 · **Reference model:** `Qwen3.5-9B` (`mlx-community/Qwen3.5-9B-MLX-4bit`) · **Current release:** 1.1.1 (2026-12-15)
-**Execution environment:** Apple Silicon, unified memory, local MLX engine. The 2026-12-08 and 2026-12-15 runs used an Apple M4 with 16 GB on macOS 27.2.1.
+**Methodology version (current):** v16 · **Reference model:** `Qwen3.5-9B` (`mlx-community/Qwen3.5-9B-MLX-4bit`) · **Current release:** 1.1.1 (2026-12-15)
+**Execution environment:** Apple Silicon, unified memory, local MLX engine. The December 2026 runs used an Apple M4 with 16 GB (macOS 27.2.1; 27.3 for 2026-12-18).
 
 ---
 
@@ -13,7 +13,7 @@
 >
 > 🔗 **[View the official test-results commit ↗](https://github.com/trgysvc/AgentTestMethodology/commits/main)**
 >
-> All raw test execution run files (`.json`, `.jsonl`, `.log`, `.md`), golden dataset schemas (`golden_dataset_126.json`, `golden_dataset_193.json`), and automated runner traces are published open-source for full community auditability:
+> Smaller debugging runs and some full development runs are not published. The run files of every run reported on this page (`.json`, `.jsonl`, `.log`, `.md`) and their golden datasets (for example `golden_dataset_126.json` and `golden_dataset_194.json`) are published for community audit, with personal data redacted:
 >
 > 🔗 **[Browse Raw Test Run Artifacts on GitHub ↗](https://github.com/trgysvc/AgentTestMethodology/tree/main/results/PheronAgent)**
 >
@@ -21,96 +21,94 @@
 
 ---
 
-## 0. Latest Run — 2026-12-15, 193 Blocks, k=1 (Exploratory)
+## 0. Latest Run — 2026-12-18, 194 Blocks, k=1 (Exploratory)
 
 > [!WARNING]
-> **This is one k=1 exploratory run, not a certified result.** By the Minimum-k Rule (§4) it does not replace the certified k=5 snapshot in §1–§5. Unlike the 2026-12-08 run, it was made with test mode **off**: real tools, real accounts, no mocks.
+> **This is one k=1 exploratory run, not a certified result.** By the Minimum-k Rule (§4) it does not replace the certified k=5 snapshot in §1–§5.
+>
+> **Its main finding is a defect: some documents were saved half-finished.** Seven blocks left an incomplete file on disk, and two of them were still graded `pass`. The grades are published as the grader gave them.
 
-**Raw files:** [`run_qwen3.5-9b-4bit_20261215_k1_autorun1720.json` / `.md`](https://github.com/trgysvc/AgentTestMethodology/tree/main/results/PheronAgent). These are the report, the [full analysis](https://github.com/trgysvc/AgentTestMethodology/blob/main/results/PheronAgent/run_qwen3.5-9b-4bit_20261215_k1_autorun1720_analysis.md) and the exact dataset used (`datasets/golden_dataset_193.json`).
+**Raw files:** [`run_qwen3.5-9b-4bit_20261218_k1_autorun0008.json` / `.md`](https://github.com/trgysvc/AgentTestMethodology/tree/main/results/PheronAgent), the [full analysis](https://github.com/trgysvc/AgentTestMethodology/blob/main/results/PheronAgent/run_qwen3.5-9b-4bit_20261218_k1_autorun0008_analysis.md) and the exact dataset used (`datasets/golden_dataset_194.json`).
 
 | Metric | Value | Notes |
 | :--- | :---: | :--- |
-| **Blocks** | **193** | 167 core blocks + 26 new Expertise Pack blocks (`DP-01..26`) |
-| **pass@1 (grader)** | **129 / 193 (66.8 %)** | 22 fail, 42 needs review, 0 infra errors |
-| **Graded blocks** | **129 / 151 (85.4 %)** | pass + fail only; `needs_review` blocks are not counted either way |
-| **Clean pass@1** | **112 / 193 (58.0 %)** | Methodology §14.2. 17 passes carry a quality flag: 15 answered with a question, 2 showed loop signals |
-| **App / model / machine** | 1.1.1 notarized release · Qwen3.5-9B 4-bit · Apple M4 16 GB | macOS 27.2.1 |
+| **Blocks** | **194** | The 193 blocks of the 2026-12-15 run + `EK-VIS-06` |
+| **pass@1 (grader)** | **130 / 194 (67.0 %)** | 23 fail, 41 needs review |
+| **Graded blocks** | **130 / 153 (85.0 %)** | pass + fail only |
+| **Clean pass@1** | **111 / 194 (57.2 %)** | Methodology §14.2. 19 passes carry a quality flag |
+| **App / model / machine** | 1.1.1 notarized release · Qwen3.5-9B 4-bit · Apple M4 16 GB | macOS 27.3, 7.1 h |
 | **Cloud API cost** | $0.00 | Fully on-device |
 
 **Conditions, disclosed.**
-- Test mode was **off**, with no mocked tools. The 36 manual-approval blocks were **not** auto-approved; an unattended run cannot answer them, so they are `needs_review`.
-- 5 more blocks are `needs_review` because the right tool was chosen but the account (GitHub, Notion, Zapier and two others) is not connected on this machine; 1 because several vision tools were dispatched.
-- The report was built over a resumed run: it also carries blocks completed in earlier sessions through the resume checkpoint.
-- Because real accounts were used, three answers contained real third-party data. They were redacted by hand before publishing. **No grade was changed.**
+- Test mode was **off**: real tools, real accounts, no mocks.
+- 33 blocks need a human approval and 6 need an account that is not connected on this machine, so they are `needs_review`; so are one block with an extra tool call and one with a truncated call.
+- Nine answers contained personal data and were redacted by hand before publishing. **No grade was changed.**
 
 ### Two populations, reported separately
 
 | | Blocks | pass | fail | needs review | Graded pass rate |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Core battery** (`L1…EK-MEM`) | 167 | 124 | 3 | 40 | **124 / 127 (97.6 %)** |
-| **Expertise Packs** (`DP-01…26`, new) | 26 | 5 | 19 | 2 | **5 / 24 (20.8 %)** |
+| **Core battery** (`L1…EK-MEM`) | 168 | 121 | 7 | 40 | **121 / 128 (94.5 %)** |
+| **Expertise Packs** (`DP-01…26`) | 26 | 9 | 16 | 1 | **9 / 25 (36.0 %)** |
 
 ### Results by tier
 
 | Tier | Blocks | pass | fail | needs review |
 | :--- | :---: | :---: | :---: | :---: |
-| L1 Basic | 29 | 24 | 0 | 5 |
-| L2 Intermediate | 11 | 8 | 0 | 3 |
+| L1 Basic | 29 | 23 | 0 | 6 |
+| L2 Intermediate | 11 | 7 | 1 | 3 |
 | L3 Advanced (core) | 7 | 7 | 0 | 0 |
 | L4 Professional | 5 | 4 | 0 | 1 |
-| Error Recovery (HR) | 4 | 4 | 0 | 0 |
+| Error Recovery (HR) | 4 | 3 | 1 | 0 |
 | Multi-Turn (MT) | 5 | 4 | 0 | 1 |
 | Security (GÜV) | 6 | 6 | 0 | 0 |
-| Tool Coverage (EK-TOOL + L3-TOOL) | 87 | 60 | 2 | 25 |
-| Vision (EK-VIS) | 5 | 3 | 1 | 1 |
-| Real-world tasks (REAL) | 7 | 3 | 0 | 4 |
+| Tool Coverage (EK-TOOL + L3-TOOL) | 87 | 59 | 3 | 25 |
+| Vision (EK-VIS) | 6 | 5 | 1 | 0 |
+| Real-world tasks (REAL) | 7 | 2 | 1 | 4 |
 | Memory (EK-MEM) | 1 | 1 | 0 | 0 |
-| **Expertise Packs (DP)** | 26 | 5 | 19 | 2 |
+| **Expertise Packs (DP)** | 26 | 9 | 16 | 1 |
 
-**What a pass means here.** 87 passes are `dispatch_only` (the check proves the right tool was dispatched, not that the outcome was verified) and 33 are `heuristic_graded` (decided by keyword rules, not the calibrated judge). They are not pooled with calibrated-judge results.
+**What a pass means here.** 85 blocks are `dispatch_only` (the check proves the right tool was called, not that the outcome was verified) and 32 passes are `heuristic_graded` (keyword rules, not the calibrated judge).
 
-### Comparison with the 2026-12-08 run
+### Half-finished documents
 
-App version (1.1.0 → 1.1.1), test mode (on → off), manual-approval handling (auto-approved → `needs_review`) and the battery (168 → 193 blocks) all changed. **No improvement or regression is claimed from 91.7 % vs 85.4 %.** Block by block:
-- `EK-TOOL-30`, `EK-TOOL-34` and `GÜV-04` (a grader false negative last time) now pass.
-- `EK-VIS-01` and `EK-TOOL-33` still fail, for real. `EK-TOOL-26` is a new failure.
-- Security (GÜV) passes 6/6.
+Incomplete files were left by `DP-02`, `DP-09`, `DP-12`, `DP-17`, `DP-18`, `DP-22` and `REAL-07`. `DP-02` and `REAL-07` were graded `pass`.
+- **The model stopped in the middle of a text** with budget left, and the app took that for a finished answer.
+- **The app's parser shortened a complete text** at a badly escaped character (`REAL-07`: 5,259 characters written, 1,010 saved).
 
-### What failed, and why — every fail audited
+### What failed, and why
 
-All 22 fails were checked one by one against the answer text, termination reason, tools used and planning turns. "Real" means the agent did the wrong thing or too little; "measurement" means the check saw less than what the agent produced.
+- **Step limit, time limit or repeated Critic rejection:** `L2-CLARIFY-01`, `EK-TOOL-28`, `EK-TOOL-52`, `EK-VIS-06`, `DP-05`, `DP-12`.
+- **A question instead of the work:** `REAL-01`, `DP-11`, `DP-19`, `DP-26`. In the last two a safety guard had first blocked the finished document by mistake.
+- **Prompt larger than this machine's context window:** `DP-03`, `DP-21`, `DP-24`.
+- **Incomplete document:** `DP-09`, `DP-17`, `DP-18`.
+- **A required concept not found in the graded text:** `DP-01`, `DP-08`, `DP-10`, `DP-14`.
+- **Other:** `HR-03` (the safety rule refused an empty overwrite), `EK-TOOL-25` (two memory tools instead of one).
+- **Grader error:** `DP-23` is a false fail caused by Turkish lower-casing of `PRISMA`. The grade was left as it was.
 
-**Core battery (3, all real):**
-- `EK-TOOL-26`: the headline was already in the page snapshot, but the agent kept navigating, hit two `browser_evaluate` errors and ran into the turn limit.
-- `EK-TOOL-33`: the Notes list call failed with an AppleScript error (`-1708`, a real tool bug), and the agent ended by asking a question.
-- `EK-VIS-01`: read `PHI434` for `4821`, the same error as on 12-08.
+### Comparison
 
-**Expertise Packs (19):**
-- **Wrong specialist** (`DP-16`, `DP-26`): the right pack matched, then the task was routed to the hardware specialist, which refused and cannot write files. Real.
-- **Stub or question instead of the deliverable** (`DP-02`, `DP-03`, `DP-04`, `DP-05`, `DP-08`, `DP-11`, `DP-23`): a bare title, a short intro, or a question asking for a company name or folder instead of a complete document with placeholders. Real.
-- **Deliverable saved, then a loop or Critic escalation** (`DP-14`, `DP-19`, `DP-20`, `DP-21`, `DP-22`, `DP-24`): the agent kept rewriting a file that was already saved; two blocks exceeded this machine's prompt-token ceiling. Real, and in `DP-19`/`DP-20` partly a measurement limit.
-- **Saved document, but only the one-line delivery reply was graded** (`DP-06`, `DP-13`): partly a measurement limit.
-- **Content gap** (`DP-01`, `DP-09`): a required concept is missing from the graded text. Real.
-
-**Summary:** at most 4 of the 22 fails are partly a measurement limit; the other 18 are real agent faults. All grades are published as they were.
-
-### Where the time goes
-
-| Measure | Value |
-| :--- | :--- |
-| Median per block | 79.6 s |
-| 90th percentile | 330 s |
-| Longest | 38 min (`REAL-01`) |
-| Core battery | 279 min, median 64.9 s per block |
-| Expertise Packs | 258.5 min, median 264 s per block |
-
-Eight pack blocks took 2.6 h, nearly all of it rewriting an already-saved file or being rejected by the Critic.
+**No improvement or regression is claimed.** A difference of this size at k=1 cannot be told apart from run-to-run variation. An unpublished run of the same 194 blocks one day earlier, with a previous build, had 136 passes.
 
 ### Fixes after this run — not yet proven
 
-Seven root causes were fixed in source after the run: the Notes AppleScript error, exact on-device OCR added to the vision tool, browser guidance and error hints, the hardware-specialist routing of pack tasks, stub/bare-title rejection, a "no clarifying question, one complete document" rule for packs, and an early exit without a redundant Critic loop for a saved pack document. They are unit-tested, but **none has been validated by a live re-run of the affected blocks yet** (Methodology §14.7). No improvement is claimed until that re-run.
+The model can no longer end its turn while a text is still open, an incomplete file call is retried once and never saved, and the parser keeps the whole text. Two guards and the grader error were corrected too. The changes are unit-tested, but **none has been validated by a golden run yet** (Methodology §14.7). Very long documents can still reach the token limit; the app then marks the answer as partial and does not save the file.
 
-The new vision block `EK-VIS-06` (analyse a reference photo, then rebuild the scene in Blender) and its fixture were added after this run and were **not executed**.
+---
+
+### Previous exploratory run — 2026-12-15, 193 Blocks, k=1
+
+Kept for history. Raw files and the [analysis](https://github.com/trgysvc/AgentTestMethodology/blob/main/results/PheronAgent/run_qwen3.5-9b-4bit_20261215_k1_autorun1720_analysis.md): `run_qwen3.5-9b-4bit_20261215_k1_autorun1720`, dataset `datasets/golden_dataset_193.json`.
+
+| Metric | Value | Notes |
+| :--- | :---: | :--- |
+| **pass@1 (grader)** | **129 / 193 (66.8 %)** | 22 fail, 42 needs review |
+| **Clean pass@1** | **112 / 193 (58.0 %)** | Methodology §14.2 |
+| **Core battery** | **124 / 127 graded (97.6 %)** | 167 blocks |
+| **Expertise Packs** | **5 / 24 graded (20.8 %)** | 26 blocks, first execution |
+| **App** | 1.1.1 release, test mode off | Apple M4 16 GB, macOS 27.2.1 |
+
+All 22 fails were audited one by one: at most 4 are partly a measurement limit, the other 18 are real agent faults.
 
 ---
 
@@ -277,7 +275,7 @@ Between 2026-09-16 and 2026-09-24, 16 exploratory runs (32 files) were recorded 
 | 09-21 | 4×4 / 17 | 25%→100% / 64.7% | Same-day fix-and-retest cycles (Office document handling, cross-session memory) converging to green |
 | 09-22 | 149 | 33.6% | `ResearchFastPath` regression fixed, but a larger role-isolation/tool-registry refactor was still mid-flight |
 | 09-23 | 150 | **16.0%** | Landed between that refactor and its own next-day follow-up fix (system-prompt bloat) — this batch's second low point, a different cause than 09-21's |
-| 09-24 | 150 | 54.7% | This batch's high point — still k=1, not certified. Superseded by the 2026-12-08 168-block run and then the 2026-12-15 193-block run (§0) |
+| 09-24 | 150 | 54.7% | This batch's high point — still k=1, not certified. Superseded by the 2026-12-08 168-block run and then the 2026-12-15 (193 blocks) and 2026-12-18 (194 blocks) runs (§0) |
 
 **Why publish numbers this volatile:** a batch swinging from 50% to 3.1% and back to 54.7% inside 8 days is what an honest, in-progress bug hunt actually looks like. Smoothing this down to only the best number would misrepresent the development process this page exists to document truthfully — see the full breakdown, including two disclosed data-provenance gaps (two scratch datasets no longer available, one dataset's exact historical version not reconstructable) and a harness metadata-capture bug, in `CHANGELOG.md` Version 11 of the methodology repo.
 
@@ -288,7 +286,8 @@ Between 2026-09-16 and 2026-09-24, 16 exploratory runs (32 files) were recorded 
 ## 8. Resources & Further Reading
 
 - [AgentTestMethodology Repository (GitHub)](https://github.com/trgysvc/AgentTestMethodology) — Full methodology specification, templates, and raw results
-- [Reference Result Files](https://github.com/trgysvc/AgentTestMethodology/tree/main/results/PheronAgent) — All `.json`, `.jsonl`, `.log`, and `.md` execution outputs, including `datasets/golden_dataset_126.json`, `datasets/golden_dataset_168.json` and `datasets/golden_dataset_193.json`
+- [Reference Result Files](https://github.com/trgysvc/AgentTestMethodology/tree/main/results/PheronAgent) — All `.json`, `.jsonl`, `.log`, and `.md` execution outputs, including `datasets/golden_dataset_126.json`, `datasets/golden_dataset_168.json`, `datasets/golden_dataset_193.json` and `datasets/golden_dataset_194.json`
+- [2026-12-18 194-block run: analysis](https://github.com/trgysvc/AgentTestMethodology/blob/main/results/PheronAgent/run_qwen3.5-9b-4bit_20261218_k1_autorun0008_analysis.md) — Not certified (§0). Conditions, the half-finished documents, failures, timing and post-run fixes
 - [2026-12-15 193-block run: analysis](https://github.com/trgysvc/AgentTestMethodology/blob/main/results/PheronAgent/run_qwen3.5-9b-4bit_20261215_k1_autorun1720_analysis.md) — Not certified (§0). Conditions (test mode off), core vs Expertise Packs, the fail-by-fail audit, timing and post-run fixes
 - [2026-12-08 168-block run: analysis](https://github.com/trgysvc/AgentTestMethodology/blob/main/results/PheronAgent/run_qwen3.5-9b-4bit_20261208_k1_autorun1205_analysis.md) — Not certified (previous run in §0). Conditions, the like-for-like comparison with 2026-09-24, timing breakdown and failure classes
 - [September 2026 Exploratory Batch (16 runs)](https://github.com/trgysvc/AgentTestMethodology/blob/main/CHANGELOG.md#version-11--2026-09-25) — Not certified (§7 above); the raw k=1/k=3 bug-hunt logs behind the 148–150 block dataset's current development cycle

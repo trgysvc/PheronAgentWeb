@@ -52,7 +52,7 @@ Pheron Agent is a fully autonomous AI agent for macOS, built entirely on Apple S
 
 ## Advanced & Reference
 
-- [Benchmark & Test Results](wiki/benchmark_results.md) — Latest 193-block run (2026-12-15, exploratory), the certified k=5 snapshot and the OWASP security matrix (AgentTestMethodology v15)
+- [Benchmark & Test Results](wiki/benchmark_results.md) — Latest 194-block run (2026-12-18, exploratory), the certified k=5 snapshot and the OWASP security matrix (AgentTestMethodology v16)
 - [Security & Privacy](security.md) — On-device isolation, confirmation gates, XPC sandboxing
 - [Product Roadmap](future.md) — Upcoming features
 - [v3 Migration Guide](wiki/v3_migration_guide.md) — Upgrading from mlx-swift-lm v2
