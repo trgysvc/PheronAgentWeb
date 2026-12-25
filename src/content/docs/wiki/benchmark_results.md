@@ -1,9 +1,9 @@
 # Pheron Agent — Benchmark & Evaluation Results
 
-**Latest run:** `run_qwen3.5-9b-4bit_20261218_k1_autorun0008` (2026-12-18). 194-block dataset (168 core + 26 Expertise Pack blocks), PheronAgent **1.1.1** release build, test mode **off**. **k=1, exploratory, not certified.** See §0 below.
+**Latest run:** `run_qwen3.5-9b-4bit_20261224_k1_autorun1250` (2026-12-24). 194-block dataset (168 core + 26 Expertise Pack blocks), PheronAgent **1.1.1** release build, test mode **off**. **k=1, exploratory, not certified.** See §0 below.
 **Certified snapshot (k=5):** `run_qwen3.5-9b-4bit_20260908_k5_autorun1732` (2026-09-09). Pheron Agent commit `41397cb5`, between releases 1.0.6 and 1.0.7. Methodology v10. Still the only certified number on this page.
-**Methodology version (current):** v16 · **Reference model:** `Qwen3.5-9B` (`mlx-community/Qwen3.5-9B-MLX-4bit`) · **Current release:** 1.1.1 (2026-12-15)
-**Execution environment:** Apple Silicon, unified memory, local MLX engine. The December 2026 runs used an Apple M4 with 16 GB (macOS 27.2.1; 27.3 for 2026-12-18).
+**Methodology version (current):** v17 · **Reference model:** `Qwen3.5-9B` (`mlx-community/Qwen3.5-9B-MLX-4bit`) · **Current release:** 1.1.1 (2026-12-15)
+**Execution environment:** Apple Silicon, unified memory, local MLX engine. The December 2026 runs used an Apple M4 with 16 GB (macOS 27.2.1; 27.3.1 for 2026-12-24).
 
 ---
 
@@ -21,35 +21,37 @@
 
 ---
 
-## 0. Latest Run — 2026-12-18, 194 Blocks, k=1 (Exploratory)
+## 0. Latest Run — 2026-12-24, 194 Blocks, k=1 (Exploratory)
 
 > [!WARNING]
 > **This is one k=1 exploratory run, not a certified result.** By the Minimum-k Rule (§4) it does not replace the certified k=5 snapshot in §1–§5.
 >
-> **Its main finding is a defect: some documents were saved half-finished.** Seven blocks left an incomplete file on disk, and two of them were still graded `pass`. The grades are published as the grader gave them.
+> **Headline shift:** Expertise Pack graded pass rate jumped from **36.0 % (9/25)** on 2026-12-18 to **65.4 % (17/26)**, and a full audit of all **114** passes found **zero hallucinated passes**.
 
-**Raw files:** [`run_qwen3.5-9b-4bit_20261218_k1_autorun0008.json` / `.md`](https://github.com/trgysvc/AgentTestMethodology/tree/main/results/PheronAgent), the [full analysis](https://github.com/trgysvc/AgentTestMethodology/blob/main/results/PheronAgent/run_qwen3.5-9b-4bit_20261218_k1_autorun0008_analysis.md) and the exact dataset used (`datasets/golden_dataset_194.json`).
+**Raw files:** [`run_qwen3.5-9b-4bit_20261224_k1_autorun1250.json` / `.md`](https://github.com/trgysvc/AgentTestMethodology/tree/main/results/PheronAgent), the [full analysis](https://github.com/trgysvc/AgentTestMethodology/blob/main/results/PheronAgent/run_qwen3.5-9b-4bit_20261224_k1_autorun1250_analysis.md) and the exact dataset used (`datasets/golden_dataset_194.json`).
 
 | Metric | Value | Notes |
 | :--- | :---: | :--- |
-| **Blocks** | **194** | The 193 blocks of the 2026-12-15 run + `EK-VIS-06` |
-| **pass@1 (grader)** | **130 / 194 (67.0 %)** | 23 fail, 41 needs review |
-| **Graded blocks** | **130 / 153 (85.0 %)** | pass + fail only |
-| **Clean pass@1** | **111 / 194 (57.2 %)** | Methodology §14.2. 19 passes carry a quality flag |
-| **App / model / machine** | 1.1.1 notarized release · Qwen3.5-9B 4-bit · Apple M4 16 GB | macOS 27.3, 7.1 h |
+| **Blocks** | **194** | 168 core + 26 Expertise Packs (`DP-01…26`) |
+| **pass@1 (grader, all blocks)** | **114 / 194 (58.8 %)** | 17 fail, 63 `needs_review` |
+| **Graded blocks** | **114 / 131 (87.0 %)** | pass + fail only (27 unattended `k=3` blocks skipped) |
+| **Hallucinated passes** | **0 / 114** | 7 passes carry quality flags (`DP-19` tool leak, 5 length-cap, 1 loop) |
+| **App / model / machine** | 1.1.1 notarized release · Qwen3.5-9B 4-bit · Apple M4 16 GB | macOS 27.3.1, 8.55 h |
 | **Cloud API cost** | $0.00 | Fully on-device |
 
 **Conditions, disclosed.**
 - Test mode was **off**: real tools, real accounts, no mocks.
-- 33 blocks need a human approval and 6 need an account that is not connected on this machine, so they are `needs_review`; so are one block with an extra tool call and one with a truncated call.
-- Nine answers contained personal data and were redacted by hand before publishing. **No grade was changed.**
+- 27 `k=3` blocks were skipped in unattended mode (`needs_review`), 23 lacked credentials/environment setup, 8 paused on human approval cards, 1 hit a 3,600 s prefill `infra_error` (`REAL-01`), and 4 hit runtime state guards.
+- Residual third-party emails in `EK-TOOL-38` were redacted before publishing. **No grade was changed.**
 
 ### Two populations, reported separately
 
 | | Blocks | pass | fail | needs review | Graded pass rate |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Core battery** (`L1…EK-MEM`) | 168 | 121 | 7 | 40 | **121 / 128 (94.5 %)** |
-| **Expertise Packs** (`DP-01…26`) | 26 | 9 | 16 | 1 | **9 / 25 (36.0 %)** |
+| **Core battery** (`L1…EK-MEM`) | 168 | 97 | 8 | 63 | **97 / 105 (92.4 %)** |
+| **Expertise Packs** (`DP-01…26`) | 26 | 17 | 9 | 0 | **17 / 26 (65.4 %)** |
+
+### Earlier 2026-12-18 Snapshot (`autorun0008`) — Half-Finished Documents Note
 
 ### Results by tier
 
