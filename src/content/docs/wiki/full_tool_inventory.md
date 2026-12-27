@@ -1,8 +1,8 @@
-# PheronAgent — Full Tool Inventory & Capability Reference (108 Tools)
-**Last updated:** 2026-12-15 (v1.1.1)
+# PheronAgent — Full Tool Inventory & Capability Reference (113 Tools)
+**Last updated:** 2026-12-26 (v1.1.2)
 **Verification method:** Verified against `Tests/PheronAgentTests/RouterHealth/UBIDCoverageTests.swift` — `allKnownTools` (102) + `dependencyInjectedToolUBIDs` (2) total **104**, matching the 104 `ToolUBID` cases in `ToolIDs.swift` one to one. 8 tools added in v1.1.0: `long_page_summarize` (149), `search_personal_memory` (171), `monthly_cost_report` (172), `audio_processor` (173), `adobe_creativity_tool` (174), `adobe_desktop_tool` (175), `autocad_dxf_tool` (176) and `autodesk_aps_tool` (177) — see section 19.
 
-This document details the capabilities of ALL 108 PheronAgent tools across 3 distinct architectures:
+This document details the capabilities of ALL 113 PheronAgent tools across 3 distinct architectures:
 1. **Native/built-in** (56 tools) — written directly in Swift, calling system APIs such as AppleScript, Core Audio, WeatherKit, and Vision. `subagent_spawn` belongs to this category but is registered separately via dependency injection.
 2. **Official MCP protocol** (22 tools, including `xcode_mcp_tool`) — JSON-RPC 2.0, the official `initialize`/`tools/list`/`tools/call` lifecycle, negotiated with protocol 2026-07-28 first and 2025-06-18 as automatic fallback.
 3. **Direct REST API / custom process bridge** (27 tools) — Higgsfield, LemonSqueezy, Kit, Blender and AutoCAD DXF (process bridges), and the full LinkedIn/X/Instagram/TikTok/Facebook social-media tool set — none of these are MCP.
@@ -331,3 +331,13 @@ Bridges Apple's own official, Xcode-embedded MCP server (`xcrun mcpbridge`, Xcod
 | `get_current_location` | 179 | Code + tests complete | Read-only city/district lookup (never raw coordinates) for local queries |
 | `polar_tool` | 180 | Code + tests complete | Official Polar.sh remote MCP server (Production & Sandbox OAuth) |
 | `lldb_mcp_tool` | 181 | Code + tests complete | Apple's official Xcode 27 `xcrun lldb-mcp` live debugger & Swift Concurrency task-tree inspection |
+
+## 21. Added in v1.1.2 (5 tools)
+
+| Tool | UBID | Status | Capability |
+|---|---|---|---|
+| `video_processor` | 182 | Code + live-verified | Headless FFmpeg / VideoToolbox / Apple Vision video editor & `yt-dlp` downloader |
+| `media_transcribe` | 183 | Code + tests complete | Local word-timestamped speech-to-text (Whisper / Apple Speech) exporting `.srt`, `.vtt`, and `.ass` |
+| `dashboard_builder` | 184 | Code + live-verified | Self-contained offline interactive HTML dashboard generator (KPI grids, sortable tables, SVG charts, in-chat preview) |
+| `unity_engine_tool` | 185 | Code + live-verified | Official Unity 6+ MCP Server (STDIO relay) for scene inspection, GameObjects, C#, and Editor automation |
+| `archicad_bim_tool` | 186 | Code + live-verified | Official Graphisoft ArchiCAD local JSON API (`127.0.0.1:19723`) for BIM queries, properties, and schedules |

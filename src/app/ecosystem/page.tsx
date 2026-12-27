@@ -10,7 +10,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { LANGUAGES } from "../../i18n";
 import toolsTranslations from "../../i18n/toolsTranslations";
 
-// 108 integrated native tools categorized and described
+// 113 integrated native tools categorized and described
 const TOOLS = [
   // File (3 tools)
   { id: "fileManager", name: "File Manager", icon: "📁", desc: "Native file explorer: scan large files, copy, move, and delete items securely", category: "File" },
@@ -28,7 +28,7 @@ const TOOLS = [
   { id: "appUiLearner", name: "App UI Learner", icon: "🔍", desc: "List running apps and map AXUIElement trees into the experience vault", category: "System" },
   { id: "shortcutScan", name: "Shortcut Scan", icon: "🗂️", desc: "Scan and list all installed Siri Shortcuts on the macOS host system", category: "System" },
   { id: "shortcutRun", name: "Shortcut Run", icon: "🏃", desc: "Invoke siri shortcuts asynchronously with dynamic text arguments", category: "System" },
-  { id: "appLauncher", name: "App Launcher", icon: "🚀", desc: "Securely launch macOS applications by name or bundle ID", category: "System" },
+  { id: "appLauncher", name: "App Launcher", icon: "🚀", desc: "Securely launch macOS applications by name or bundle ID, and query or change default apps by file extension", category: "System" },
   { id: "accessibilityAx", name: "Accessibility AX", icon: "♿", desc: "Interact directly with application UI controls via Accessibility APIs", category: "System" },
 
   // Web (4 tools)
@@ -94,7 +94,7 @@ const TOOLS = [
   { id: "githubMcpBridge", name: "GitHub MCP Bridge", icon: "🐙", desc: "Comprehensive GitHub API MCP server: issues, PRs, actions, and projects · Live-Verified", category: "MCP Bridges" },
   { id: "zapierMcpBridge", name: "Zapier MCP Bridge", icon: "⚡", desc: "Connect over 9000 apps using Zapier's dynamic action invocation protocol (Pending URL Setup)", category: "MCP Bridges" },
   { id: "notionMcpBridge", name: "Notion MCP Bridge", icon: "📓", desc: "Official Notion workspace integration: pages, databases, and comments (OAuth Integration)", category: "MCP Bridges" },
-  { id: "unrealEngineMcpBridge", name: "Unreal Engine MCP Bridge", icon: "🎮", desc: "Control actors, material instances, and attributes inside Unreal Engine 5.8+ (Experimental, Editor-embedded)", category: "MCP Bridges" },
+  { id: "unrealEngineMcpBridge", name: "Unreal Engine MCP Bridge", icon: "🎮", desc: "Control actors, material instances, and attributes inside Unreal Engine 5.8/5.9+ (Experimental, Editor-embedded)", category: "MCP Bridges" },
   { id: "larkMcpBridge", name: "Lark MCP Bridge", icon: "🐦", desc: "Official Lark/Feishu OpenAPI MCP: messaging, chats, calendar, Base, docs, tasks, wiki (27 tools) · Live-Verified", category: "MCP Bridges" },
   { id: "linearMcpBridge", name: "Linear MCP Bridge", icon: "📐", desc: "Linear issue, project, and cycle read/write via official MCP · Live-Verified", category: "MCP Bridges" },
   { id: "jiraMcpBridge", name: "Jira MCP Bridge", icon: "🎫", desc: "Jira, Confluence, Bitbucket, and Compass issue/project read-write via Atlassian's official MCP · Live-Verified", category: "MCP Bridges" },
@@ -145,6 +145,13 @@ const TOOLS = [
   { id: "getCurrentLocation", name: "Current Location", icon: "📍", desc: "Read-only city and district lookup (never raw coordinates) for local queries like weather, duty pharmacies, traffic, and showtimes", category: "Productivity" },
   { id: "polarTool", name: "Polar.sh", icon: "🛍️", desc: "Official Polar.sh remote MCP server (Production & Sandbox OAuth) for products, customers, subscriptions, orders, benefits, and meters", category: "MCP Bridges" },
   { id: "lldbMcpTool", name: "LLDB Debugger (Xcode)", icon: "🐞", desc: "Apple's official Xcode 27 LLDB MCP server (xcrun lldb-mcp) for live backtraces, crash inspection, and Swift Concurrency task trees", category: "Development" },
+
+  // Added in 1.1.2 (5 tools)
+  { id: "videoProcessor", name: "Video Processor", icon: "🎬", desc: "Headless FFmpeg, VideoToolbox & Apple Vision video editing: smart framing, trimming, concat, audio normalization, and yt-dlp downloads", category: "Media" },
+  { id: "mediaTranscribe", name: "Media Transcribe", icon: "🎙️", desc: "On-device word-timestamped speech-to-text (Whisper / Apple Speech) exporting .srt, .vtt, and .ass subtitles", category: "Media" },
+  { id: "dashboardBuilder", name: "Dashboard Builder", icon: "📊", desc: "Builds self-contained offline interactive HTML dashboards with KPI grids, sortable tables, SVG charts, and in-chat live preview", category: "Productivity" },
+  { id: "unityEngineTool", name: "Unity 6 Engine MCP", icon: "🎮", desc: "Official Unity 6+ MCP Server (STDIO relay) for scene inspection, GameObject editing, C# scripting, and Editor automation", category: "MCP Bridges" },
+  { id: "archicadBimTool", name: "ArchiCAD BIM", icon: "🏛️", desc: "Official Graphisoft ArchiCAD local JSON API (127.0.0.1:19723) for BIM element queries, properties, classifications, and schedules", category: "Development" },
 ];
 
 const CATEGORIES = ["All", "System", "File", "Web", "Vision", "Development", "Communication", "Productivity", "Self-Improvement", "Media", "MCP Bridges"];
@@ -197,7 +204,7 @@ export default function Ecosystem() {
           <span className={styles.sectionTag}>{t("ecosystem.title", "Integrated Native Tools")}</span>
           <h2 className={styles.sectionTitle}>{t("ecosystem.title", "Native Tool Ecosystem")}</h2>
           <p className={styles.sectionSubtitle}>
-            {t("ecosystem.subtitle", "108 integrated native tools across file management, system automation, web, communication, vision, media, developer and creative workflows.")}
+            {t("ecosystem.subtitle", "113 integrated native tools across file management, system automation, web, communication, vision, media, developer and creative workflows.")}
           </p>
         </div>
 

@@ -4,6 +4,19 @@
 
 형식은 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)를 기반으로 하며, 이 프로젝트는 [시맨틱 버전 관리](https://semver.org/spec/v2.0.0.html)를 따릅니다.
 
+## [1.1.2] - 2026-12-26
+
+### 추가됨
+- **오프라인 대화형 HTML 대시보드 (`dashboard_builder`)** — KPI 그리드, 정렬 가능한 표, SVG 차트, 채팅 내 실시간 미리보기를 갖춘 독립형 HTML 대시보드 생성.
+- **음성 받아쓰기 및 다국어 보이스 코치** — 입력 바에서 온디바이스 음성 인식으로 바로 받아쓰고 5개 언어(`TR`, `EN`, `DE`, `FR`, `ES`) 전환 및 TTS 속도 프리셋(`0.8×`, `1.0×`, `1.15×`) 사용 가능.
+- **클릭 가능한 파일 링크 및 작업 카드** — 생성된 모든 파일에 클릭 가능한 링크와 **열기 / Finder에서 보기** 카드를 표시.
+- **헤드리스 영상 편집 및 로컬 전사** — `video_processor`(FFmpeg / VideoToolbox / Apple Vision, `yt-dlp`)와 `media_transcribe`(로컬 Whisper / Apple Speech `.srt`, `.vtt`, `.ass` 내보내기) 추가.
+- **32개 전문 분야 팩 및 시스템 설계 강화** — **32개 팩**으로 확장: **그래픽 디자인**, **Three.js & WebGL 3D**, **2D 모션 & Manim**, **외국어 튜터**(CEFR A1–C2), **게임 개발 엔지니어링**(Godot 4, Unity 6, Unreal 5.9), **피트니스 코치**(홈트/헬스 루틴, RPE/RIR, 장비 대체, HTML5 트래커) 추가.
+- **113개 네이티브 도구: Unity 6 MCP, ArchiCAD BIM 및 기본 앱 관리** — `unity_engine_tool`, `archicad_bim_tool`, **Unreal Engine 5.9** 지원, macOS 기본 앱 조회/변경, Blender 5.2 Cycles 빌딩 블록 추가.
+
+### 수정됨
+- **사이드바 전환, 마이크 충돌 및 안정성** — 사이드바 대화 전환 오류, 마이크 권한 키 누락으로 인한 충돌, 장문 반복 루프 및 실패 단계 레이블을 수정했습니다.
+
 ## [1.1.1] - 2026-12-15
 
 ### 추가됨

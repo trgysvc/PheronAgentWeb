@@ -1,5 +1,5 @@
 # PheronAgent External Tool Integrations — Complete Capability Reference
-**Last updated:** 2026-12-15 (v1.1.1) — 32 Connections Hub services (added Polar.sh, Xcode 27.3 String Catalog MCP, and `xcrun lldb-mcp`).  
+**Last updated:** 2026-12-26 (v1.1.2) — Added Unity 6+ MCP (`unity_engine_tool`), Graphisoft ArchiCAD local JSON API (`archicad_bim_tool`), and Unreal Engine 5.9 support.  
 **Purpose:** Single reference document for ALL external tool integrations in PheronAgent.
 
 ## Architecture Overview
@@ -54,9 +54,9 @@
 - **Transport:** Streamable HTTP with OAuth 2.0
 - **Status:** ⚠️ Pending OAuth Authentication.
 
-## A.9 — `unreal_engine_tool` (UBID 104) — Official Unreal Engine 5.8+ Editor MCP Server
+## A.9 — `unreal_engine_tool` (UBID 104) — Official Unreal Engine 5.8/5.9+ Editor MCP Server
 - **Transport:** Streamable HTTP (Localhost `http://127.0.0.1:8000/mcp`)
-- **Status:** ⚠️ Experimental (Requires Unreal Engine 5.8+ editor plugin enabled).
+- **Status:** ⚠️ Experimental (Requires Unreal Engine 5.8/5.9+ editor plugin enabled).
 
 ## A.10 — `lark_tool` (UBID 112) — Official Lark/Feishu OpenAPI MCP Server
 - **Command:** `npx -y @larksuiteoapi/lark-mcp mcp -a <appID> -s <appSecret> --domain https://open.larksuite.com -t preset.im.default,preset.base.default,preset.doc.default,preset.task.default,preset.calendar.default`
@@ -106,3 +106,11 @@
 ## C.2 — `autocad_dxf_tool` (UBID 176) — Local AutoCAD / DXF Engine
 - **Execution:** headless Python process (`ezdxf`), launched on demand — AutoCAD itself is not required.
 - **Capabilities:** create, read, edit and inspect 2D/3D DXF drawings (lines, polylines, circles, text, layers, blocks) and export an SVG preview.
+
+## A.18 — `unity_engine_tool` (UBID 185) — Official Unity 6+ MCP Server
+- **Transport:** STDIO relay to the official Unity 6+ MCP Server.
+- **Capabilities:** Scene hierarchy inspection, GameObject creation/transform/component editing, C# script diagnostics, and Editor play/build automation.
+
+## C.3 — `archicad_bim_tool` (UBID 186) — Graphisoft ArchiCAD Local JSON API
+- **Endpoint:** `http://127.0.0.1:19723` (ArchiCAD JSON API).
+- **Capabilities:** Query BIM elements, properties, classifications, materials, and schedules from the active ArchiCAD project.

@@ -4,6 +4,20 @@ Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir.
 
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) esas alınmıştır ve bu proje [Semantic Versioning](https://semver.org/spec/v2.0.0.html) sürümlemesine uyar.
 
+## [1.1.2] - 2026-12-26
+
+### Eklenenler
+- **Etkileşimli Çevrimdışı HTML Panolar (`dashboard_builder`)** — KPI ızgaraları, sıralanabilir tablolar ve satır içi SVG grafiklerle kendi kendine yeten, sohbet içi canlı önizleme kartlı çevrimdışı HTML panolar oluşturun.
+- **Sesli Dikte ve Çok Dilli Sesli Koç** — Sohbet giriş çubuğundan cihaz içi konuşma tanıma ile doğrudan dikte verin; **5 dil** (`TR`, `EN`, `DE`, `FR`, `ES`) arasında tek tıkla geçiş yapın ve TTS hız önayarlarını (`0.8×`, `1.0×`, `1.15×`) kullanın.
+- **Tıklanabilir Dosya Bağlantıları ve İşlem Kartları** — Pheron Agent'ın oluşturduğu veya dışa aktardığı her dosyanın sonunda deterministik tıklanabilir bağlantı ve **Aç / Finder'da Göster** kartı yer alır.
+- **Arayüzsüz Video Düzenleme ve Yerel Deşifre** — `video_processor` (FFmpeg / VideoToolbox / Apple Vision akıllı kadraj, kırpma, birleştirme, ses normalizasyonu ve `yt-dlp`) ile `media_transcribe` (yerel Whisper / Apple Speech kelime zaman damgalı `.srt`, `.vtt`, `.ass` altyazı dökümü) eklendi.
+- **32 Yerleşik Mesleki Uzmanlık Paketi ve Zenginleştirilmiş Sistem Tasarımı** — 26 paketten **32 uzmanlık paketine** genişletildi: **Grafik Tasarım ve Sanat Yönetimi**, **Three.js ve WebGL 3D**, **2D Motion, Whiteboard ve Manim**, **Yabancı Dil Eğitmeni** (CEFR A1–C2 roleplay, kelime defteri, HTML5 flashcard), **Oyun Geliştirme Mühendisliği** (Godot 4, Unity 6, Unreal 5.9, HTML5/Phaser, FSM/AI, shader'lar) ve **Spor ve Fitness Antrenörü** (ev ve salon programlaması, RPE/RIR otoregülasyonu, ekipman ikamesi, sakatlık güvenliği, HTML5 antrenman kartı) eklendi; **Yazılım Mimarisi** paketi System Design yapı taşlarıyla zenginleştirildi.
+- **113 Yerel Araç: Unity 6 MCP, ArchiCAD BIM ve Varsayılan Uygulama Yönetimi** — **Unity 6+ MCP** (`unity_engine_tool`), **Graphisoft ArchiCAD** yerel JSON API (`archicad_bim_tool`), **Unreal Engine 5.9** desteği ve uzantıya göre macOS varsayılan uygulama sorgulama/değiştirme (`app_launcher`) eklendi.
+- **Blender 5.2 Yüksek Seviyeli Yapı Taşları ve Cycles Stüdyo Render** — `mug`/`vase` primitifleri, `bevel`/`hollow`, deterministik `on_top_of` yerleştirme, prosedürel PBR materyaller, gerçek FOV destekli `auto_frame` ve `CYCLES` Metal GPU + stüdyo ışık güvencesi eklendi.
+
+### Düzeltilenler
+- **Kenar Çubuğu Geçişi, Mikrofon Çökmesi ve Kararlılık** — Kenar çubuğunda sohbet değiştirme hatası, mikrofon dikte çökmesi, uzun çıktı tekrar döngüleri ve başarısız adım etiketleri düzeltildi.
+
 ## [1.1.1] - 2026-12-15
 
 ### Eklenenler

@@ -4,6 +4,19 @@ Tous les changements notables apportés à ce projet sont documentés dans ce fi
 
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et ce projet adhère au [Versionnage sémantique](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] - 2026-12-26
+
+### Ajouté
+- **Tableaux de Bord HTML Interactifs Hors Ligne (`dashboard_builder`)** — Tableaux de bord autonomes avec grilles KPI, tableaux triables, graphiques SVG et aperçu en direct dans le chat.
+- **Dictée Vocale & Coach Multilingue** — Dictée sur appareil depuis la barre de saisie avec sélecteur rapide 5 langues (`TR`, `EN`, `DE`, `FR`, `ES`) et vitesses TTS (`0.8×`, `1.0×`, `1.15×`).
+- **Liens de Fichiers Cliquables & Cartes d'Action** — Chaque fichier créé inclut un lien cliquable et une carte **Ouvrir / Afficher dans le Finder**.
+- **Montage Vidéo Headless & Transcription Locale** — `video_processor` (FFmpeg / VideoToolbox / Apple Vision, `yt-dlp`) et `media_transcribe` (Whisper / Apple Speech local avec export `.srt`, `.vtt`, `.ass`).
+- **32 Packs d'Expertise & System Design** — Étendu à **32 packs** : **Design Graphique**, **Three.js & WebGL 3D**, **Motion 2D & Manim**, **Tuteur de Langues** (CECR A1–C2), **Ingénierie Jeu Vidéo** (Godot 4, Unity 6, Unreal 5.9) et **Coach Fitness** (programmes maison/salle, RPE/RIR, alternatives sans matériel, suivi HTML5).
+- **113 Outils Natifs : Unity 6 MCP, ArchiCAD BIM & Apps par Défaut** — Ajout de `unity_engine_tool`, `archicad_bim_tool`, support **Unreal Engine 5.9**, gestion des apps par défaut macOS et blocs Blender 5.2 Cycles.
+
+### Corrigé
+- **Barre Latérale, Crash Microphone & Stabilité** — Correction du changement de conversation, clés de confidentialité micro/voix, boucles de répétition et libellés d'étapes en échec.
+
 ## [1.1.1] - 2026-12-15
 
 ### Ajouté

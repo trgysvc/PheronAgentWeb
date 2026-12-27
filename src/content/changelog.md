@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] - 2026-12-26
+
+### Added
+- **Interactive Offline HTML Dashboards (`dashboard_builder`)** — Build self-contained, offline interactive HTML dashboards with KPI grids, sortable tables, and inline SVG charts rendered with an in-chat live preview card.
+- **Voice Dictation & Multi-Language Voice Coach** — Dictate prompts directly from the chat input bar via on-device Speech Recognition with a 5-language quick selector (`TR`, `EN`, `DE`, `FR`, `ES`) and TTS speed presets (`0.8×`, `1.0×`, `1.15×`).
+- **Clickable File Links & Action Cards** — Every file Pheron Agent creates or exports ends with a deterministic clickable link and an inline **Open / Show in Finder** card.
+- **Headless Video Editing & Local Transcription** — Added `video_processor` (FFmpeg / VideoToolbox / Apple Vision smart framing, trimming, concat, audio normalization, and `yt-dlp`) and `media_transcribe` (local Whisper / Apple Speech word-timestamped transcription exporting `.srt`, `.vtt`, and `.ass`).
+- **32 Built-In Professional Expertise Packs & Enriched System Design** — Expanded from 26 to **32 specialist packs**: added **Graphic Design & Art Direction**, **Three.js & WebGL 3D**, **2D Motion, Whiteboard & Manim**, **Language Tutor** (CEFR A1–C2 roleplay, vocabulary notebook, HTML5 flashcards), **Game Development Engineering** (Godot 4, Unity 6, Unreal 5.9, HTML5/Phaser, FSM/AI, shaders), and **Fitness Coach** (home & gym programming, RPE/RIR autoregulation, equipment swaps, injury-safe guardrails, HTML5 workout tracker). Enriched **Software Architecture** with System Design building blocks, napkin math capacity planning, and a 6-step protocol.
+- **113 Native Tools: Unity 6 MCP, ArchiCAD BIM & Default App Management** — Added **Unity 6+ MCP** (`unity_engine_tool`), **Graphisoft ArchiCAD** local JSON API (`archicad_bim_tool`), **Unreal Engine 5.9** support, and macOS default-app query/change by extension (`app_launcher`).
+- **Blender 5.2 High-Level Building Blocks & Cycles Studio Render** — Added `mug`/`vase` primitives, `bevel`/`hollow`, deterministic `on_top_of` stacking, procedural PBR presets, FOV-accurate `auto_frame`, and `CYCLES` Metal GPU + studio lighting.
+
+### Fixed
+- **Sidebar Chat Switching, Mic Crash & Stability** — Fixed conversation switching in the sidebar, added missing microphone/speech privacy keys to prevent dictation crashes, eliminated long-block repetition loops, and fixed negative step labels beside failed-step icons.
+
 ## [1.1.1] - 2026-12-15
 
 ### Added

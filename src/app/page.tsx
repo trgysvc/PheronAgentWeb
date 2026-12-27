@@ -136,12 +136,12 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className={styles.hero}>
-        <div className={styles.heroTagline}>{t("hero.badge", "v1.1.1 NOW AVAILABLE · SWIFT 6 & MLX ENGINE")}</div>
+        <div className={styles.heroTagline}>{t("hero.badge", "v1.1.2 NOW AVAILABLE · SWIFT 6 & MLX ENGINE")}</div>
         <h1 className={styles.heroTitle}>
           <span>{t("hero.title", "Native Autonomous AI Agent for macOS")}</span>
         </h1>
         <p className={styles.heroSubtitle}>
-          {t("hero.subtitle", "A fully autonomous, hardware-native AI agent running entirely on your Apple Silicon. Local MLX inference, on-device intent routing, and 108 integrated native tools. Privacy by design, autonomy by nature.")}
+          {t("hero.subtitle", "A fully autonomous, hardware-native AI agent running entirely on your Apple Silicon. Local MLX inference, on-device intent routing, and 113 integrated native tools. Privacy by design, autonomy by nature.")}
         </p>
 
         {/* Hero Screenshot */}
@@ -509,6 +509,14 @@ export default function Home() {
 
             <div className={styles.changelogCard}>
               <div className={styles.changelogMeta}>
+                <span className={styles.changelogBadge}>1.1.2</span>
+                <span>Dec 26, 2026</span>
+              </div>
+              <span className={styles.changelogTitle}>32 Expertise Packs (incl. Fitness Coach, Language Tutor & GameDev), 113 Tools, Offline Dashboards, Voice Dictation, Video/Transcription, Unity 6 & ArchiCAD</span>
+            </div>
+
+            <div className={styles.changelogCard}>
+              <div className={styles.changelogMeta}>
                 <span className={styles.changelogBadge}>1.1.1</span>
                 <span>Dec 15, 2026</span>
               </div>
@@ -521,14 +529,6 @@ export default function Home() {
                 <span>Dec 8, 2026</span>
               </div>
               <span className={styles.changelogTitle}>Report Agent, Monthly Cost Analytics, Vision in the Main Model & Adobe/CAD Integrations</span>
-            </div>
-
-            <div className={styles.changelogCard}>
-              <div className={styles.changelogMeta}>
-                <span className={styles.changelogBadge}>1.0.7</span>
-                <span>Sep 19, 2026</span>
-              </div>
-              <span className={styles.changelogTitle}>Xcode/Simulator, TikTok, Expanded X/LinkedIn/Facebook & Conversation Archive</span>
             </div>
 
           </div>

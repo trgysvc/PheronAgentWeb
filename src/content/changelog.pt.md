@@ -4,6 +4,19 @@ Todas as alterações notáveis deste projeto são documentadas neste arquivo.
 
 O formato é baseado no [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e este projeto adere ao [Versionamento Semântico](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] - 2026-12-26
+
+### Adicionado
+- **Dashboards HTML Interativos Offline (`dashboard_builder`)** — Painéis HTML autônomos com grades KPI, tabelas ordenáveis, gráficos SVG e pré-visualização no chat.
+- **Ditado por Voz e Coach Multilíngue** — Ditado no dispositivo pela barra de entrada com seletor rápido de 5 idiomas (`TR`, `EN`, `DE`, `FR`, `ES`) e presets TTS (`0.8×`, `1.0×`, `1.15×`).
+- **Links Clicáveis e Cartões de Ação** — Todo arquivo criado inclui um link clicável e cartão **Abrir / Mostrar no Finder**.
+- **Edição de Vídeo Headless e Transcrição Local** — `video_processor` (FFmpeg / VideoToolbox / Apple Vision, `yt-dlp`) e `media_transcribe` (Whisper / Apple Speech local com exportação `.srt`, `.vtt`, `.ass`).
+- **32 Pacotes de Especialidade e System Design** — Expandido para **32 pacotes**: **Design Gráfico**, **Three.js & WebGL 3D**, **Motion 2D & Manim**, **Tutor de Idiomas** (CEFR A1–C2), **Engenharia de Jogos** (Godot 4, Unity 6, Unreal 5.9) e **Treinador Fitness** (treinos em casa/academia, RPE/RIR, trocas de equipamento, rastreador HTML5).
+- **113 Ferramentas Nativas: Unity 6 MCP, ArchiCAD BIM e Apps Padrão** — Adicionados `unity_engine_tool`, `archicad_bim_tool`, suporte **Unreal Engine 5.9**, consulta/alteração de apps padrão no macOS e blocos Blender 5.2 Cycles.
+
+### Corrigido
+- **Barra Lateral, Falha no Microfone e Estabilidade** — Corrigida a troca de conversas na barra lateral, chaves de privacidade de microfone/fala, loops de repetição e rótulos de etapas com falha.
+
 ## [1.1.1] - 2026-12-15
 
 ### Adicionado

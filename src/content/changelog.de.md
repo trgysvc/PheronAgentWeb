@@ -4,6 +4,19 @@ Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert
 
 Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), und dieses Projekt hält sich an [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] - 2026-12-26
+
+### Hinzugefügt
+- **Interaktive Offline-HTML-Dashboards (`dashboard_builder`)** — Eigenständige interaktive HTML-Dashboards mit KPI-Grids, sortierbaren Tabellen, SVG-Diagrammen und Live-Vorschau direkt im Chat.
+- **Spracheingabe & Mehrsprachiger Sprachcoach** — Lokale Spracherkennung direkt in der Eingabeleiste mit 5-Sprachen-Schnellwahl (`TR`, `EN`, `DE`, `FR`, `ES`) und TTS-Tempo-Presets (`0.8×`, `1.0×`, `1.15×`).
+- **Klickbare Dateilinks & Aktionskarten** — Jede erstellte oder exportierte Datei erhält einen deterministischen Dateilink sowie eine **Öffnen / Im Finder zeigen**-Karte.
+- **Headless-Videobearbeitung & Lokale Transkription** — `video_processor` (FFmpeg / VideoToolbox / Apple Vision, `yt-dlp`) und `media_transcribe` (lokales Whisper / Apple Speech mit Export als `.srt`, `.vtt`, `.ass`).
+- **32 Integrierte Expertenpakete & System Design** — Auf **32 Pakete** erweitert: **Graphic Design & Art Direction**, **Three.js & WebGL 3D**, **2D Motion, Whiteboard & Manim**, **Sprachtutor** (CEFR A1–C2), **Game Development Engineering** (Godot 4, Unity 6, Unreal 5.9, HTML5/Phaser) und **Fitness-Coach** (Trainingspläne, RPE/RIR, Geräte-Ersatz, HTML5-Workout-Tracker).
+- **113 Native Tools: Unity 6 MCP, ArchiCAD BIM & Standard-Apps** — **Unity 6+ MCP** (`unity_engine_tool`), **Graphisoft ArchiCAD** JSON API (`archicad_bim_tool`), **Unreal Engine 5.9** und macOS-Standard-App-Abfrage/-Änderung (`app_launcher`), plus Blender 5.2 Studio-Bausteine.
+
+### Behoben
+- **Seitenleisten-Wechsel, Mikrofon-Absturz & Stabilität** — Chat-Wechsel in der Seitenleiste, fehlende Mikrofon-Berechtigungsschlüssel, Wiederholungsschleifen und Fehler-Schrittlabels behoben.
+
 ## [1.1.1] - 2026-12-15
 
 ### Hinzugefügt

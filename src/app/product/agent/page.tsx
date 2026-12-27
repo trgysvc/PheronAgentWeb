@@ -124,10 +124,10 @@ export default function AgentPage() {
   ];
 
   const HW_TIERS = [
-    { chip: "Starter · base chips (M1–M4)", models: "4B – 9B models", speed: "under 125 GB/s memory bandwidth", features: ["Titan Engine", "Intent Router", "108 Tools", "FP16 KV Cache", "Text + Images (Qwen3.5 9B)"], highlight: false },
-    { chip: "Mid · Pro chips", models: "9B – 27B models", speed: "125–260 GB/s memory bandwidth", features: ["Titan Engine", "Intent Router", "108 Tools", "FP16 KV Cache", "Text + Images"], highlight: true },
-    { chip: "High · Max chips", models: "27B – 35B models; 80B–122B MoE with 96–128 GB", speed: "260–600 GB/s memory bandwidth", features: ["Titan Engine", "Intent Router", "108 Tools", "FP16 KV Cache", "Up to 131K Context"], highlight: false },
-    { chip: "Ultra · Ultra chips", models: "70B dense; 235B–480B MoE with 256–512 GB", speed: "600+ GB/s memory bandwidth", features: ["Titan Engine", "Intent Router", "108 Tools", "FP16 KV Cache", "Up to 131K Context"], highlight: false },
+    { chip: "Starter · base chips (M1–M4)", models: "4B – 9B models", speed: "under 125 GB/s memory bandwidth", features: ["Titan Engine", "Intent Router", "113 Tools", "FP16 KV Cache", "Text + Images (Qwen3.5 9B)"], highlight: false },
+    { chip: "Mid · Pro chips", models: "9B – 27B models", speed: "125–260 GB/s memory bandwidth", features: ["Titan Engine", "Intent Router", "113 Tools", "FP16 KV Cache", "Text + Images"], highlight: true },
+    { chip: "High · Max chips", models: "27B – 35B models; 80B–122B MoE with 96–128 GB", speed: "260–600 GB/s memory bandwidth", features: ["Titan Engine", "Intent Router", "113 Tools", "FP16 KV Cache", "Up to 131K Context"], highlight: false },
+    { chip: "Ultra · Ultra chips", models: "70B dense; 235B–480B MoE with 256–512 GB", speed: "600+ GB/s memory bandwidth", features: ["Titan Engine", "Intent Router", "113 Tools", "FP16 KV Cache", "Up to 131K Context"], highlight: false },
   ];
 
   return (
