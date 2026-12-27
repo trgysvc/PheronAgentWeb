@@ -12,7 +12,7 @@
 - **클릭 가능한 파일 링크 및 작업 카드** — 생성된 모든 파일에 클릭 가능한 링크와 **열기 / Finder에서 보기** 카드를 표시.
 - **헤드리스 영상 편집 및 로컬 전사** — `video_processor`(FFmpeg / VideoToolbox / Apple Vision, `yt-dlp`)와 `media_transcribe`(로컬 Whisper / Apple Speech `.srt`, `.vtt`, `.ass` 내보내기) 추가.
 - **32개 전문 분야 팩 및 시스템 설계 강화** — **32개 팩**으로 확장: **그래픽 디자인**, **Three.js & WebGL 3D**, **2D 모션 & Manim**, **외국어 튜터**(CEFR A1–C2), **게임 개발 엔지니어링**(Godot 4, Unity 6, Unreal 5.9), **피트니스 코치**(홈트/헬스 루틴, RPE/RIR, 장비 대체, HTML5 트래커) 추가.
-- **113개 네이티브 도구: Unity 6 MCP, ArchiCAD BIM 및 기본 앱 관리** — `unity_engine_tool`, `archicad_bim_tool`, **Unreal Engine 5.9** 지원, macOS 기본 앱 조회/변경, Blender 5.2 Cycles 빌딩 블록 추가.
+- **96개 네이티브 도구: Unity 6 MCP, ArchiCAD BIM 및 기본 앱 관리** — `unity_engine_tool`, `archicad_bim_tool`, **Unreal Engine 5.9** 지원, macOS 기본 앱 조회/변경, Blender 5.2 Cycles 빌딩 블록 추가.
 
 ### 수정됨
 - **사이드바 전환, 마이크 충돌 및 안정성** — 사이드바 대화 전환 오류, 마이크 권한 키 누락으로 인한 충돌, 장문 반복 루프 및 실패 단계 레이블을 수정했습니다.

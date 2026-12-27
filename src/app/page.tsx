@@ -141,7 +141,7 @@ export default function Home() {
           <span>{t("hero.title", "Native Autonomous AI Agent for macOS")}</span>
         </h1>
         <p className={styles.heroSubtitle}>
-          {t("hero.subtitle", "A fully autonomous, hardware-native AI agent running entirely on your Apple Silicon. Local MLX inference, on-device intent routing, and 113 integrated native tools. Privacy by design, autonomy by nature.")}
+          {t("hero.subtitle", "A fully autonomous, hardware-native AI agent running entirely on your Apple Silicon. Local MLX inference, on-device intent routing, and 96 integrated native tools. Privacy by design, autonomy by nature.")}
         </p>
 
         {/* Hero Screenshot */}
@@ -512,7 +512,7 @@ export default function Home() {
                 <span className={styles.changelogBadge}>1.1.2</span>
                 <span>Dec 26, 2026</span>
               </div>
-              <span className={styles.changelogTitle}>32 Expertise Packs (incl. Fitness Coach, Language Tutor & GameDev), 113 Tools, Offline Dashboards, Voice Dictation, Video/Transcription, Unity 6 & ArchiCAD</span>
+              <span className={styles.changelogTitle}>32 Expertise Packs (incl. Fitness Coach, Language Tutor & GameDev), 96 Tools, Offline Dashboards, Voice Dictation, Video/Transcription, Unity 6 & ArchiCAD</span>
             </div>
 
             <div className={styles.changelogCard}>

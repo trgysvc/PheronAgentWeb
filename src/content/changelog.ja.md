@@ -12,7 +12,7 @@
 - **クリック可能なファイルリンクとアクションカード** — 作成されたすべてのファイルにリンクと **開く / Finder で表示** カードを付与。
 - **ヘッドレス動画編集 & ローカル文字起こし** — `video_processor`（FFmpeg / VideoToolbox / Apple Vision、`yt-dlp`）と `media_transcribe`（Whisper / Apple Speech による `.srt` / `.vtt` / `.ass` 出力）を追加。
 - **32種類の専門エキスパートパック & システム設計強化** — **32パック**へ拡大：**グラフィックデザイン**、**Three.js & WebGL 3D**、**2D モーション & Manim**、**語学チューター**（CEFR A1–C2）、**ゲーム開発エンジニアリング**（Godot 4, Unity 6, Unreal 5.9）、**フィットネスコーチ**（自宅・ジムメニュー、RPE/RIR、代替種目、HTML5 トラッカー）を追加。
-- **113個のネイティブツール：Unity 6 MCP、ArchiCAD BIM、既定アプリ管理** — `unity_engine_tool`、`archicad_bim_tool`、**Unreal Engine 5.9** 対応、macOS 既定アプリの照会・変更、Blender 5.2 Cycles ビルディングブロックを追加。
+- **96個のネイティブツール：Unity 6 MCP、ArchiCAD BIM、既定アプリ管理** — `unity_engine_tool`、`archicad_bim_tool`、**Unreal Engine 5.9** 対応、macOS 既定アプリの照会・変更、Blender 5.2 Cycles ビルディングブロックを追加。
 
 ### 修正
 - **サイドバー切替・マイククラッシュ・安定性** — 会話切替の不具合、音声認識のプライバシーキー不足によるクラッシュ、長文反復ループ、失敗ステップ表記を修正。

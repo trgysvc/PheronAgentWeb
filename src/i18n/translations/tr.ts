@@ -20,7 +20,7 @@ const tr: Record<string, string> = {
   // Hero Section
   "hero.badge": "v1.1.2 YAYINLANDI · SWIFT 6 & MLX MOTORU",
   "hero.title": "macOS İçin Yerel Otonom Yapay Zeka Ajanı",
-  "hero.subtitle": "Tamamen Apple Silicon üzerinde çalışan, tamamen otonom ve donanıma yerel bir yapay zeka ajanı. Yerel MLX çıkarımı, cihaz içi niyet yönlendirmesi ve 113 entegre yerel araç. Tasarımı gereği gizlilik, doğası gereği otonomi.",
+  "hero.subtitle": "Tamamen Apple Silicon üzerinde çalışan, tamamen otonom ve donanıma yerel bir yapay zeka ajanı. Yerel MLX çıkarımı, cihaz içi niyet yönlendirmesi ve 96 entegre yerel araç. Tasarımı gereği gizlilik, doğası gereği otonomi.",
   "hero.ctaDownload": "macOS için İndir",
   "hero.ctaDocs": "Dokümantasyonu İncele",
   "hero.hardwareNotice": "macOS 26.0+ (Tahoe veya üzeri) ve Apple Silicon (M1 veya üzeri) gerektirir",
@@ -103,7 +103,7 @@ const tr: Record<string, string> = {
   "pricing.localMlx": "Tam yerel MLX 4-bit çıkarım",
   "pricing.multiAgent": "Uzman alt ajanlar (araştırma, geliştirici, sistem, medya)",
   "pricing.aneRouting": "Cihaz içi niyet yönlendirmesi",
-  "pricing.allTools": "Entegre 113 yerel aracın tümü",
+  "pricing.allTools": "Entegre 96 yerel aracın tümü",
 
   // Download Page
   "download.pageTitle": "macOS İndir",
@@ -115,8 +115,8 @@ const tr: Record<string, string> = {
 
   // Ecosystem Page
   "ecosystem.title": "Yerel Araç Ekosistemi",
-  "ecosystem.subtitle": "Dosya yönetimi, sistem otomasyonu, web, iletişim, görme, medya, geliştirici ve yaratıcı iş akışlarında 113 entegre yerel araç.",
-  "ecosystem.searchPlaceholder": "113 yerel aracı arayın...",
+  "ecosystem.subtitle": "Dosya yönetimi, sistem otomasyonu, web, iletişim, görme, medya, geliştirici ve yaratıcı iş akışlarında 96 entegre yerel araç.",
+  "ecosystem.searchPlaceholder": "96 yerel aracı arayın...",
   "ecosystem.catAll": "Tümü",
   "ecosystem.catSystem": "Sistem",
   "ecosystem.catFile": "Dosya",

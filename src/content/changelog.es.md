@@ -12,7 +12,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), 
 - **Enlaces a Archivos y Tarjetas de Acción** — Cada archivo creado incluye un enlace clicable y una tarjeta **Abrir / Mostrar en Finder**.
 - **Edición de Vídeo Headless y Transcripción Local** — `video_processor` (FFmpeg / VideoToolbox / Apple Vision, `yt-dlp`) y `media_transcribe` (Whisper / Apple Speech local con exportación `.srt`, `.vtt`, `.ass`).
 - **32 Paquetes de Especialización y System Design** — Ampliado a **32 paquetes**: **Diseño Gráfico**, **Three.js & WebGL 3D**, **Animación 2D & Manim**, **Tutor de Idiomas** (MCER A1–C2), **Ingeniería de Videojuegos** (Godot 4, Unity 6, Unreal 5.9) y **Entrenador Fitness** (rutinas en casa/gimnasio, RPE/RIR, sustitución de ejercicios, tarjeta HTML5).
-- **113 Herramientas Nativas: Unity 6 MCP, ArchiCAD BIM y Apps por Defecto** — Añadidos `unity_engine_tool`, `archicad_bim_tool`, soporte **Unreal Engine 5.9**, consulta/cambio de apps predeterminadas en macOS y bloques Blender 5.2 Cycles.
+- **96 Herramientas Nativas: Unity 6 MCP, ArchiCAD BIM y Apps por Defecto** — Añadidos `unity_engine_tool`, `archicad_bim_tool`, soporte **Unreal Engine 5.9**, consulta/cambio de apps predeterminadas en macOS y bloques Blender 5.2 Cycles.
 
 ### Corregido
 - **Cambio de Chats, Cierre al Pulsar Micrófono y Estabilidad** — Corregido el cambio de conversación en la barra lateral, claves de privacidad de micrófono/voz, bucles de repetición y etiquetas de pasos fallidos.

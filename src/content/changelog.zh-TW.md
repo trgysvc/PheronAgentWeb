@@ -12,7 +12,7 @@
 - **可點擊檔案連結與操作卡片** — 每個建立或匯出的檔案皆附帶可點擊連結與 **開啟 / 在 Finder 中顯示** 卡片。
 - **無介面影片剪輯與本機轉錄** — 新增 `video_processor`（FFmpeg / VideoToolbox / Apple Vision、`yt-dlp`）與 `media_transcribe`（本機 Whisper / Apple Speech，支援 `.srt`、`.vtt`、`.ass` 字幕匯出）。
 - **32 個內建專業領域包與系統設計強化** — 擴展至 **32 個專家包**：新增 **平面設計與藝術指導**、**Three.js 與 WebGL 3D**、**2D 動態與 Manim**、**外語導師**（CEFR A1–C2）、**遊戲開發工程**（Godot 4、Unity 6、Unreal 5.9）與 **健身教練**（居家/健身房課表、RPE/RIR、器材替代、HTML5 訓練追蹤卡）。
-- **113 個原生工具：Unity 6 MCP、ArchiCAD BIM 與預設應用程式管理** — 新增 `unity_engine_tool`、`archicad_bim_tool`、**Unreal Engine 5.9** 支援、macOS 預設應用程式查詢/變更及 Blender 5.2 Cycles 建構模組。
+- **96 個原生工具：Unity 6 MCP、ArchiCAD BIM 與預設應用程式管理** — 新增 `unity_engine_tool`、`archicad_bim_tool`、**Unreal Engine 5.9** 支援、macOS 預設應用程式查詢/變更及 Blender 5.2 Cycles 建構模組。
 
 ### 修正
 - **側邊欄切換、麥克風閃退與穩定性** — 修正側邊欄對話切換問題、麥克風權限鍵缺失造成的閃退、長文重複迴圈與失敗步驟標籤。

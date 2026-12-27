@@ -10,7 +10,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { LANGUAGES } from "../../i18n";
 import toolsTranslations from "../../i18n/toolsTranslations";
 
-// 113 integrated native tools categorized and described
+// 96 integrated native tools categorized and described
 const TOOLS = [
   // File (3 tools)
   { id: "fileManager", name: "File Manager", icon: "📁", desc: "Native file explorer: scan large files, copy, move, and delete items securely", category: "File" },
@@ -40,8 +40,7 @@ const TOOLS = [
   // Communication (4 tools)
   { id: "whatsappSend", name: "WhatsApp Send", icon: "💬", desc: "Automate sending WhatsApp messages using Desktop app scripting", category: "Communication" },
   { id: "unifiedMessaging", name: "Unified Messaging", icon: "💬", desc: "Send messages over iMessage or WhatsApp dynamically based on destination", category: "Communication" },
-  { id: "emailSend", name: "Email Send", icon: "📧", desc: "Draft and dispatch emails through Apple Mail with biometric safeguards", category: "Communication" },
-  { id: "appleMailManager", name: "Apple Mail Manager", icon: "📧", desc: "Retrieve unread mail, create drafts, and send messages via Apple Mail", category: "Communication" },
+  { id: "appleMailManager", name: "Apple Mail (apple_mail)", icon: "📧", desc: "Draft and send emails with biometric safeguards, retrieve unread mail, search, and manage messages via Apple Mail", category: "Communication" },
 
   // Media (4 tools)
   { id: "mediaControl", name: "Media Control", icon: "⏯️", desc: "System-wide media playback controls for Apple Music track searching", category: "Media" },
@@ -107,28 +106,12 @@ const TOOLS = [
   // Direct REST Bridges (non-MCP)
   { id: "lemonSqueezy", name: "LemonSqueezy", icon: "🍋", desc: "Manage orders, customers, subscriptions, discounts, and license keys via direct REST API (Non-MCP) · Live-Verified", category: "Development" },
   { id: "kitConvertKit", name: "Kit (ConvertKit)", icon: "📮", desc: "Email marketing: subscribers, broadcasts, sequences, and tags via Kit's V4 REST API (Non-MCP) · Live-Verified", category: "Communication" },
-  { id: "linkedinPost", name: "LinkedIn Post", icon: "💼", desc: "Publish text posts to your own LinkedIn profile via direct REST API (Non-MCP) · Live-Verified", category: "Communication" },
-  { id: "linkedinUpdatePost", name: "LinkedIn Update Post", icon: "✏️", desc: "Edit the text or call-to-action button of an already-published LinkedIn post", category: "Communication" },
-  { id: "linkedinDeletePost", name: "LinkedIn Delete Post", icon: "🗑️", desc: "Delete a previously published LinkedIn post", category: "Communication" },
-  { id: "linkedinComments", name: "LinkedIn Comments", icon: "💬", desc: "List, reply to, delete, like, or unlike comments on your own LinkedIn posts (blocked on LinkedIn's separate Partner Program approval)", category: "Communication" },
-  { id: "xPost", name: "X Post", icon: "✖️", desc: "Publish posts to your own X (Twitter) account via direct REST API (Non-MCP, billed per post)", category: "Communication" },
-  { id: "xDeletePost", name: "X Delete Post", icon: "🗑️", desc: "Delete a previously published post on X (Twitter)", category: "Communication" },
-  { id: "xEngagement", name: "X Engagement", icon: "❤️", desc: "Like, retweet, reply, bookmark, follow, mute, or block on X, plus read your own timeline, mentions, and lists", category: "Communication" },
-  { id: "xLists", name: "X Lists", icon: "📋", desc: "Create, update, and manage your own X Lists, or read your existing ones", category: "Communication" },
-  { id: "xDirectMessage", name: "X Direct Message", icon: "✉️", desc: "Send or read Direct Messages on your own X account", category: "Communication" },
-  { id: "instagramPost", name: "Instagram Post", icon: "📷", desc: "Publish a photo or photo-carousel to your connected Instagram Business account · Live-Verified", category: "Communication" },
-  { id: "instagramComments", name: "Instagram Comments", icon: "💬", desc: "List, reply to, delete, hide, or unhide comments on your own Instagram posts", category: "Communication" },
-  { id: "instagramInsights", name: "Instagram Insights", icon: "📈", desc: "Read your Instagram account profile info, recent media, and engagement Insights · Live-Verified", category: "Communication" },
-  { id: "tiktokPost", name: "TikTok Post", icon: "🎬", desc: "Publish a video or photo carousel to TikTok, direct or as an inbox draft · Live-Verified", category: "Communication" },
-  { id: "tiktokInsights", name: "TikTok Insights", icon: "📊", desc: "Read TikTok video metrics, video list, creator/user info, and post status · Live-Verified", category: "Communication" },
-  { id: "facebookPost", name: "Facebook Post", icon: "📘", desc: "Publish a text, link, or photo post to a connected Facebook Page · Live-Verified", category: "Communication" },
-  { id: "facebookDeletePost", name: "Facebook Delete Post", icon: "🗑️", desc: "Delete a previously published post on your Facebook Page", category: "Communication" },
-  { id: "facebookComments", name: "Facebook Comments", icon: "💬", desc: "List, reply to, or delete comments on your own Facebook Page's posts", category: "Communication" },
-  { id: "facebookEngagement", name: "Facebook Engagement", icon: "👍", desc: "Like or unlike a post on your own Facebook Page", category: "Communication" },
-  { id: "facebookPageInsights", name: "Facebook Page Insights", icon: "📈", desc: "Read Page-level and post-level Facebook Insights, plus list posts, photos, and videos · Live-Verified", category: "Communication" },
-  { id: "facebookPageManage", name: "Facebook Page Manage", icon: "🏢", desc: "Update your Facebook Page's profile fields, or create and manage photo albums", category: "Communication" },
-  { id: "socialCrossPost", name: "Social Cross-Post", icon: "🔁", desc: "Publish the same text to several platforms — LinkedIn, X, Facebook, Instagram — in a single call", category: "Communication" },
-  { id: "socialSchedule", name: "Social Schedule", icon: "🗓️", desc: "Schedule a social post to publish automatically at a future time, or list/cancel scheduled posts", category: "Communication" },
+  { id: "linkedinPost", name: "LinkedIn (linkedin_tool)", icon: "💼", desc: "Publish text posts, edit post text or CTA buttons, delete posts, and list/reply/delete/like comments via LinkedIn REST API · Live-Verified", category: "Communication" },
+  { id: "xPost", name: "X / Twitter (x_tool)", icon: "✖️", desc: "Publish and delete posts, like/retweet/reply/bookmark/follow/mute/block, read timeline and mentions, manage X Lists, and send/read Direct Messages via X REST API (billed per post)", category: "Communication" },
+  { id: "instagramPost", name: "Instagram (instagram_tool)", icon: "📷", desc: "Publish photos and carousels, list/reply/delete/hide/unhide comments, and read account profile, recent media, and engagement Insights · Live-Verified", category: "Communication" },
+  { id: "tiktokPost", name: "TikTok (tiktok_tool)", icon: "🎬", desc: "Publish videos or photo carousels (direct or inbox draft) and read video metrics, video list, creator info, and post status · Live-Verified", category: "Communication" },
+  { id: "facebookPost", name: "Facebook Page (facebook_tool)", icon: "📘", desc: "Publish text/link/photo posts, delete posts, list/reply/delete comments, like/unlike, read Page & post Insights and media lists, and manage Page profile or photo albums · Live-Verified", category: "Communication" },
+  { id: "socialCrossPost", name: "Social Publisher (social_publisher)", icon: "🔁", desc: "Cross-post to LinkedIn, X, Facebook, and Instagram in one call, plus schedule future posts and list or cancel scheduled posts", category: "Communication" },
 
   // Added in 1.1.0 (9 tools)
   { id: "audioProcessor", name: "Audio Processor", icon: "🎚️", desc: "Headless FFmpeg audio editing: noise reduction, normalize, trim, fade, EQ, compressor, tempo and pitch", category: "Media" },
@@ -204,7 +187,7 @@ export default function Ecosystem() {
           <span className={styles.sectionTag}>{t("ecosystem.title", "Integrated Native Tools")}</span>
           <h2 className={styles.sectionTitle}>{t("ecosystem.title", "Native Tool Ecosystem")}</h2>
           <p className={styles.sectionSubtitle}>
-            {t("ecosystem.subtitle", "113 integrated native tools across file management, system automation, web, communication, vision, media, developer and creative workflows.")}
+            {t("ecosystem.subtitle", "96 integrated native tools across file management, system automation, web, communication, vision, media, developer and creative workflows.")}
           </p>
         </div>
 

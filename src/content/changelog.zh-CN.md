@@ -12,7 +12,7 @@
 - **可点击文件链接与操作卡片** — 每个生成或导出的文件均附带可点击链接及 **打开 / 在访达中显示** 卡片。
 - **无界面视频编辑与本地转录** — 新增 `video_processor`（FFmpeg / VideoToolbox / Apple Vision、`yt-dlp`）与 `media_transcribe`（本地 Whisper / Apple Speech，支持 `.srt`、`.vtt`、`.ass` 字幕导出）。
 - **32 个内置专业领域包与系统设计增强** — 扩展至 **32 个专家包**：新增 **平面设计与艺术指导**、**Three.js 与 WebGL 3D**、**2D 动效与 Manim**、**外语导师**（CEFR A1–C2）、**游戏开发工程**（Godot 4、Unity 6、Unreal 5.9）及 **健身教练**（居家/健身房计划、RPE/RIR、器械替换、HTML5 训练打卡卡）。
-- **113 个原生工具：Unity 6 MCP、ArchiCAD BIM 与默认应用管理** — 新增 `unity_engine_tool`、`archicad_bim_tool`、**Unreal Engine 5.9** 支持、macOS 默认应用查询/更改及 Blender 5.2 Cycles 构建模块。
+- **96 个原生工具：Unity 6 MCP、ArchiCAD BIM 与默认应用管理** — 新增 `unity_engine_tool`、`archicad_bim_tool`、**Unreal Engine 5.9** 支持、macOS 默认应用查询/更改及 Blender 5.2 Cycles 构建模块。
 
 ### 修复
 - **侧边栏切换、麦克风崩溃与稳定性** — 修复侧边栏对话切换异常、麦克风权限键缺失导致的崩溃、长文本重复循环及失败步骤提示文案。
