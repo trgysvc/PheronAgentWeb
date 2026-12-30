@@ -75,16 +75,13 @@ const tr: Record<string, string> = {
   // Chat Simulation
   "sim.tag": "Canlı Simülasyon",
   "sim.title": "Ajan İş Akışı Eylemde",
-  "sim.subtitle": "Pheron Agent'ın yerel macOS entegrasyonlarıyla çok adımlı bir iş akışını planlamasını ve yerel olarak yürütmesini izleyin.",
-  "sim.placeholder": "Pheron'a yerel macOS görevleri verin...",
-  "sim.userPrompt": "Hey Pheron, Apple Music'te şu an ne çalıyor? Sanatçının Wikipedia sayfasını bul, özetle ve Sarah'ya iMessage ile gönder.",
-  "sim.completedMessage": "Müziğinizi kontrol ettim, 'The Weeknd - Blinding Lights' dinlediğinizi buldum. Wikipedia sayfasını okudum, özetledim ve iMessage üzerinden Sarah'ya gönderdim.",
-  "sim.disclaimer": "* Tasarım öğeleri gerçek uygulamada farklılık gösterebilir.",
+  "sim.subtitle": "Tek cümle, üç Mac uygulaması: Pheron Agent toplantıyı Takvim'e ekler, hatırlatıcıyı kurar, iMessage mesajını hazırlar ve göndermeden önce onayını bekler.",
+  "sim.userPrompt": "Yarın 10:00'a Ahmet ile bütçe toplantısı ekle, 9:30'a hatırlatıcı kur ve Ahmet'e iMessage ile haber ver.",
+  "sim.disclaimer": "* Gerçek bir Pheron Agent 1.1.2 çalışmasından yeniden oluşturuldu. Kişi adresi örnek bir adresle değiştirildi.",
   "sim.newChat": "Yeni Sohbet",
-  "sim.ready": "Hazır",
-  "sim.copy": "Kopyala",
-  "sim.read": "Oku",
-  "sim.askPlaceholder": "PheronAgent'a sorun...",
+  "sim.msgBody": "Merhaba Ahmet, yarın saat 10:00'da bütçe toplantımız var. Görüşmek üzere!",
+  "sim.histCurrent": "Yarın 10:00'a Ahmet ile...",
+  "sim.chatTitle": "Yarın 10:00'a Ahmet ile bütçe toplantısı...",
 
   // Frontier Grid
   "frontier.tag": "ÇOK YÖNLÜLÜK",

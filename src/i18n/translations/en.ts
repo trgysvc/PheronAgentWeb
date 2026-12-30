@@ -75,16 +75,13 @@ const en: Record<string, string> = {
   // Chat Simulation
   "sim.tag": "Live Simulation",
   "sim.title": "Agent Workflow in Action",
-  "sim.subtitle": "Watch Pheron Agent plan and execute a multi-step workflow locally using native macOS integrations.",
-  "sim.placeholder": "Ask Pheron to perform native macOS tasks...",
-  "sim.userPrompt": "Hey Pheron, what is currently playing on Apple Music? Find the artist's Wikipedia page, summarize it, and message it to Sarah.",
-  "sim.completedMessage": "I've checked your music, found that you're listening to 'The Weeknd - Blinding Lights'. I read his Wikipedia page, summarized it, and sent it to Sarah via iMessage.",
-  "sim.disclaimer": "* Design elements may vary in the actual application.",
+  "sim.subtitle": "One sentence, three Mac apps: Pheron Agent adds the meeting to Calendar, sets the reminder, drafts the iMessage — and waits for your approval before sending.",
+  "sim.userPrompt": "Add a budget meeting with Ahmet tomorrow at 10:00, set a reminder for 9:30 and let Ahmet know on iMessage.",
+  "sim.disclaimer": "* Recreated from a real Pheron Agent 1.1.2 run. The contact address is replaced with an example.",
   "sim.newChat": "New Chat",
-  "sim.ready": "Ready",
-  "sim.copy": "Copy",
-  "sim.read": "Read",
-  "sim.askPlaceholder": "Ask PheronAgent...",
+  "sim.msgBody": "Hi Ahmet, we have a budget meeting scheduled for tomorrow at 10:00 AM. See you there!",
+  "sim.histCurrent": "Add a budget meeting...",
+  "sim.chatTitle": "Add a budget meeting with Ahmet tomorrow at...",
 
   // Frontier Grid
   "frontier.tag": "VERSATILITY",

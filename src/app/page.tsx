@@ -13,98 +13,67 @@ import { LANGUAGES } from "../i18n";
 
 export default function Home() {
   const { language, setLanguage, t } = useLanguage();
-  // Premium Chat Simulation State
-  const [simState, setSimState] = useState("idle"); // idle, sending, thinking, tool1, tool2, tool3, streaming, completed
-  const [typedText, setTypedText] = useState("");
-  const [thinkingText, setThinkingText] = useState("");
+  // Chat simulation: mirrors the real Pheron Agent window (calendar + reminder + iMessage approval)
+  const [simState, setSimState] = useState("idle"); // idle, sending, planning, step1, step2, approval
   const chatAreaRef = useRef<HTMLDivElement>(null);
+  const simSectionRef = useRef<HTMLDivElement>(null);
   const [isBtnBouncing, setIsBtnBouncing] = useState(false);
-
-  const finalMessage = "I've checked your music, found that you're listening to 'The Weeknd - Blinding Lights'. I read his Wikipedia page, summarized it, and sent it to Sarah via iMessage.";
+  const activeTimeouts = useRef<NodeJS.Timeout[]>([]);
+  const simStarted = useRef(false);
 
   useEffect(() => {
-    // Auto-scroll logic
     if (chatAreaRef.current) {
-      chatAreaRef.current.scrollTo({
-        top: chatAreaRef.current.scrollHeight,
-        behavior: "smooth"
-      });
+      chatAreaRef.current.scrollTo({ top: chatAreaRef.current.scrollHeight, behavior: "smooth" });
     }
-  }, [simState, typedText, thinkingText]);
-
-  const activeTimeouts = useRef<NodeJS.Timeout[]>([]);
+  }, [simState]);
 
   const clearSimulation = () => {
     activeTimeouts.current.forEach(clearTimeout);
     activeTimeouts.current = [];
     setSimState("idle");
-    setTypedText("");
     setIsBtnBouncing(false);
   };
 
   const runPremiumSimulation = () => {
     clearSimulation();
-
-    // 1. Submit & Feedback
+    simStarted.current = true;
     setIsBtnBouncing(true);
     setSimState("sending");
-
-    // 2. User Bubble Appears & Thinking Starts
-    activeTimeouts.current.push(setTimeout(() => {
-      setSimState("thinking");
-      setThinkingText("Analyzing intent...");
-    }, 400));
-
-    activeTimeouts.current.push(setTimeout(() => {
-      setThinkingText("Initializing MediaControllerTool...");
-    }, 1500));
-
-    // 3. Tool 1 Executed
-    activeTimeouts.current.push(setTimeout(() => {
-      setSimState("tool1");
-    }, 2800));
-
-    // Tool 2
-    activeTimeouts.current.push(setTimeout(() => {
-      setSimState("tool2");
-    }, 4500));
-
-    // Tool 3
-    activeTimeouts.current.push(setTimeout(() => {
-      setSimState("tool3");
-    }, 6200));
-
-    // 4. Streaming Output
-    activeTimeouts.current.push(setTimeout(() => {
-      setSimState("streaming");
-      let i = 0;
-      const typeInterval = setInterval(() => {
-        if (i < finalMessage.length) {
-          setTypedText(finalMessage.slice(0, i + 1));
-          i++;
-        } else {
-          clearInterval(typeInterval);
-          // 5. Completion & Action Bar
-          setSimState("completed");
-        }
-      }, 25);
-
-      // Store interval as any since NodeJS.Timeout overlaps
-      activeTimeouts.current.push(typeInterval as any);
-    }, 7800));
+    const at = (ms: number, fn: () => void) => activeTimeouts.current.push(setTimeout(fn, ms));
+    at(450, () => setSimState("planning"));
+    at(1700, () => setSimState("step1"));
+    at(3200, () => setSimState("step2"));
+    at(4700, () => setSimState("approval"));
   };
 
+  // Loop: keep the approval card on screen, then start over
   useEffect(() => {
-    let loopTimeout: NodeJS.Timeout;
-    if (simState === "completed") {
-      loopTimeout = setTimeout(() => {
-        runPremiumSimulation();
-      }, 5000);
-    }
-    return () => clearTimeout(loopTimeout);
+    if (simState !== "approval") return;
+    const loop = setTimeout(() => runPremiumSimulation(), 9000);
+    return () => clearTimeout(loop);
   }, [simState]);
 
+  // Start once when the window scrolls into view
+  useEffect(() => {
+    const el = simSectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((en) => en.isIntersecting) && !simStarted.current) {
+        setTimeout(runPremiumSimulation, 900);
+        io.disconnect();
+      }
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => { io.disconnect(); activeTimeouts.current.forEach(clearTimeout); };
+  }, []);
 
+  const simActive = simState !== "idle";
+  const simTitle = t("sim.chatTitle", "Add a budget meeting with Ahmet tomorrow at...");
+  const simHistory = [
+    { title: t("sim.hist1", "Summarize lease_agree..."), time: t("sim.oneHourAgo", "1 hour ago") },
+    { title: t("sim.hist2", "Build a monthly expens..."), time: t("sim.oneHourAgo", "1 hour ago") },
+    { title: t("sim.hist3", "Write a cited report co..."), time: t("sim.twoHoursAgo", "2 hours ago") },
+  ];
 
   // Footer Interactive States
   const [activeTheme, setActiveTheme] = useState("system"); // system, light, dark
@@ -149,8 +118,8 @@ export default function Home() {
           <Image
             src="/assets/hero-screenshot.png"
             alt="Pheron Agent Interface"
-            width={1200}
-            height={800}
+            width={1710}
+            height={1112}
             style={{ width: "100%", height: "auto", display: "block" }}
             priority
           />
@@ -253,188 +222,134 @@ export default function Home() {
           </p>
         </div>
 
-        {/* macOS Window Replica */}
-        <div className={styles.macOSWindow}>
+        {/* Pheron Agent window replica (matches the real app UI) */}
+        <div className={styles.rwWindow} ref={simSectionRef}>
 
-          {/* Header */}
-          <div className={styles.macOSHeader}>
-            <div className={styles.trafficLights}>
-              <div className={`${styles.trafficLight} ${styles.trafficRed}`}></div>
-              <div className={`${styles.trafficLight} ${styles.trafficYellow}`}></div>
-              <div className={`${styles.trafficLight} ${styles.trafficGreen}`}></div>
+          {/* Sidebar */}
+          <div className={styles.rwSidebar}>
+            <div className={styles.rwTraffic}>
+              <span style={{ background: "#ff5f57" }}></span>
+              <span style={{ background: "#febc2e" }}></span>
+              <span style={{ background: "#28c840" }}></span>
+            </div>
+            <div className={styles.rwSearch}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              {t("sim.search", "Search")}
+            </div>
+            <div className={styles.rwSectionRow}>
+              <span>Pheron</span>
+              <button className={styles.rwCompose} aria-label={t("sim.newChat", "New Chat")} onClick={() => { clearSimulation(); setTimeout(runPremiumSimulation, 100); }}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+              </button>
+            </div>
+            <div className={styles.rwToday}>{t("sim.today", "TODAY")}</div>
+            <div className={styles.rwHistory}>
+              {simActive && (
+                <div className={`${styles.rwHistItem} ${styles.rwHistActive} ${styles.animSlideUpFade}`}>
+                  <div>
+                    <div className={styles.rwHistTitle}>{t("sim.histCurrent", "Add a budget meeting...")}</div>
+                    <div className={styles.rwHistTime}>{t("sim.now", "now")}</div>
+                  </div>
+                </div>
+              )}
+              {simHistory.map((h, i) => (
+                <div key={i} className={styles.rwHistItem}>
+                  <svg className={styles.rwBubbleIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M21 12c0 4.4-4 8-9 8-1.3 0-2.6-.2-3.7-.7L3 21l1.5-4.2C3.6 15.4 3 13.8 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"></path></svg>
+                  <div>
+                    <div className={styles.rwHistTitle}>{h.title}</div>
+                    <div className={styles.rwHistTime}>{h.time}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className={styles.rwUser}>
+              <div className={styles.rwAvatar}>PA</div>
+              <div style={{ minWidth: 0 }}>
+                <div className={styles.rwUserName}>Pheron User</div>
+                <div className={styles.rwUserMail}>you@example.com</div>
+              </div>
+              <svg className={styles.rwGear} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
             </div>
           </div>
 
-          <div className={styles.appContent}>
-
-            {/* Sidebar */}
-            <div className={styles.sidebar}>
-              <div className={styles.sidebarHistory}>
-                <div className={styles.historyItem}>
-                  <div className={styles.historyItemTitle}>Merhaba ve nas...</div>
-                  <div className={styles.historyItemTime}>5 hours ago</div>
-                </div>
+          {/* Main */}
+          <div className={styles.rwMain}>
+            <div className={styles.rwTopBar}>
+              <div className={styles.rwTitle}>{simActive ? simTitle : "Pheron Agent"}</div>
+              <div className={styles.rwModel}>
+                Qwen3.5 9B
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="8 9 12 5 16 9"></polyline><polyline points="8 15 12 19 16 15"></polyline></svg>
               </div>
-              <div className={styles.sidebarBottom}>
-                <button className={styles.newChatBtn} onClick={() => { clearSimulation(); setTimeout(runPremiumSimulation, 100); }}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '16px', height: '16px' }}>
-                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                  </svg>
-                  {t("sim.newChat", "New Chat")}
-                </button>
-              </div>
+              {simActive && <svg className={styles.rwMore} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="12" cy="12" r="9"></circle><circle cx="8" cy="12" r=".6" fill="currentColor"></circle><circle cx="12" cy="12" r=".6" fill="currentColor"></circle><circle cx="16" cy="12" r=".6" fill="currentColor"></circle></svg>}
             </div>
 
-            {/* Main View */}
-            <div className={styles.mainView}>
-
-              {/* Top Bar */}
-              <div className={styles.topBar}>
-                <div className={styles.modelSelector}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '14px', height: '14px' }}>
-                    <polyline points="16 18 22 12 16 6"></polyline>
-                    <polyline points="8 6 2 12 8 18"></polyline>
-                  </svg>
-                  Qwen 3.5 9B
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '14px', height: '14px' }}>
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
+            <div className={styles.rwChat} ref={chatAreaRef}>
+              {!simActive && (
+                <div className={styles.rwEmpty}>
+                  <svg className={styles.rwSparkle} viewBox="0 0 24 24" fill="currentColor"><path d="M14 7l1.6 4.4L20 13l-4.4 1.6L14 19l-1.6-4.4L8 13l4.4-1.6z"></path><path d="M7 3l.8 2.2L10 6l-2.2.8L7 9l-.8-2.2L4 6l2.2-.8z"></path></svg>
+                  <div className={styles.rwEmptyTitle}>{t("sim.startConversation", "Start a conversation")}</div>
+                  <div className={styles.rwSuggest}>{t("sim.sugg1", "Search the web for something")}</div>
+                  <div className={styles.rwSuggest}>{t("sim.sugg2", "Analyze a file or document")}</div>
+                  <div className={styles.rwSuggest}>{t("sim.sugg3", "Run a shell command")}</div>
                 </div>
+              )}
 
-                <div className={styles.statusIndicator}>
-                  <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#27c93f' }}></div>
-                  {t("sim.ready", "Ready")}
+              {simActive && simState !== "sending" && (
+                <div className={`${styles.rwUserBubble} ${styles.animSlideUpFade}`}>
+                  {t("sim.userPrompt", "Add a budget meeting with Ahmet tomorrow at 10:00, set a reminder for 9:30 and let Ahmet know on iMessage.")}
                 </div>
+              )}
 
-                <div className={styles.topRightArea}>
-                  <span>$0.0000</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '16px', height: '16px' }}>
-                    <circle cx="12" cy="12" r="3"></circle>
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                  </svg>
-                  <svg className={styles.powerIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '16px', height: '16px' }}>
-                    <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
-                    <line x1="12" y1="2" x2="12" y2="12"></line>
-                  </svg>
+              {(simState === "planning" || simState === "step1" || simState === "step2") && (
+                <div className={`${styles.rwProgress} ${styles.animSlideUpFade}`}>
+                  <span className={styles.rwSpinner}></span>
+                  <div>
+                    <div className={styles.rwProgressText}>
+                      {simState === "planning" && t("sim.planning", "Planning the steps...")}
+                      {simState === "step1" && t("sim.step1", "Adding the meeting to Calendar...")}
+                      {simState === "step2" && t("sim.step2", "Setting a reminder for 9:30...")}
+                    </div>
+                    <div className={styles.rwProgressSub}>{simState === "step2" ? "2/2" : simState === "step1" ? "1/2" : "0/2"} {t("sim.stepsWord", "steps")}</div>
+                  </div>
                 </div>
+              )}
+
+              {simState === "approval" && (
+                <div className={`${styles.rwAgent} ${styles.animSlideUpFade}`}>
+                  <div className={styles.rwAgentLabel}>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 7l1.6 4.4L20 13l-4.4 1.6L14 19l-1.6-4.4L8 13l4.4-1.6z"></path><path d="M7 3l.8 2.2L10 6l-2.2.8L7 9l-.8-2.2L4 6l2.2-.8z"></path></svg>
+                    Pheron
+                  </div>
+                  <p>⚠️ {t("sim.approvalIntro", "This action cannot be undone or has real-world effects:")} <b>{t("sim.approvalAction", "Sending a message to")} <span className={styles.rwLink}>ahmet@example.com</span> {t("sim.viaImessage", "via iMessage...")}</b></p>
+                  <ul>
+                    <li>message: {t("sim.msgBody", "Hi Ahmet, we have a budget meeting scheduled for tomorrow at 10:00 AM. See you there!")}</li>
+                    <li>platform: imessage</li>
+                    <li>recipient: <span className={styles.rwLink}>ahmet@example.com</span></li>
+                  </ul>
+                  <p>{t("sim.approvalQuestion", "Do you approve? Reply \"yes\" to confirm or \"no\" to cancel.")}</p>
+                  <div className={styles.rwBtns}>
+                    <span className={styles.rwBtnCancel}>✕&nbsp; {t("sim.cancel", "Cancel")}</span>
+                    <span className={`${styles.rwBtnApprove} ${styles.animGlowSuccess}`}>✓&nbsp; {t("sim.approve", "Approve")}</span>
+                  </div>
+                  <div className={`${styles.rwDone} ${styles.animStaggerFadeIn}`}>
+                    <span className={styles.rwCheck}>✓</span> {t("sim.stepsCompleted", "2 steps completed")}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Input bar */}
+            <div className={styles.rwInputWrap}>
+              <div className={styles.rwInput}>
+                <svg className={styles.rwPlus} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <input type="text" readOnly className={`${styles.rwInputField} ${simState === "sending" ? styles.inputFadeOut : ""}`}
+                  placeholder={t("sim.messagePlaceholder", "Message Pheron...")}
+                  value={simState === "idle" ? t("sim.userPrompt", "Add a budget meeting with Ahmet tomorrow at 10:00, set a reminder for 9:30 and let Ahmet know on iMessage.") : ""} />
+                <svg className={styles.rwMic} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><line x1="12" y1="18" x2="12" y2="21"></line></svg>
+                <button aria-label="Send" className={`${styles.rwSend} ${simState === "idle" ? styles.rwSendReady : ""} ${isBtnBouncing ? styles.btnSpringBounce : ""}`} onClick={runPremiumSimulation}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+                </button>
               </div>
-
-              {/* Chat Area (Auto-scroll container) */}
-              <div className={styles.chatArea} ref={chatAreaRef}>
-
-                {/* User Prompt Bubble */}
-                {simState !== "idle" && simState !== "sending" && (
-                  <div className={`${styles.chatBubbleUserPremium} ${styles.animSlideUpFade}`}>
-                    {t("sim.userPrompt", "Hey Pheron, what is currently playing on Apple Music? Find the artist's Wikipedia page, summarize it, and message it to Sarah.")}
-                  </div>
-                )}
-
-                {/* Agent Area */}
-                {simState !== "idle" && simState !== "sending" && (
-                  <div className={styles.chatAgentWrapper}>
-
-                    {/* Thinking Indicator */}
-                    {simState === "thinking" && (
-                      <div className={styles.thinkingIndicator}>
-                        <div className={`${styles.thinkingLogo} ${styles.animPulseBreathing}`}></div>
-                        <span className={styles.animPulseBreathing}>{thinkingText}</span>
-                      </div>
-                    )}
-
-                    {/* Tool 1 */}
-                    {(simState === "tool1" || simState === "tool2" || simState === "tool3" || simState === "streaming" || simState === "completed") && (
-                      <div className={`${styles.chatToolCard} ${styles.animSlideUpFade} ${simState !== "tool1" ? styles.animGlowSuccess : ''}`}>
-                        <div className={styles.chatToolHeader}>MediaControllerTool</div>
-                        <div className={styles.chatToolResult}>
-                          &gt; get_current_track()<br />
-                          {simState !== "tool1" && <span className={styles.chatToolSuccess}>✓ The Weeknd - Blinding Lights</span>}
-                          {simState === "tool1" && <span className={styles.animPulseBreathing}>Loading...</span>}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Tool 2 */}
-                    {(simState === "tool2" || simState === "tool3" || simState === "streaming" || simState === "completed") && (
-                      <div className={`${styles.chatToolCard} ${styles.animSlideUpFade} ${simState !== "tool2" ? styles.animGlowSuccess : ''}`}>
-                        <div className={styles.chatToolHeader}>NativeBrowserTool</div>
-                        <div className={styles.chatToolResult}>
-                          &gt; fetch("https://en.wikipedia.org/wiki/The_Weeknd")<br />
-                          {simState !== "tool2" && <span className={styles.chatToolSuccess}>✓ 14.2KB read and summarized.</span>}
-                          {simState === "tool2" && <span className={styles.animPulseBreathing}>Scraping DOM...</span>}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Tool 3 */}
-                    {(simState === "tool3" || simState === "streaming" || simState === "completed") && (
-                      <div className={`${styles.chatToolCard} ${styles.animSlideUpFade} ${simState !== "tool3" ? styles.animGlowSuccess : ''}`}>
-                        <div className={styles.chatToolHeader}>MessengerTool</div>
-                        <div className={styles.chatToolResult}>
-                          &gt; send_message(to: "Sarah", text: "Summary...")<br />
-                          {simState !== "tool3" && <span className={styles.chatToolSuccess}>✓ Delivered via iMessage.</span>}
-                          {simState === "tool3" && <span className={styles.animPulseBreathing}>Sending...</span>}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Final Streaming Response */}
-                    {(simState === "streaming" || simState === "completed") && (
-                      <div className={styles.chatBubbleAgent}>
-                        {typedText}
-                        {simState === "streaming" && <span className={styles.blinkingCursor}></span>}
-                      </div>
-                    )}
-
-                    {/* Completion Action Bar */}
-                    {simState === "completed" && (
-                      <div className={`${styles.actionBar} ${styles.animStaggerFadeIn}`}>
-                        <div className={styles.actionBtn}>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '14px', height: '14px' }}><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                          {t("sim.copy", "Copy")}
-                        </div>
-                        <div className={styles.actionBtn}>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '14px', height: '14px' }}><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-                          {t("sim.read", "Read")}
-                        </div>
-                      </div>
-                    )}
-
-                  </div>
-                )}
-              </div>
-
-              {/* Input Bar */}
-              <div className={styles.inputBarWrapper}>
-                <div className={styles.inputBar} style={{ borderColor: simState === "completed" ? "rgba(0, 242, 254, 0.4)" : "rgba(255,255,255,0.08)", transition: "border-color 0.3s" }}>
-                  <div className={styles.inputPlusBtn}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '18px', height: '18px' }}>
-                      <line x1="12" y1="5" x2="12" y2="19"></line>
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                    </svg>
-                  </div>
-
-                  {simState === "idle" ? (
-                    <input type="text" className={styles.inputField} placeholder={t("sim.askPlaceholder", "Ask PheronAgent...")} value={t("sim.userPrompt", "Hey Pheron, what is currently playing on Apple Music? Find the artist's Wikipedia page, summarize it, and message it to Sarah.")} readOnly />
-                  ) : (
-                    <input type="text" className={`${styles.inputField} ${simState === "sending" ? styles.inputFadeOut : ''}`} placeholder={t("sim.askPlaceholder", "Ask PheronAgent...")} value="" readOnly />
-                  )}
-
-                  <div className={`${styles.inputSendBtn} ${isBtnBouncing ? styles.btnSpringBounce : ''}`} onClick={runPremiumSimulation}>
-                    {simState === "idle" || simState === "completed" ? (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '18px', height: '18px' }}>
-                        <line x1="12" y1="19" x2="12" y2="5"></line>
-                        <polyline points="5 12 12 5 19 12"></polyline>
-                      </svg>
-                    ) : (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '18px', height: '18px' }}>
-                        <rect x="6" y="6" width="12" height="12"></rect>
-                      </svg>
-                    )}
-                  </div>
-                </div>
-              </div>
-
             </div>
           </div>
         </div>
