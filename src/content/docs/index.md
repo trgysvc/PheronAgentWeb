@@ -2,7 +2,7 @@
 
 Pheron Agent is a fully autonomous AI agent for macOS, built entirely on Apple Silicon. It runs local LLM inference via MLX, orchestrates multi-step tasks through the UNO (Unified Native Orchestration) architecture, and operates without sending your data to the cloud.
 
-**Current version:** v1.1.0 · **Requires:** macOS 26.0+ (Tahoe or later), Apple Silicon (M1 or later)
+**Current version:** v1.1.2 · **Requires:** macOS 26.0+ (Tahoe or later), Apple Silicon (M1 or later)
 
 ---
 
@@ -19,7 +19,7 @@ Pheron Agent is a fully autonomous AI agent for macOS, built entirely on Apple S
 
 ## Core Features
 
-- [Full Tool Inventory](wiki/full_tool_inventory.md) — Comprehensive inventory of all 104 native, MCP, REST and bridge tools with UBIDs
+- [Full Tool Inventory](wiki/full_tool_inventory.md) — Comprehensive inventory of all 96 unified native, MCP, REST and bridge tools with UBIDs
 - [External Tool Integrations Reference](wiki/external_tool_integrations_reference.md) — Detailed setup, auth, and action reference for MCP, REST, and Blender bridges
 - [Lark Suite Setup](wiki/lark_suite_setup.md) — Step-by-step guide to connecting your Lark Suite app to Pheron Agent
 - [LemonSqueezy & Kit Setup](wiki/lemonsqueezy_kit_setup.md) — Connect your LemonSqueezy store and Kit (ConvertKit) email list to Pheron Agent
@@ -52,7 +52,7 @@ Pheron Agent is a fully autonomous AI agent for macOS, built entirely on Apple S
 
 ## Advanced & Reference
 
-- [Benchmark & Test Results](wiki/benchmark_results.md) — Latest 194-block run (2026-12-24, exploratory, 87.0% graded pass@1, Expertise Packs 65.4%), the certified k=5 snapshot and the OWASP security matrix (AgentTestMethodology v17)
+- [Benchmark & Test Results](wiki/benchmark_results.md) — Latest 209-block run (2026-12-29, exploratory, 90.9% graded pass@1, Expertise Packs 78.1%), the certified k=5 snapshot and the OWASP security matrix (AgentTestMethodology v19)
 - [Security & Privacy](security.md) — On-device isolation, confirmation gates, XPC sandboxing
 - [Product Roadmap](future.md) — Upcoming features
 - [v3 Migration Guide](wiki/v3_migration_guide.md) — Upgrading from mlx-swift-lm v2

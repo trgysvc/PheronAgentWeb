@@ -4,7 +4,7 @@ Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert
 
 Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), und dieses Projekt hält sich an [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.2] - 2026-12-26
+## [1.1.2] - 2026-12-30
 
 ### Hinzugefügt
 - **Interaktive Offline-HTML-Dashboards (`dashboard_builder`)** — Eigenständige interaktive HTML-Dashboards mit KPI-Grids, sortierbaren Tabellen, SVG-Diagrammen und Live-Vorschau direkt im Chat.
@@ -16,6 +16,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Behoben
 - **Seitenleisten-Wechsel, Mikrofon-Absturz & Stabilität** — Chat-Wechsel in der Seitenleiste, fehlende Mikrofon-Berechtigungsschlüssel, Wiederholungsschleifen und Fehler-Schrittlabels behoben.
+- **Tool-Routing, Dokumentintegrität & UI-Feinschliff** — Zielsprachen-Sperre im Sprach-Tutor, doppelte `\n`-Maskierung in `write_file`, verfrühte Schritt-Abschlussmeldungen, echte Aktiv/Gesamt-Tool-Zählung in Menüleiste und Analytics, vollständige Antwortauswahl/-kopie, sofortige lokale Mathematikauswertung in natürlicher Sprache sowie das Layout von Einstellungen → AI korrigiert.
 
 ## [1.1.1] - 2026-12-15
 

@@ -4,7 +4,7 @@ Tous les changements notables apportés à ce projet sont documentés dans ce fi
 
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et ce projet adhère au [Versionnage sémantique](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.2] - 2026-12-26
+## [1.1.2] - 2026-12-30
 
 ### Ajouté
 - **Tableaux de Bord HTML Interactifs Hors Ligne (`dashboard_builder`)** — Tableaux de bord autonomes avec grilles KPI, tableaux triables, graphiques SVG et aperçu en direct dans le chat.
@@ -16,6 +16,7 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ### Corrigé
 - **Barre Latérale, Crash Microphone & Stabilité** — Correction du changement de conversation, clés de confidentialité micro/voix, boucles de répétition et libellés d'étapes en échec.
+- **Routage d’outils, intégrité des documents et finitions UI** — Correction du verrouillage de langue cible du Tuteur de langues, des retours à la ligne doublement échappés dans `write_file`, des libellés prématurés d’étape terminée, du comptage réel des outils actifs/totaux dans la barre des menus et Analytics, de la sélection/copie complète des réponses, du calcul mathématique local instantané en langage naturel et de la disposition Réglages → AI.
 
 ## [1.1.1] - 2026-12-15
 

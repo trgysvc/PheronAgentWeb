@@ -4,7 +4,7 @@ Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir.
 
 Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) esas alınmıştır ve bu proje [Semantic Versioning](https://semver.org/spec/v2.0.0.html) sürümlemesine uyar.
 
-## [1.1.2] - 2026-12-26
+## [1.1.2] - 2026-12-30
 
 ### Eklenenler
 - **Etkileşimli Çevrimdışı HTML Panolar (`dashboard_builder`)** — KPI ızgaraları, sıralanabilir tablolar ve satır içi SVG grafiklerle kendi kendine yeten, sohbet içi canlı önizleme kartlı çevrimdışı HTML panolar oluşturun.
@@ -17,6 +17,7 @@ Format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) esas alınmışt
 
 ### Düzeltilenler
 - **Kenar Çubuğu Geçişi, Mikrofon Çökmesi ve Kararlılık** — Kenar çubuğunda sohbet değiştirme hatası, mikrofon dikte çökmesi, uzun çıktı tekrar döngüleri ve başarısız adım etiketleri düzeltildi.
+- **Araç Yönlendirme, Belge Bütünlüğü ve Arayüz İyileştirmeleri** — Yabancı Dil Eğitmeni hedef dil kilidi, `write_file` çift kaçışlı satır sonu düzeltmesi, erken adım tamamlandı etiketi, Menü Çubuğu ve Analitikte gerçek aktif/toplam araç sayacı, tam yanıt metin seçme/kopyalama, doğal dilde anlık yerel matematik hesaplama ve Ayarlar → AI yerleşim düzeni düzeltildi.
 
 ## [1.1.1] - 2026-12-15
 

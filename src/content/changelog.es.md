@@ -4,7 +4,7 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), y este proyecto se adhiere al [Versionado Semántico](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.2] - 2026-12-26
+## [1.1.2] - 2026-12-30
 
 ### Añadido
 - **Dashboards HTML Interactivos sin Conexión (`dashboard_builder`)** — Paneles HTML autónomos con cuadrículas KPI, tablas ordenables, gráficos SVG y vista previa en el chat.
@@ -16,6 +16,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), 
 
 ### Corregido
 - **Cambio de Chats, Cierre al Pulsar Micrófono y Estabilidad** — Corregido el cambio de conversación en la barra lateral, claves de privacidad de micrófono/voz, bucles de repetición y etiquetas de pasos fallidos.
+- **Enrutamiento de herramientas, integridad documental y mejoras de interfaz** — Corregidos el bloqueo de idioma objetivo en el Tutor de Idiomas, los saltos de línea doblemente escapados en `write_file`, las etiquetas prematuras de pasos completados, el conteo real de herramientas activas/totales en Barra de Menú y Analítica, la selección/copia completa de respuestas, el cálculo matemático local instantáneo en lenguaje natural y el diseño de Ajustes → AI.
 
 ## [1.1.1] - 2026-12-15
 

@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.2] - 2026-12-26
+## [1.1.2] - 2026-12-30
 
 ### Added
 - **Interactive Offline HTML Dashboards (`dashboard_builder`)** — Build self-contained, offline interactive HTML dashboards with KPI grids, sortable tables, and inline SVG charts rendered with an in-chat live preview card.
@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **Sidebar Chat Switching, Mic Crash & Stability** — Fixed conversation switching in the sidebar, added missing microphone/speech privacy keys to prevent dictation crashes, eliminated long-block repetition loops, and fixed negative step labels beside failed-step icons.
+- **Tool Routing, Document Integrity & UI Polish** — Fixed Language Tutor target-language locking, double-escaped newline handling in `write_file`, premature step completion labels, real active/total tool availability counting in Menu Bar and Analytics, full-response text selection/copying, instant local natural-language math evaluation, and Settings → AI layout polish.
 
 ## [1.1.1] - 2026-12-15
 

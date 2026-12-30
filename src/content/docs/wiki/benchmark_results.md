@@ -2,7 +2,7 @@
 
 **Latest run:** `run_qwen3.5-9b-4bit_20261229_k1_autorun2022` (2026-12-29). 209-block dataset (177 core + 32 Expertise Pack blocks), PheronAgent **1.1.2** release build (`0a1356d`), test mode **off**. **k=1, exploratory, not certified.** See §0 below.
 **Certified snapshot (k=5):** `run_qwen3.5-9b-4bit_20260908_k5_autorun1732` (2026-09-09). Pheron Agent commit `41397cb5`, between releases 1.0.6 and 1.0.7. Methodology v10. Still the only certified number on this page.
-**Methodology version (current):** v19 · **Reference model:** `Qwen3.5-9B` (`mlx-community/Qwen3.5-9B-MLX-4bit`) · **Current release:** 1.1.2 (2026-12-26)
+**Methodology version (current):** v19 · **Reference model:** `Qwen3.5-9B` (`mlx-community/Qwen3.5-9B-MLX-4bit`) · **Current release:** 1.1.2 (2026-12-30)
 **Execution environment:** Apple Silicon, unified memory, local MLX engine. The December 2026 runs used an Apple M4 with 16 GB (macOS 27.2.1; 27.3.1 for 2026-12-24, 2026-12-28, and 2026-12-29).
 
 ---

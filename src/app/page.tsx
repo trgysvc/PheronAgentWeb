@@ -510,7 +510,7 @@ export default function Home() {
             <div className={styles.changelogCard}>
               <div className={styles.changelogMeta}>
                 <span className={styles.changelogBadge}>1.1.2</span>
-                <span>Dec 26, 2026</span>
+                <span>Dec 30, 2026</span>
               </div>
               <span className={styles.changelogTitle}>32 Expertise Packs (incl. Fitness Coach, Language Tutor & GameDev), 96 Tools, Offline Dashboards, Voice Dictation, Video/Transcription, Unity 6 & ArchiCAD</span>
             </div>
