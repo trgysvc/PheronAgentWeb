@@ -141,7 +141,7 @@ export default function Home() {
           <span>{t("hero.title", "Native Autonomous AI Agent for macOS")}</span>
         </h1>
         <p className={styles.heroSubtitle}>
-          {t("hero.subtitle", "A fully autonomous, hardware-native AI agent running entirely on your Apple Silicon. Local MLX inference, on-device intent routing, and 96 integrated native tools. Privacy by design, autonomy by nature.")}
+          {t("hero.subtitle", "A fully autonomous, hardware-native AI agent running entirely on your Apple Silicon. Local MLX inference, on-device intent routing, and 96 integrated tools. Privacy by design, autonomy by nature.")}
         </p>
 
         {/* Hero Screenshot */}
@@ -161,80 +161,85 @@ export default function Home() {
       {/* Core Capabilities Section */}
       <section id="features" className={styles.section}>
         <div className={styles.sectionHeader} style={{ alignItems: "flex-start", textAlign: "left" }}>
-          <span className={styles.sectionTag}>{t("features.tag", "Under the Hood")}</span>
-          <h2 className={styles.sectionTitle}>{t("features.title", "Built for Extreme Performance")}</h2>
+          <span className={styles.sectionTag}>{t("home.caps_tag", "REAL WORK, ON YOUR MAC")}</span>
+          <h2 className={styles.sectionTitle}>{t("home.caps_title", "It doesn't just chat — it gets work done")}</h2>
           <p className={styles.sectionSubtitle} style={{ textAlign: "left", maxWidth: "100%", margin: "0" }}>
-            {t("features.subtitle", "Pheron Agent is built with native Apple hardware components to achieve speeds unmatched by cloud-based alternatives.")}
+            {t("home.caps_subtitle", "Tell Pheron Agent what you need in plain words. It plans the steps, uses the right app or tool and hands you the finished result.")}
           </p>
         </div>
 
         <div className={styles.featuresGrid}>
           <div className={`${styles.featureCard} glass-card`}>
-            <div className={styles.featureIcon}>🚀</div>
-            <h3 className={styles.featureTitle}>{t("features.titan_title", "Titan Engine")}</h3>
-            <p className={styles.featureDesc}>
-              {t("features.titan_desc", "On-device MLX inference with an FP16 KV cache sized to your Mac's memory (up to 131K context), prompt caching across tasks, and speculative decoding with a small draft model for Llama models.")}
-            </p>
-            <div className={styles.featureMeta}>
-              <span className={styles.featureMetaDot} /> {t("features.titan_meta", "Local Inference")}
-            </div>
-          </div>
-
-          <div className={`${styles.featureCard} glass-card`}>
-            <div className={styles.featureIcon}>🧠</div>
-            <h3 className={styles.featureTitle}>{t("features.ane_title", "On-Device Intent Router")}</h3>
-            <p className={styles.featureDesc}>
-              {t("features.ane_desc", "Every request is classified on your Mac before planning: deterministic rules plus Apple's NaturalLanguage framework route it to the right tool category, a direct answer, or the full agent loop — without an extra LLM call.")}
-            </p>
-            <div className={styles.featureMeta}>
-              <span className={styles.featureMetaDot} /> {t("features.ane_meta", "Zero-LLM Routing")}
-            </div>
-          </div>
-
-          <div className={`${styles.featureCard} glass-card`}>
-            <div className={styles.featureIcon}>💾</div>
-            <h3 className={styles.featureTitle}>{t("features.memory_title", "Layered Memory")}</h3>
-            <p className={styles.featureDesc}>
-              {t("features.memory_desc", "Each task starts with a compact memory context — your profile, today's and yesterday's notes, knowledge-base snippets, a cross-session summary buffer, relevant habits and consolidated long-term memory — backed by Metal-accelerated vector search over past experience.")}
-            </p>
-            <div className={styles.featureMeta}>
-              <span className={styles.featureMetaDot} /> {t("features.memory_meta", "Metal RAG")}
-            </div>
-          </div>
-
-          <div className={`${styles.featureCard} glass-card`}>
-            <div className={styles.featureIcon}>⚡</div>
-            <h3 className={styles.featureTitle}>{t("features.energy_title", "Energy Profiling")}</h3>
-            <p className={styles.featureDesc}>
-              {t("features.energy_desc", "Measured by the PheronEnergyDaemon helper, which samples CPU, GPU and ANE power with powermetrics every 500 ms for hardware-level Joule accounting per task.")}
-            </p>
-            <div className={styles.featureMeta}>
-              <span className={styles.featureMetaDot} /> {t("features.energy_meta", "true joule accounting")}
-            </div>
-          </div>
-
-          <div className={`${styles.featureCard} glass-card`}>
             <div className={styles.featureIcon}>🔒</div>
-            <h3 className={styles.featureTitle}>{t("features.privacy_title", "Safety Gates")}</h3>
+            <h3 className={styles.featureTitle}>{t("home.cap1_title", "Private by Design")}</h3>
             <p className={styles.featureDesc}>
-              {t("features.privacy_desc", "Everything runs on-device. Irreversible actions — shell commands, payments, messages and emails — wait for your approval on a confirmation card, stored credentials are never shown to the model, and diagnostics are scrubbed before export.")}
+              {t("home.cap1_desc", "Models run on your Mac and your chats and files never go to the cloud. It works in airplane mode; the internet is used only for web research or the services you connect, when you ask.")}
             </p>
             <div className={styles.featureMeta}>
-              <span className={styles.featureMetaDot} /> {t("features.privacy_meta", "Privacy Centric")}
+              <span className={styles.featureMetaDot} /> {t("home.cap1_meta", "100% On-Device Inference")}
             </div>
           </div>
 
           <div className={`${styles.featureCard} glass-card`}>
-            <div className={styles.featureIcon}>🛠️</div>
-            <h3 className={styles.featureTitle}>{t("features.skillvault_title", "SkillVault")}</h3>
+            <div className={styles.featureIcon}>🖥️</div>
+            <h3 className={styles.featureTitle}>{t("home.cap2_title", "Works Inside Your Mac Apps")}</h3>
             <p className={styles.featureDesc}>
-              {t("features.skillvault_desc", "Self-improving procedural memory. The agent writes and patches its own `.skill.md` tool scripts, while a background curator Actor consolidates skills across sessions.")}
+              {t("home.cap2_desc", "One sentence is enough: Mail, Calendar, Notes, Reminders, Messages, Safari, Music and Shortcuts. It finds the contact, adds the event, sends the message.")}
             </p>
             <div className={styles.featureMeta}>
-              <span className={styles.featureMetaDot} /> {t("features.skillvault_meta", "Self-improving")}
+              <span className={styles.featureMetaDot} /> {t("home.cap2_meta", "Native macOS")}
             </div>
           </div>
+
+          <div className={`${styles.featureCard} glass-card`}>
+            <div className={styles.featureIcon}>🎬</div>
+            <h3 className={styles.featureTitle}>{t("home.cap3_title", "Vertical Video for Reels, Shorts & TikTok")}</h3>
+            <p className={styles.featureDesc}>
+              {t("home.cap3_desc", "Give it raw footage: it crops to 9:16 around the face, cuts silences, turns speech into captions and lowers the music under your voice. All on your Mac with FFmpeg.")}
+            </p>
+            <div className={styles.featureMeta}>
+              <span className={styles.featureMetaDot} /> {t("home.cap3_meta", "Local Video Editing")}
+            </div>
+          </div>
+
+          <div className={`${styles.featureCard} glass-card`}>
+            <div className={styles.featureIcon}>📊</div>
+            <h3 className={styles.featureTitle}>{t("home.cap4_title", "Documents and Dashboards")}</h3>
+            <p className={styles.featureDesc}>
+              {t("home.cap4_desc", "Word, PowerPoint and Excel files via Pages, Keynote and Numbers. Interactive dashboards need no other app: preview them in the chat, save as PNG, export tables to CSV.")}
+            </p>
+            <div className={styles.featureMeta}>
+              <span className={styles.featureMetaDot} /> {t("home.cap4_meta", "Ready-to-Use Files")}
+            </div>
+          </div>
+
+          <div className={`${styles.featureCard} glass-card`}>
+            <div className={styles.featureIcon}>🔎</div>
+            <h3 className={styles.featureTitle}>{t("home.cap5_title", "Research Reports with Sources")}</h3>
+            <p className={styles.featureDesc}>
+              {t("home.cap5_desc", "Ask a question and get a report where every sentence is tied to the page it came from and checked against it before you see it.")}
+            </p>
+            <div className={styles.featureMeta}>
+              <span className={styles.featureMetaDot} /> {t("home.cap5_meta", "Cited & Verified")}
+            </div>
+          </div>
+
+          <div className={`${styles.featureCard} glass-card`}>
+            <div className={styles.featureIcon}>✅</div>
+            <h3 className={styles.featureTitle}>{t("home.cap6_title", "Autonomous, but You Stay in Control")}</h3>
+            <p className={styles.featureDesc}>
+              {t("home.cap6_desc", "Messages, emails, payments, posts and commands wait for your approval on a card, and files are backed up before they are overwritten. Scheduled tasks run within safety limits and pause themselves after repeated errors.")}
+            </p>
+            <div className={styles.featureMeta}>
+              <span className={styles.featureMetaDot} /> {t("home.cap6_meta", "Approval Cards & Backups")}
+            </div>
+          </div>
+
         </div>
+
+        <p className={styles.sectionSubtitle} style={{ textAlign: "center", maxWidth: "100%", margin: "32px 0 0" }}>
+          {t("home.caps_strip", "32 expertise packs · 6 one-click roles · live voice dictation & read-aloud")}
+        </p>
       </section>
 
       {/* Chat Simulation Section */}
