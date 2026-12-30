@@ -70,9 +70,9 @@ Nothing above is permanent:
 
 - **Permissions**: open **Settings → Permissions** inside Pheron Agent any time to see the exact same list from Screen 1 and grant or revoke anything.
 - **Model choice**: open **Settings → AI**.
-- **What Pheron Agent is allowed to touch on disk**: the **Desktop & All Folders** toggle also lives in **Settings → Permissions**, right under the permission list.
+- **What Pheron Agent is allowed to touch on disk**: folder access uses two gates together — Pheron Agent's own **Settings → General → Allowed Folders** list (where `~/Documents`, `~/Desktop`, and `~/Downloads` are configured) and macOS **System Settings → Privacy & Security → Full Disk Access** (or **Files & Folders**). Both must allow a protected folder before the agent can read it.
 
-If a permission still shows as denied after you've enabled it in System Settings, quitting and reopening Pheron Agent usually clears it up.
+If a permission still shows as denied or returns *Operation not permitted* after you've enabled it in System Settings (for example, after an app update changes the code signature), open **System Settings → Privacy & Security → Full Disk Access**, remove **Pheron Agent** (**−**), re-add it (**+**), and quit (**⌘Q**) and reopen Pheron Agent.
 
 ---
 
